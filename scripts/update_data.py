@@ -7,12 +7,26 @@ from zoneinfo import ZoneInfo
 
 DATA_PATH = Path("data.json")
 REQUIRED_KEYS = {
-    "aggiornato", "oggi", "mensile", "giornaliero", "domani", "forward",
-    "fasce_mese", "zone_mese", "meteo_am", "news", "fonti", "temp",
-    "sensibilita", "temp_mese", "ipotesi", "avvisi", "controlli",
+    "aggiornato",
+    "oggi",
+    "mensile",
+    "giornaliero",
+    "domani",
+    "forward",
+    "fasce_mese",
+    "zone_mese",
+    "meteo_am",
+    "news",
+    "fonti",
+    "temp",
+    "sensibilita",
+    "temp_mese",
+    "ipotesi",
+    "avvisi",
+    "controlli",
 }
 
-# Coordinate di riferimento (es. Milano) per Open-Meteo
+# Coordinate di riferimento (Milano) per Open-Meteo
 OPEN_METEO_URL = (
     "https://api.open-meteo.com/v1/forecast"
     "?latitude=45.4642&longitude=9.1900"
@@ -21,12 +35,17 @@ OPEN_METEO_URL = (
     "&timezone=Europe%2FRome"
 )
 
+BOT_LABELS = {
+    "Meteo Open-Meteo",
+    "Sync automatico GitHub Actions",
+}
+
 
 def fetch_meteo() -> dict | None:
     try:
         with urlopen(OPEN_METEO_URL, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
-    except (URLError, TimeoutError, json.JSONDecodeError):
+    except (URLError, TimeoutError, json.JSONDecodeError, OSError):
         return None
 
 
@@ -37,27 +56,46 @@ def main() -> None:
         raise ValueError(f"Chiavi mancanti in data.json: {missing}")
 
     now = datetime.now(ZoneInfo("Europe/Rome"))
+    now_iso = now.isoformat(timespec="seconds")
     raw["oggi"] = now.strftime("%Y-%m-%d")
-    raw["aggiornato"] = now.isoformat(timespec="seconds")
+    raw["aggiornato"] = now_iso
 
     controlli = raw.setdefault("controlli", {})
-    controlli["data"] = raw["aggiornato"]
-    esiti = controlli.setdefault("esiti", [])
+    if not isinstance(controlli, dict):
+        controlli = {}
+        raw["controlli"] = controlli
+    controlli["data"] = now_iso
+
+    esiti = controlli.get("esiti")
+    if not isinstance(esiti, list):
+        esiti = []
+    # Rimuove le precedenti voci del bot per evitare accumuli/duplicati
+    esiti = [e for e in esiti if not (isinstance(e, dict) and e.get("c") in BOT_LABELS)]
 
     meteo = fetch_meteo()
-    if meteo and "current" in meteo and "temperature_2m" in meteo["current"]:
-        temp_attuale = meteo["current"]["temperature_2m"]
-        daily = meteo.get("daily", {})
-        t_max = (daily.get("temperature_2m_max") or [None])[0]
-        t_min = (daily.get("temperature_2m_min") or [None])[0]
+    current = meteo.get("current") if isinstance(meteo, dict) else None
+    temp_attuale = current.get("temperature_2m") if isinstance(current, dict) else None
 
-        temp_block = raw.setdefault("temp", {})
-        if isinstance(temp_block, dict):
-            temp_block["attuale_c"] = temp_attuale
-            temp_block["max_oggi_c"] = t_max
-            temp_block["min_oggi_c"] = t_min
-            temp_block["fonte_meteo"] = "Open-Meteo"
-            temp_block["aggiornato_meteo"] = raw["aggiornato"]
+    if isinstance(temp_attuale, (int, float)):
+        daily = meteo.get("daily") if isinstance(meteo.get("daily"), dict) else {}
+        t_max_list = daily.get("temperature_2m_max") or []
+        t_min_list = daily.get("temperature_2m_min") or []
+        t_max = t_max_list[0] if t_max_list else None
+        t_min = t_min_list[0] if t_min_list else None
+
+        temp_block = raw.get("temp")
+        if not isinstance(temp_block, dict):
+            temp_block = {}
+            raw["temp"] = temp_block
+
+        temp_block["attuale_c"] = temp_attuale
+        temp_block["max_oggi_c"] = t_max
+        temp_block["min_oggi_c"] = t_min
+        temp_block["fonte_meteo"] = "Open-Meteo"
+        temp_block["aggiornato_meteo"] = now_iso
+
+        # Allinea la data completa solo quando la fetch meteo ha avuto successo
+        raw["aggiornato_completo"] = now_iso
 
         esiti.append({
             "c": "Meteo Open-Meteo",
@@ -76,6 +114,7 @@ def main() -> None:
         "ok": True,
         "nota": "Timestamp aggiornato e struttura JSON verificata.",
     })
+
     controlli["esiti"] = esiti[-20:]
 
     DATA_PATH.write_text(
