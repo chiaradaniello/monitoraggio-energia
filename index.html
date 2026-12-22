@@ -695,7 +695,7 @@ table.calc tr.key td b{font-weight:700}
   <main class="main" id="top">
     <div class="topbar">
       <div><h1>Energia: prezzo e consumi</h1><p>Prezzo all'ingrosso dell'elettricità e temperature · <span id="top-stamp"></span><span id="top-warn" class="warn" hidden></span><a id="top-ctrl" class="ctrl" href="#reg-ctrl" hidden></a></p></div>
-      <div class="chips"><a class="gme-btn" href="https://www.mercatoelettrico.org/" target="_blank" rel="noopener" title="Sito del Gestore dei Mercati Energetici">Sito GME <span aria-hidden="true">↗</span></a><span class="chipx" id="chip-oggi"></span><span class="chipx" id="chip-meteo"></span></div>
+      <div class="chips"><a class="gme-btn" href="https://www.mercatoelettrico.org/" target="_blank" rel="noopener" title="Sito del Gestore dei Mercati Energetici">Sito GME <span aria-hidden="true">↗</span></a><span class="chipx" id="chip-oggi"></span><span class="chipx" id="chip-meteo" hidden></span></div>
     </div>
 
     <!-- IMPACT -->
@@ -963,7 +963,6 @@ if(D.avvisi&&D.avvisi.length){const w=document.getElementById('top-warn');w.text
   document.getElementById('ctrl-t').innerHTML='<thead><tr><th>Controllo</th><th>Esito</th><th>Dettaglio</th></tr></thead><tbody>'+C.esiti.map(e=>'<tr><td><b>'+e.c+'</b></td><td class="'+(e.ok?'okx':'kox')+'">'+(e.ok?'superato':'non superato')+'</td><td>'+(e.nota||'')+'</td></tr>').join('')+'</tbody>';})();
 document.getElementById('side-stamp').textContent='Dati al '+up.getDate()+' '+MESI[up.getMonth()]+', '+String(up.getHours()).padStart(2,'0')+':'+String(up.getMinutes()).padStart(2,'0');
 document.getElementById('chip-oggi').innerHTML='Oggi '+nl(last.v,repURL(last.d),'GME, report giornaliero '+dLong(last.d)+': '+WHERE_D)+' €/MWh';
-document.getElementById('chip-dom').innerHTML='Domani '+nl(tom.v,repURL(tom.d),'GME, report giornaliero '+dLong(tom.d)+': '+WHERE_D)+' €/MWh '+pill(pct(tom.v,last.v))+' su oggi';
 (function(){const m=document.getElementById('chip-meteo'),t=D.temp&&D.temp.attuale_c;if(m&&typeof t==='number'){const max=typeof D.temp.max_oggi_c==='number'?' · max '+f(D.temp.max_oggi_c,0)+'°':'',min=typeof D.temp.min_oggi_c==='number'?' / min '+f(D.temp.min_oggi_c,0)+'°':'';m.textContent='Milano '+f(t,1)+' °C'+max+min+' · '+(D.temp.fonte_meteo||'Open-Meteo');m.hidden=false;}})();
 /* ---------- IMPACT ---------- */
 const pub=mtd.map(x=>x.v);if(tom.d.startsWith(curM))pub.push(tom.v);
