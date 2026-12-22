@@ -2,7 +2,6 @@ name: Aggiorna dati energia
 
 on:
   schedule:
-    # Gira ogni giorno alle 07:15, 13:35 (dopo uscita PUN domani GME) e 18:15 UTC
     - cron: "15 7 * * *"
     - cron: "35 13 * * *"
     - cron: "15 18 * * *"
