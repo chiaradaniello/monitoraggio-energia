@@ -1,0 +1,10033 @@
+{
+  "aggiornato": "2026-12-08T15:25:00+01:00",
+  "oggi": "2026-12-08",
+  "mensile": [
+    {
+      "m": "2024-08",
+      "v": 128.44
+    },
+    {
+      "m": "2024-09",
+      "v": 117.13
+    },
+    {
+      "m": "2024-10",
+      "v": 116.69
+    },
+    {
+      "m": "2024-11",
+      "v": 130.89
+    },
+    {
+      "m": "2024-12",
+      "v": 135.06
+    },
+    {
+      "m": "2025-01",
+      "v": 143.03
+    },
+    {
+      "m": "2025-02",
+      "v": 150.36
+    },
+    {
+      "m": "2025-03",
+      "v": 120.55
+    },
+    {
+      "m": "2025-04",
+      "v": 99.85
+    },
+    {
+      "m": "2025-05",
+      "v": 93.58
+    },
+    {
+      "m": "2025-06",
+      "v": 111.78
+    },
+    {
+      "m": "2025-07",
+      "v": 113.13
+    },
+    {
+      "m": "2025-08",
+      "v": 108.79
+    },
+    {
+      "m": "2025-09",
+      "v": 109.08
+    },
+    {
+      "m": "2025-10",
+      "v": 111.04
+    },
+    {
+      "m": "2025-11",
+      "v": 117.09
+    },
+    {
+      "m": "2025-12",
+      "v": 115.49
+    },
+    {
+      "m": "2026-01",
+      "v": 132.66
+    },
+    {
+      "m": "2026-02",
+      "v": 114.41
+    },
+    {
+      "m": "2026-03",
+      "v": 143.4
+    },
+    {
+      "m": "2026-04",
+      "v": 119.47
+    },
+    {
+      "m": "2026-05",
+      "v": 119.35
+    },
+    {
+      "m": "2026-06",
+      "v": 132.5
+    },
+    {
+      "m": "2026-07",
+      "v": 157.04
+    },
+    {
+      "m": "2026-08",
+      "v": 180.0
+    },
+    {
+      "m": "2026-09",
+      "v": 207.54
+    },
+    {
+      "m": "2026-10",
+      "v": 230.82
+    }
+  ],
+  "giornaliero": [
+    {
+      "d": "2026-10-24",
+      "v": 231.87,
+      "s": "gme"
+    },
+    {
+      "d": "2026-10-25",
+      "v": 224.22,
+      "s": "gme"
+    },
+    {
+      "d": "2026-10-26",
+      "v": 241.54,
+      "s": "gme"
+    },
+    {
+      "d": "2026-10-27",
+      "v": 246.67,
+      "s": "gme"
+    },
+    {
+      "d": "2026-10-28",
+      "v": 268.38,
+      "s": "gme"
+    },
+    {
+      "d": "2026-10-29",
+      "v": 278.47,
+      "s": "gme"
+    },
+    {
+      "d": "2026-10-30",
+      "v": 274.04,
+      "s": "gme"
+    },
+    {
+      "d": "2026-10-31",
+      "v": 258.0,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-01",
+      "v": 265.24,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-02",
+      "v": 282.3,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-03",
+      "v": 273.65,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-04",
+      "v": 282.19,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-05",
+      "v": 277.64,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-06",
+      "v": 281.78,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-07",
+      "v": 259.38,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-08",
+      "v": 243.31,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-09",
+      "v": 313.51,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-10",
+      "v": 293.86,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-11",
+      "v": 270.91,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-12",
+      "v": 242.34,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-13",
+      "v": 229.28,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-14",
+      "v": 239.45,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-15",
+      "v": 233.07,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-16",
+      "v": 241.24,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-17",
+      "v": 234.85,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-18",
+      "v": 208.66,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-19",
+      "v": 218.84,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-20",
+      "v": 198.37,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-21",
+      "v": 196.26,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-22",
+      "v": 215.13,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-23",
+      "v": 225.83,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-24",
+      "v": 249.72,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-25",
+      "v": 258.16,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-26",
+      "v": 277.41,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-27",
+      "v": 287.64,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-28",
+      "v": 220.64,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-29",
+      "v": 203.27,
+      "s": "gme"
+    },
+    {
+      "d": "2026-11-30",
+      "v": 241.52,
+      "s": "gme"
+    },
+    {
+      "d": "2026-12-01",
+      "v": 244.39,
+      "s": "gme"
+    },
+    {
+      "d": "2026-12-02",
+      "v": 261.15,
+      "s": "gme"
+    },
+    {
+      "d": "2026-12-03",
+      "v": 319.89,
+      "s": "gme"
+    },
+    {
+      "d": "2026-12-04",
+      "v": 312.52,
+      "s": "gme"
+    },
+    {
+      "d": "2026-12-05",
+      "v": 242.75,
+      "s": "gme"
+    },
+    {
+      "d": "2026-12-06",
+      "v": 238.68,
+      "s": "gme"
+    },
+    {
+      "d": "2026-12-07",
+      "v": 252.72,
+      "s": "gme"
+    },
+    {
+      "d": "2026-12-08",
+      "v": 254.13,
+      "s": "gme"
+    }
+  ],
+  "domani": {
+    "d": "2026-12-09",
+    "v": 243.08,
+    "peak": 258.51,
+    "offpeak": 227.66
+  },
+  "giornaliero_ly": [
+    {
+      "d": "2025-10-11",
+      "v": 101.05
+    },
+    {
+      "d": "2025-10-12",
+      "v": 105.76,
+      "s": "gme"
+    },
+    {
+      "d": "2025-10-13",
+      "v": 123.68,
+      "s": "gme"
+    },
+    {
+      "d": "2025-10-14",
+      "v": 124.22,
+      "s": "gme"
+    },
+    {
+      "d": "2025-10-15",
+      "v": 126.78,
+      "s": "gme"
+    },
+    {
+      "d": "2025-10-16",
+      "v": 121.82,
+      "s": "gme"
+    },
+    {
+      "d": "2025-10-17",
+      "v": 116.85,
+      "s": "gme"
+    },
+    {
+      "d": "2025-10-18",
+      "v": 111.72,
+      "s": "gme"
+    },
+    {
+      "d": "2025-10-19",
+      "v": 102.45
+    },
+    {
+      "d": "2025-10-20",
+      "v": 122.6
+    },
+    {
+      "d": "2025-10-21",
+      "v": 127.63
+    },
+    {
+      "d": "2025-10-22",
+      "v": 128.01
+    },
+    {
+      "d": "2025-10-23",
+      "v": 115.53
+    },
+    {
+      "d": "2025-10-24",
+      "v": 101.27
+    },
+    {
+      "d": "2025-10-25",
+      "v": 95.43
+    },
+    {
+      "d": "2025-10-26",
+      "v": 83.55
+    },
+    {
+      "d": "2025-10-27",
+      "v": 104.99
+    },
+    {
+      "d": "2025-10-28",
+      "v": 109.95
+    },
+    {
+      "d": "2025-10-29",
+      "v": 114.5
+    },
+    {
+      "d": "2025-10-30",
+      "v": 117.17
+    },
+    {
+      "d": "2025-10-31",
+      "v": 124.53
+    },
+    {
+      "d": "2025-11-01",
+      "v": 105.55
+    },
+    {
+      "d": "2025-11-02",
+      "v": 104.29
+    },
+    {
+      "d": "2025-11-03",
+      "v": 109.93
+    },
+    {
+      "d": "2025-11-04",
+      "v": 104.89
+    },
+    {
+      "d": "2025-11-05",
+      "v": 112.9
+    },
+    {
+      "d": "2025-11-06",
+      "v": 115.42
+    },
+    {
+      "d": "2025-11-07",
+      "v": 116.29
+    },
+    {
+      "d": "2025-11-08",
+      "v": 109.91
+    },
+    {
+      "d": "2025-11-09",
+      "v": 107.57
+    },
+    {
+      "d": "2025-11-10",
+      "v": 115.34
+    },
+    {
+      "d": "2025-11-11",
+      "v": 114.06
+    },
+    {
+      "d": "2025-11-12",
+      "v": 114.47
+    },
+    {
+      "d": "2025-11-13",
+      "v": 124.41
+    },
+    {
+      "d": "2025-11-14",
+      "v": 115.36
+    },
+    {
+      "d": "2025-11-15",
+      "v": 111.4
+    },
+    {
+      "d": "2025-11-16",
+      "v": 111.3
+    },
+    {
+      "d": "2025-11-17",
+      "v": 107.16
+    },
+    {
+      "d": "2025-11-18",
+      "v": 116.64
+    },
+    {
+      "d": "2025-11-19",
+      "v": 120.37
+    },
+    {
+      "d": "2025-11-20",
+      "v": 128.43
+    },
+    {
+      "d": "2025-11-21",
+      "v": 134.1
+    },
+    {
+      "d": "2025-11-22",
+      "v": 117.06
+    },
+    {
+      "d": "2025-11-23",
+      "v": 109.26
+    },
+    {
+      "d": "2025-11-24",
+      "v": 132.81
+    },
+    {
+      "d": "2025-11-25",
+      "v": 140.15
+    },
+    {
+      "d": "2025-11-26",
+      "v": 147.32
+    },
+    {
+      "d": "2025-11-27",
+      "v": 120.54
+    },
+    {
+      "d": "2025-11-28",
+      "v": 121.34
+    },
+    {
+      "d": "2025-11-29",
+      "v": 114.26
+    },
+    {
+      "d": "2025-11-30",
+      "v": 110.02
+    },
+    {
+      "d": "2025-12-01",
+      "v": 132.02
+    },
+    {
+      "d": "2025-12-02",
+      "v": 133.69
+    },
+    {
+      "d": "2025-12-03",
+      "v": 145.0,
+      "s": "gme"
+    },
+    {
+      "d": "2025-12-04",
+      "v": 129.55,
+      "s": "gme"
+    },
+    {
+      "d": "2025-12-05",
+      "v": 131.19,
+      "s": "gme"
+    },
+    {
+      "d": "2025-12-06",
+      "v": 107.98
+    },
+    {
+      "d": "2025-12-07",
+      "v": 103.6
+    },
+    {
+      "d": "2025-12-08",
+      "v": 105.74
+    },
+    {
+      "d": "2025-12-09",
+      "v": 114.99,
+      "s": "gme"
+    },
+    {
+      "d": "2025-12-10",
+      "v": 119.09,
+      "s": "gme"
+    }
+  ],
+  "settimane_gme": [
+    {
+      "w": 37,
+      "dal": "2026-09-07",
+      "al": "2026-09-13",
+      "v": 210.54
+    },
+    {
+      "w": 38,
+      "dal": "2026-09-14",
+      "al": "2026-09-20",
+      "v": 215.82
+    },
+    {
+      "w": 39,
+      "dal": "2026-09-21",
+      "al": "2026-09-27",
+      "v": 201.47
+    },
+    {
+      "w": 40,
+      "dal": "2026-09-28",
+      "al": "2026-10-04",
+      "v": 201.1
+    },
+    {
+      "w": 41,
+      "dal": "2026-10-05",
+      "al": "2026-10-11",
+      "v": 216.72
+    },
+    {
+      "w": 42,
+      "dal": "2026-10-12",
+      "al": "2026-10-18",
+      "v": 225.21
+    },
+    {
+      "w": 44,
+      "dal": "2026-10-26",
+      "al": "2026-11-01",
+      "v": 261.76
+    },
+    {
+      "w": 45,
+      "dal": "2026-11-02",
+      "al": "2026-11-08",
+      "v": 271.46
+    },
+    {
+      "w": 46,
+      "dal": "2026-11-09",
+      "al": "2026-11-15",
+      "v": 260.35
+    },
+    {
+      "w": 47,
+      "dal": "2026-11-16",
+      "al": "2026-11-22",
+      "v": 216.19
+    },
+    {
+      "w": 48,
+      "dal": "2026-11-23",
+      "al": "2026-11-29",
+      "v": 246.1
+    },
+    {
+      "w": 49,
+      "dal": "2026-11-30",
+      "al": "2026-12-06",
+      "v": 265.84
+    }
+  ],
+  "forward": {
+    "settimana": 49,
+    "pubblicato": "2026-12-07",
+    "scambi": 0,
+    "mese_corrente": {
+      "m": "2026-12",
+      "v": 261.45,
+      "code": "BL-M-2026-12",
+      "settimana": 47
+    },
+    "prodotti": [
+      {
+        "p": "Gennaio 2027",
+        "k": "M",
+        "m": "2027-01",
+        "code": "BL-M-2027-01",
+        "v": 260.42,
+        "prev": 260.42
+      },
+      {
+        "p": "Febbraio 2027",
+        "k": "M",
+        "m": "2027-02",
+        "code": "BL-M-2027-02",
+        "v": 245.58,
+        "prev": 245.58
+      },
+      {
+        "p": "Marzo 2027",
+        "k": "M",
+        "m": "2027-03",
+        "code": "BL-M-2027-03",
+        "v": 227.35,
+        "prev": 227.35
+      },
+      {
+        "p": "Q2 2027",
+        "k": "Q",
+        "mesi": [
+          "2027-04",
+          "2027-05",
+          "2027-06"
+        ],
+        "code": "BL-Q-2027-02",
+        "v": 149.82,
+        "prev": 149.82
+      }
+    ]
+  },
+  "fasce_mese": {
+    "m": "2026-11",
+    "F1": {
+      "v": 274.27,
+      "ore": 231
+    },
+    "F2": {
+      "v": 259.16,
+      "ore": 169
+    },
+    "F3": {
+      "v": 225.05,
+      "ore": 320
+    }
+  },
+  "zone_mese": {
+    "m": "2026-10",
+    "zone": [
+      {
+        "z": "Nord",
+        "v": 235.58
+      },
+      {
+        "z": "Centro Nord",
+        "v": 235.58
+      },
+      {
+        "z": "Centro Sud",
+        "v": 230.84
+      },
+      {
+        "z": "Sud",
+        "v": 212.0
+      },
+      {
+        "z": "Calabria",
+        "v": 211.28
+      },
+      {
+        "z": "Sicilia",
+        "v": 215.09
+      },
+      {
+        "z": "Sardegna",
+        "v": 199.17
+      }
+    ]
+  },
+  "meteo_am": {
+    "settimane": [
+      {
+        "dal": "2026-12-07",
+        "al": "2026-12-13",
+        "temp": "sotto",
+        "testo": "Anomalia anticiclonica con correnti fredde dai Balcani: temperature e precipitazioni sotto media su tutto il Paese."
+      },
+      {
+        "dal": "2026-12-14",
+        "al": "2026-12-20",
+        "temp": "sotto",
+        "testo": "Anomalia ciclonica dai Balcani: precipitazioni nella media, temperature ancora sotto la norma."
+      },
+      {
+        "dal": "2026-12-21",
+        "al": "2026-12-27",
+        "temp": "sopra",
+        "testo": "Le correnti fredde si attenuano con ingresso di masse d'aria atlantiche piu' miti: temperature in aumento (sopra media al centro-sud, nella media al nord), precipitazioni nella media."
+      },
+      {
+        "dal": "2026-12-28",
+        "al": "2027-01-03",
+        "temp": "sopra",
+        "testo": "Anomalia ciclonica di origine atlantica: piogge sopra media al nord e nella media al centro-sud, temperature sopra la norma ovunque."
+      }
+    ]
+  },
+  "news": [
+    {
+      "data": "2026-12-08",
+      "fonte": "ANSA",
+      "titolo": "Il prezzo del gas è in rialzo a ridosso dei 76 euro al megawattora",
+      "testo": "Il TTF di Amsterdam risale dai minimi di due mesi (+1,9%, vicino a 76 €/MWh) dopo la notizia di una petroliera carica di GNL urtata nello stretto di Hormuz, che fa temere interruzioni delle forniture dall'area.",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/08/il-prezzo-del-gas-e-in-rialzo-a-ridosso-dei-76-euro-al-megawattora_10bfb26c-dd24-4eb9-9b4c-c26d042c05da.html"
+    },
+    {
+      "data": "2026-12-07",
+      "fonte": "ANSA",
+      "titolo": "Poco mosso il petrolio a 83,07 dollari, in netto calo il prezzo del gas",
+      "testo": "Il WTI scende leggermente a 83,07 $/barile e il Brent resta stabile a 91,71 $, mentre il TTF di Amsterdam cala di circa il 5% a 76,26 €/MWh.",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/07/poco-mosso-il-petrolio-a-8307-dollari-in-netto-calo-il-prezzo-del-gas_08a241eb-95d2-4b65-be6a-943004ead22d.html"
+    },
+    {
+      "data": "2026-12-06",
+      "fonte": "ANSA",
+      "titolo": "Idroelettrico, i presidenti di sei Regioni chiedono di abolire l'articolo 78 della manovra",
+      "testo": "I presidenti di Umbria, Toscana, Sardegna, Campania, Emilia-Romagna e Puglia chiedono l'abolizione della norma che obbliga i produttori idroelettrici a cedere al GSE il 50-80% dell'energia a prezzo amministrato, giudicandola dannosa per investimenti e stabilità della rete a fronte di un beneficio minimo in bolletta.",
+      "url": "https://www.ansa.it/umbria/notizie/la_giunta_informa/2026/12/06/idroelettrico-i-presidenti-dei-sei-regioni-abolire-larticolo-78-della-manovra_dfa166bd-b29a-41e7-8af7-48532b3711d4.html"
+    }
+  ],
+  "fonti": {
+    "gme_mensile": {
+      "nome": "GME · Dati di sintesi mensile, ottobre 2026",
+      "url": "https://gme.mercatoelettrico.org/Portals/0/Documents/it-IT/202610_Dati_di_sintesi_mensile.pdf",
+      "tipo": "ufficiale"
+    },
+    "gme_giornaliero": {
+      "nome": "GME · Report giornaliero MGP (uno per giorno)",
+      "url": "https://www.mercatoelettrico.org/Home/Esiti/Elettricita/MGP/Statistiche/Rapporti/moduleId/9436/controller/StatRapportiME/action/Download?report=20261202MgpReportGiornaliero.pdf",
+      "tipo": "ufficiale"
+    },
+    "gme_settimanale": {
+      "nome": "GME · Report settimanale MGP/MTE n. 49/2026 (30 nov–6 dic)",
+      "url": "https://www.mercatoelettrico.org/Portals/0/Documents/it-IT/20261207MGPreportsettimanale49.pdf",
+      "tipo": "ufficiale"
+    },
+    "gme_fasce": {
+      "nome": "GME · Prezzo medio per fasce, novembre 2026",
+      "url": "https://gme.mercatoelettrico.org/Portals/0/Documents/it-IT/20261201PrezzomedioperfasceNovembre2026.pdf",
+      "tipo": "ufficiale"
+    },
+    "meteo": {
+      "nome": "ilMeteo.it · previsioni e archivio per stazione",
+      "url": "https://www.ilmeteo.it/portale/archivio-meteo/Milano/2025/Settembre",
+      "tipo": "aggregatore"
+    },
+    "meteo_am": {
+      "nome": "Aeronautica Militare · previsioni mensili",
+      "url": "https://www.meteoam.it/it/previsioni-mensili",
+      "tipo": "ufficiale"
+    },
+    "news": {
+      "nome": "ANSA, TgCom24, QualEnergia"
+    },
+    "terna": {
+      "nome": "ANSA · Terna, consumi elettrici di agosto 2026",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/09/21/terna-il-caldo-spinge-i-consumi-elettrici-di-agosto-a-165-sul-2025_537751f3-6057-42b5-b08a-c02c1099a04c.html",
+      "tipo": "aggregatore"
+    },
+    "gme_settimanale_prev": {
+      "nome": "GME · Report settimanale MGP/MTE n. 48/2026 (23–29 nov)",
+      "url": "https://www.mercatoelettrico.org/Portals/0/Documents/it-IT/20261130MGPreportsettimanale48.pdf",
+      "tipo": "ufficiale"
+    }
+  },
+  "temp": {
+    "dal": "2026-12-08",
+    "dal_ly": "2025-12-08",
+    "base_cdd": 22,
+    "regioni": {
+      "aosta-valley": {
+        "n": "Valle d'Aosta",
+        "a": "Nord",
+        "st": "Aosta aeroporto (LIMW)",
+        "fp": "Aosta",
+        "fc": [
+          [
+            -3,
+            7
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            -2,
+            7
+          ],
+          [
+            -4,
+            10
+          ],
+          [
+            1,
+            8
+          ]
+        ],
+        "ly": [
+          [
+            6.9,
+            14.6
+          ],
+          [
+            8.1,
+            11.5
+          ],
+          [
+            8.7,
+            13.7
+          ],
+          [
+            7.7,
+            18.4
+          ],
+          [
+            7.6,
+            17.3
+          ],
+          [
+            7.7,
+            17
+          ],
+          [
+            7.6,
+            13
+          ]
+        ],
+        "ok": false,
+        "why": "stazione con dati mancanti di notte e nel pomeriggio"
+      },
+      "piedmont": {
+        "n": "Piemonte",
+        "a": "Nord",
+        "st": "Torino Caselle (LIMF)",
+        "fp": "Torino",
+        "fc": [
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "ly": [
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            1,
+            14
+          ]
+        ],
+        "ok": true
+      },
+      "liguria": {
+        "n": "Liguria",
+        "a": "Nord",
+        "st": "Genova Sestri (LIMJ)",
+        "fp": "Genova",
+        "fc": [
+          [
+            6,
+            13
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            8,
+            12
+          ]
+        ],
+        "ly": [
+          [
+            9,
+            17
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            13,
+            16
+          ],
+          [
+            11,
+            16
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            9,
+            15
+          ]
+        ],
+        "ok": true
+      },
+      "lombardy": {
+        "n": "Lombardia",
+        "a": "Nord",
+        "st": "Milano Linate (LIML)",
+        "fp": "Milano",
+        "fc": [
+          [
+            -1,
+            9
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "ly": [
+          [
+            2,
+            13
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            -1,
+            12
+          ]
+        ],
+        "ok": true
+      },
+      "trentino-south-tyrol": {
+        "n": "Trentino-Alto Adige",
+        "a": "Nord",
+        "st": "Bolzano aeroporto (LIPB)",
+        "fp": "Bolzano",
+        "fc": [
+          [
+            -4,
+            4
+          ],
+          [
+            -2,
+            7
+          ],
+          [
+            -2,
+            8
+          ],
+          [
+            -2,
+            8
+          ],
+          [
+            -5,
+            7
+          ],
+          [
+            -7,
+            3
+          ],
+          [
+            -5,
+            8
+          ]
+        ],
+        "ly": [
+          [
+            9,
+            19
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            11,
+            18
+          ],
+          [
+            11,
+            22
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            12,
+            20
+          ],
+          [
+            8,
+            20
+          ]
+        ],
+        "ok": false,
+        "why": "stazione con dati mancanti di notte e nel pomeriggio"
+      },
+      "veneto": {
+        "n": "Veneto",
+        "a": "Nord",
+        "st": "Venezia Tessera (LIPZ)",
+        "fp": "Venezia",
+        "fc": [
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "ly": [
+          [
+            4,
+            12
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            14
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            1,
+            11
+          ]
+        ],
+        "ok": true
+      },
+      "friuli-venezia-giulia": {
+        "n": "Friuli-Venezia Giulia",
+        "a": "Nord",
+        "st": "Trieste (LIVT)",
+        "fp": "Trieste",
+        "fc": [
+          [
+            3,
+            9
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ],
+        "ly": [
+          [
+            8,
+            14
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            7,
+            13
+          ]
+        ],
+        "ok": true
+      },
+      "emilia-romagna": {
+        "n": "Emilia-Romagna",
+        "a": "Nord",
+        "st": "Bologna Borgo Panigale (LIPE)",
+        "fp": "Bologna",
+        "fc": [
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ]
+        ],
+        "ly": [
+          [
+            4,
+            13
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            4,
+            12
+          ]
+        ],
+        "ok": true
+      },
+      "tuscany": {
+        "n": "Toscana",
+        "a": "Centro",
+        "st": "Firenze Peretola (LIRQ)",
+        "fp": "Firenze",
+        "fc": [
+          [
+            -1,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            5,
+            10
+          ]
+        ],
+        "ly": [
+          [
+            1,
+            15
+          ],
+          [
+            1,
+            15
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            -1,
+            12
+          ]
+        ],
+        "ok": true
+      },
+      "marche": {
+        "n": "Marche",
+        "a": "Centro",
+        "st": "Ancona Falconara (LIPY)",
+        "fp": "Ancona",
+        "fc": [
+          [
+            3,
+            10
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            8,
+            11
+          ]
+        ],
+        "ly": [
+          [
+            3,
+            13
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            2,
+            13
+          ]
+        ],
+        "ok": true
+      },
+      "umbria": {
+        "n": "Umbria",
+        "a": "Centro",
+        "st": "Perugia Sant'Egidio (LIRZ)",
+        "fp": "Perugia",
+        "fc": [
+          [
+            -1,
+            8
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            -1,
+            9
+          ],
+          [
+            4,
+            9
+          ]
+        ],
+        "ly": [
+          [
+            0,
+            12
+          ],
+          [
+            -1,
+            7
+          ],
+          [
+            -1,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "ok": true
+      },
+      "lazio": {
+        "n": "Lazio",
+        "a": "Centro",
+        "st": "Roma Ciampino (LIRA)",
+        "fp": "Roma",
+        "fc": [
+          [
+            2,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            7,
+            13
+          ]
+        ],
+        "ly": [
+          [
+            5,
+            16
+          ],
+          [
+            5,
+            16
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            6,
+            15
+          ]
+        ],
+        "ok": true
+      },
+      "abruzzo": {
+        "n": "Abruzzo",
+        "a": "Sud",
+        "st": "nessuna stazione: dati da modello",
+        "fp": "L'Aquila",
+        "fc": [
+          [
+            -6,
+            6
+          ],
+          [
+            -1,
+            9
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            -2,
+            5
+          ],
+          [
+            -3,
+            4
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "ly": [
+          [
+            9.3,
+            20
+          ],
+          [
+            7.3,
+            20.3
+          ],
+          [
+            7.7,
+            20.6
+          ],
+          [
+            8.4,
+            20.1
+          ],
+          [
+            8.1,
+            20.3
+          ],
+          [
+            9.8,
+            21.4
+          ],
+          [
+            9.3,
+            19
+          ]
+        ],
+        "ok": false,
+        "why": "anno prima ricostruito da modello, non misurato"
+      },
+      "molise": {
+        "n": "Molise",
+        "a": "Sud",
+        "st": "nessuna stazione: dati da modello",
+        "fp": "Campobasso",
+        "fc": [
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            9
+          ]
+        ],
+        "ly": [
+          [
+            9.9,
+            21.2
+          ],
+          [
+            9.7,
+            20.8
+          ],
+          [
+            11.4,
+            21.0
+          ],
+          [
+            10.8,
+            17.2
+          ],
+          [
+            9.3,
+            19.2
+          ],
+          [
+            10.6,
+            20.7
+          ],
+          [
+            8.9,
+            17.3
+          ]
+        ],
+        "ok": false,
+        "why": "anno prima ricostruito da modello, non misurato"
+      },
+      "campania": {
+        "n": "Campania",
+        "a": "Sud",
+        "st": "Napoli Capodichino (LIRN)",
+        "fp": "Napoli",
+        "fc": [
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            7,
+            13
+          ]
+        ],
+        "ly": [
+          [
+            6,
+            17
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            6,
+            17
+          ],
+          [
+            5,
+            17
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            5,
+            15
+          ]
+        ],
+        "ok": true
+      },
+      "apulia": {
+        "n": "Puglia",
+        "a": "Sud",
+        "st": "Bari Palese (LIBD)",
+        "fp": "Bari",
+        "fc": [
+          [
+            5,
+            12
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            12
+          ]
+        ],
+        "ly": [
+          [
+            9,
+            15
+          ],
+          [
+            5,
+            16
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            6,
+            15
+          ]
+        ],
+        "ok": true
+      },
+      "basilicata": {
+        "n": "Basilicata",
+        "a": "Sud",
+        "st": "nessuna stazione: dati da modello",
+        "fp": "Potenza",
+        "fc": [
+          [
+            -1,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            9
+          ]
+        ],
+        "ly": [
+          [
+            9.1,
+            20.0
+          ],
+          [
+            9.3,
+            20.5
+          ],
+          [
+            10.6,
+            20.5
+          ],
+          [
+            9.2,
+            20.8
+          ],
+          [
+            9.0,
+            19.8
+          ],
+          [
+            9.1,
+            21.0
+          ],
+          [
+            9.1,
+            18.6
+          ]
+        ],
+        "ok": false,
+        "why": "anno prima ricostruito da modello, non misurato"
+      },
+      "calabria": {
+        "n": "Calabria",
+        "a": "Sud",
+        "st": "Lamezia Terme (LICA)",
+        "fp": "Lamezia Terme",
+        "fc": [
+          [
+            2,
+            12
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            3,
+            14
+          ]
+        ],
+        "ly": [
+          [
+            6,
+            17
+          ],
+          [
+            7,
+            18
+          ],
+          [
+            6,
+            18
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            11,
+            17
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            8,
+            18
+          ]
+        ],
+        "ok": true
+      },
+      "sicily": {
+        "n": "Sicilia",
+        "a": "Isole",
+        "st": "Palermo Punta Raisi (LICJ)",
+        "fp": "Palermo",
+        "fc": [
+          [
+            9,
+            15
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            13,
+            16
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            11,
+            16
+          ]
+        ],
+        "ly": [
+          [
+            12,
+            18
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            9,
+            16
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            10,
+            17
+          ]
+        ],
+        "ok": true
+      },
+      "sardinia": {
+        "n": "Sardegna",
+        "a": "Isole",
+        "st": "Cagliari Elmas (LIEE)",
+        "fp": "Cagliari",
+        "fc": [
+          [
+            7,
+            15
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            12,
+            15
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            16
+          ]
+        ],
+        "ly": [
+          [
+            11,
+            20
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            11,
+            18
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            7,
+            18
+          ],
+          [
+            11,
+            18
+          ],
+          [
+            7,
+            18
+          ]
+        ],
+        "ok": true
+      }
+    }
+  },
+  "sensibilita": {
+    "min": 1.5,
+    "max": 3.0,
+    "fonte_note": "Terna: ad agosto 2026 domanda elettrica +16,5% con notti in media 5 °C più calde del 2025 (circa 3% per grado, in piena estate). A fine settembre l'effetto del raffrescamento è minore: limite basso 1,5% per grado, nostra ipotesi."
+  },
+  "segnali": [],
+  "temp_mese": {
+    "mese": "2026-12",
+    "fino_al": "2026-12-07",
+    "fonte_note": "ilMeteo.it, archivio per stazione: dicembre 2026 appena iniziato, nessun giorno ancora trascorso nel mese al momento di questo giro (1 dicembre), quindi y26 riparte vuoto. y25 (dicembre 2025, giorno per giorno) ereditato da D0.temp_prox.y25, gia' raccolto e validato il mese scorso.",
+    "regioni": {
+      "piedmont": {
+        "y26": [
+          [
+            -1,
+            7
+          ],
+          [
+            -2,
+            7
+          ],
+          [
+            -2,
+            9
+          ],
+          [
+            -1,
+            12
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            -1,
+            9
+          ],
+          [
+            -1,
+            9
+          ]
+        ],
+        "y25": [
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            1,
+            14
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            -1,
+            12
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            7
+          ]
+        ]
+      },
+      "liguria": {
+        "y26": [
+          [
+            6,
+            13
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            9,
+            16
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            7,
+            13
+          ]
+        ],
+        "y25": [
+          [
+            8,
+            14
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            13,
+            16
+          ],
+          [
+            11,
+            16
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            11,
+            17
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            6,
+            10
+          ]
+        ]
+      },
+      "lombardy": {
+        "y26": [
+          [
+            -2,
+            7
+          ],
+          [
+            -3,
+            8
+          ],
+          [
+            -3,
+            5
+          ],
+          [
+            -3,
+            7
+          ],
+          [
+            -3,
+            10
+          ],
+          [
+            -3,
+            9
+          ],
+          [
+            -4,
+            8
+          ]
+        ],
+        "y25": [
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            -1,
+            12
+          ],
+          [
+            -1,
+            10
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            -1,
+            10
+          ],
+          [
+            -2,
+            10
+          ],
+          [
+            -2,
+            5
+          ],
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      "veneto": {
+        "y26": [
+          [
+            -2,
+            6
+          ],
+          [
+            -4,
+            6
+          ],
+          [
+            -3,
+            9
+          ],
+          [
+            -2,
+            13
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "y25": [
+          [
+            3,
+            8
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            14
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            -1,
+            11
+          ],
+          [
+            -2,
+            3
+          ],
+          [
+            -2,
+            9
+          ],
+          [
+            -1,
+            6
+          ]
+        ]
+      },
+      "friuli-venezia-giulia": {
+        "y26": [
+          [
+            -0.2,
+            5.5
+          ],
+          [
+            -0.4,
+            8.7
+          ],
+          [
+            0.8,
+            9.3
+          ],
+          [
+            5.8,
+            12.5
+          ],
+          [
+            3,
+            10.8
+          ],
+          [
+            1.8,
+            7.4
+          ],
+          [
+            2.4,
+            10.8
+          ]
+        ],
+        "y25": [
+          [
+            7,
+            13
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            2,
+            8
+          ]
+        ]
+      },
+      "emilia-romagna": {
+        "y26": [
+          [
+            0,
+            7
+          ],
+          [
+            -2,
+            7
+          ],
+          [
+            -2,
+            9
+          ],
+          [
+            -2,
+            10
+          ],
+          [
+            -1,
+            10
+          ],
+          [
+            -2,
+            9
+          ],
+          [
+            -1,
+            8
+          ]
+        ],
+        "y25": [
+          [
+            4,
+            7
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            -2,
+            11
+          ],
+          [
+            -3,
+            4
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      "tuscany": {
+        "y26": [
+          [
+            0,
+            11
+          ],
+          [
+            -4,
+            10
+          ],
+          [
+            -5,
+            10
+          ],
+          [
+            -6,
+            10
+          ],
+          [
+            -5,
+            12
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            1,
+            14
+          ]
+        ],
+        "y25": [
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            1,
+            15
+          ],
+          [
+            1,
+            15
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            -1,
+            12
+          ],
+          [
+            -1,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            -2,
+            12
+          ],
+          [
+            -4,
+            12
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            0,
+            10
+          ]
+        ]
+      },
+      "marche": {
+        "y26": [
+          [
+            5,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            -2,
+            8
+          ],
+          [
+            -3,
+            10
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "y25": [
+          [
+            3,
+            13
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      "umbria": {
+        "y26": [
+          [
+            3,
+            10
+          ],
+          [
+            -1,
+            10
+          ],
+          [
+            -2,
+            9
+          ],
+          [
+            -5,
+            8
+          ],
+          [
+            -4,
+            14
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            0,
+            10
+          ]
+        ],
+        "y25": [
+          [
+            -1,
+            8
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            -1,
+            7
+          ],
+          [
+            -1,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            -2,
+            10
+          ],
+          [
+            -4,
+            12
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            -2,
+            8
+          ]
+        ]
+      },
+      "lazio": {
+        "y26": [
+          [
+            4,
+            11
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            1,
+            11
+          ]
+        ],
+        "y25": [
+          [
+            5,
+            15
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            6,
+            16
+          ],
+          [
+            6,
+            16
+          ],
+          [
+            5,
+            16
+          ],
+          [
+            5,
+            16
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            11,
+            16
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            6,
+            17
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            3,
+            10
+          ]
+        ]
+      },
+      "campania": {
+        "y26": [
+          [
+            8,
+            13
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            6,
+            12
+          ]
+        ],
+        "y25": [
+          [
+            4,
+            17
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            5,
+            17
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            6,
+            17
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            6,
+            17
+          ],
+          [
+            5,
+            17
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            11,
+            18
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            5,
+            18
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            3,
+            10
+          ]
+        ]
+      },
+      "apulia": {
+        "y26": [
+          [
+            8,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            3,
+            9
+          ]
+        ],
+        "y25": [
+          [
+            4,
+            15
+          ],
+          [
+            7,
+            18
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            5,
+            16
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            3,
+            15
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            11,
+            20
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            5,
+            16
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            0,
+            9
+          ]
+        ]
+      },
+      "calabria": {
+        "y26": [
+          [
+            10,
+            17
+          ],
+          [
+            4,
+            15
+          ],
+          [
+            2,
+            15
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            3,
+            14
+          ]
+        ],
+        "y25": [
+          [
+            6,
+            19
+          ],
+          [
+            7,
+            19
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            6,
+            17
+          ],
+          [
+            5,
+            17
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            6,
+            17
+          ],
+          [
+            7,
+            18
+          ],
+          [
+            6,
+            18
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            11,
+            17
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            7,
+            18
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            11,
+            20
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            13,
+            16
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            5,
+            17
+          ],
+          [
+            6,
+            16
+          ],
+          [
+            11,
+            17
+          ],
+          [
+            5,
+            17
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            5,
+            16
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            6,
+            15
+          ]
+        ]
+      },
+      "sicily": {
+        "y26": [
+          [
+            10,
+            16
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            15
+          ]
+        ],
+        "y25": [
+          [
+            10,
+            17
+          ],
+          [
+            12,
+            28
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            11,
+            16
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            13,
+            18
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            9,
+            16
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            14,
+            18
+          ],
+          [
+            12,
+            19
+          ],
+          [
+            12,
+            19
+          ],
+          [
+            11,
+            17
+          ],
+          [
+            13,
+            18
+          ],
+          [
+            13,
+            16
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            11,
+            16
+          ],
+          [
+            14,
+            18
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            11,
+            17
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            11,
+            15
+          ]
+        ]
+      },
+      "sardinia": {
+        "y26": [
+          [
+            6,
+            17
+          ],
+          [
+            5,
+            18
+          ],
+          [
+            5,
+            18
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            2,
+            17
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            4,
+            16
+          ]
+        ],
+        "y25": [
+          [
+            6,
+            18
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            9,
+            16
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            7,
+            18
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            11,
+            20
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            11,
+            18
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            7,
+            18
+          ],
+          [
+            11,
+            18
+          ],
+          [
+            7,
+            18
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            13,
+            18
+          ],
+          [
+            14,
+            18
+          ],
+          [
+            13,
+            17
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            9,
+            16
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            7,
+            18
+          ],
+          [
+            7,
+            14
+          ]
+        ]
+      }
+    },
+    "giornaliere": {
+      "piedmont": [
+        {
+          "d": "2026-12-02",
+          "min": null,
+          "max": null
+        }
+      ],
+      "liguria": [
+        {
+          "d": "2026-12-02",
+          "min": 6,
+          "max": 13
+        }
+      ],
+      "lombardy": [
+        {
+          "d": "2026-12-02",
+          "min": -3,
+          "max": 8
+        }
+      ],
+      "veneto": [
+        {
+          "d": "2026-12-02",
+          "min": -4,
+          "max": 6
+        }
+      ],
+      "friuli-venezia-giulia": [
+        {
+          "d": "2026-12-02",
+          "min": -0.4,
+          "max": 8.7
+        }
+      ],
+      "emilia-romagna": [
+        {
+          "d": "2026-12-02",
+          "min": null,
+          "max": null
+        }
+      ],
+      "tuscany": [
+        {
+          "d": "2026-12-02",
+          "min": -4,
+          "max": 10
+        }
+      ],
+      "marche": [
+        {
+          "d": "2026-12-02",
+          "min": 1,
+          "max": 8
+        }
+      ],
+      "umbria": [
+        {
+          "d": "2026-12-02",
+          "min": -1,
+          "max": 10
+        }
+      ],
+      "lazio": [
+        {
+          "d": "2026-12-02",
+          "min": 2,
+          "max": 12
+        }
+      ],
+      "campania": [
+        {
+          "d": "2026-12-02",
+          "min": 6,
+          "max": 13
+        }
+      ],
+      "apulia": [
+        {
+          "d": "2026-12-02",
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "calabria": [
+        {
+          "d": "2026-12-02",
+          "min": 4,
+          "max": 15
+        }
+      ],
+      "sicily": [
+        {
+          "d": "2026-12-02",
+          "min": 11,
+          "max": 15
+        }
+      ],
+      "sardinia": [
+        {
+          "d": "2026-12-02",
+          "min": 5,
+          "max": 18
+        }
+      ]
+    },
+    "arch": {
+      "piedmont": "Torino",
+      "liguria": "Genova",
+      "lombardy": "Milano",
+      "veneto": "Venezia",
+      "friuli-venezia-giulia": "Trieste",
+      "emilia-romagna": "Bologna",
+      "tuscany": "Firenze",
+      "marche": "Ancona",
+      "umbria": "Perugia",
+      "lazio": "Roma",
+      "campania": "Napoli",
+      "apulia": "Bari",
+      "calabria": "Catanzaro",
+      "sicily": "Palermo",
+      "sardinia": "Cagliari"
+    },
+    "esclusi": {}
+  },
+  "ipotesi": {
+    "mese_prossimo": {
+      "v": [
+        -0.02,
+        0.02
+      ],
+      "nota": "ipotesi: fuori stagione di raffrescamento, +/-2%"
+    },
+    "trimestre": {
+      "v": [
+        -0.02,
+        0.02
+      ],
+      "nota": "ipotesi: nessuna previsione meteo affidabile"
+    }
+  },
+  "avvisi": [
+    "GME: la sintesi mensile di novembre 2026 (Baseload e prezzi zonali) non risulta ancora pubblicata; mantenuti i dati di ottobre 2026. Il prezzo medio per fasce resta quello di novembre 2026 (già aggiornato)."
+  ],
+  "controlli": {
+    "data": "2026-12-08T15:25:00+01:00",
+    "esiti": [
+      {
+        "c": "PUN doppia lettura",
+        "ok": true,
+        "nota": "4 valori nuovi (8/12=254.13, 9/12 domani=243.08, 2025-12-09=114.99, 2025-12-10=119.09) riletti due volte con domande diverse: coincidenti al centesimo in tutti i casi."
+      },
+      {
+        "c": "PUN coerenza interna (domani)",
+        "ok": true,
+        "nota": "Report di domani (9/12, feriale): Minimo 199.59 <= Baseload 243.08 <= Massimo 318.61 OK. |243.08 - (258.51+227.66)/2| = |243.08-243.085| = 0.005 <= 0.02 OK."
+      },
+      {
+        "c": "PUN variazione anomala",
+        "ok": true,
+        "nota": "Variazioni gg/gg: 2026-12-08: +0.6%, 2026-12-09 (domani): -4.3%. Nessuna oltre soglia 35%."
+      },
+      {
+        "c": "Mercato a termine",
+        "ok": true,
+        "nota": "Nessun nuovo report settimanale MGP/MTE pubblicato oggi (martedi'); l'ultimo resta il n. 49/2026 del 7/12, gia' salvato. Verificato elenco pagina report settimanali dicembre 2026."
+      },
+      {
+        "c": "Mensile GME",
+        "ok": false,
+        "nota": "Sintesi mensile di novembre 2026 non ancora pubblicata (404 su entrambi gli host GME); dati di ottobre 2026 mantenuti in D.mensile/zone_mese. Fasce di novembre 2026 gia' presenti e non toccate."
+      },
+      {
+        "c": "Stazioni meteo (ICAO)",
+        "ok": true,
+        "nota": "Le pagine '15-giorni' non mostrano piu' il codice ICAO (solo sigla provincia); verificato pero' nelle pagine archivio per Torino=LIMF, Genova=LIMJ, Milano=LIML, Ancona=LIPY, Perugia=LIRZ, Roma=LIRA, Napoli=LIRN: tutti coincidenti con l'atteso. Nessuna discrepanza riscontrata."
+      },
+      {
+        "c": "Temperature plausibili",
+        "ok": true,
+        "nota": "Tmin<=Tmax e range -30/50 rispettati per tutti i nuovi valori (fc 20 regioni, ly 15 regioni, y26 day6/day7 15 stazioni). Scostamento massima misurata 7/12 vs previsione fc[0] del giro precedente: tutte le regioni entro 3 gradi (max riscontrato: Toscana e Calabria +2/+3), ben sotto soglia 8 gradi. Piemonte: giorni 6 e 7 dicembre risultano entrambi -1/9 gradi; verificato con rilettura indipendente via pagina giornaliera (non solo tabella mensile): confermato per entrambi i giorni separatamente, non e' un artefatto di cache."
+      },
+      {
+        "c": "Campione storico",
+        "ok": true,
+        "nota": "Ricontrollati 3 valori gia' presenti in D0: PUN giornaliero 2026-12-03 (GME: 319.89, confermato); temperatura Lombardia 2026-12-02 (archivio Milano: -3/8, coincide con D0.temp_mese.regioni.lombardy.y26[1]); prezzo mensile 2026-08 (D0.mensile: 180.00, voce invariata in questo giro). Tutti coincidenti, nessuna correzione allo storico necessaria."
+      },
+      {
+        "c": "Notizie",
+        "ok": true,
+        "nota": "3 articoli ANSA (8/12, 7/12, 6/12), tutti entro 7 giorni e con url verificato funzionante; nessuno scartato. Nessun articolo pertinente trovato su TgCom24 o QualEnergia nella finestra 6-8/12."
+      },
+      {
+        "c": "Struttura",
+        "ok": true,
+        "nota": "JSON valido; tutte le chiavi di primo livello di D0 presenti; ogni regione ha 7 coppie in fc (e in ly per le 15 regioni ok:true); date in formato AAAA-MM-GG."
+      }
+    ]
+  },
+  "aggiornato_completo": "2026-12-08T15:25:00+01:00",
+  "temp_mesi": {
+    "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
+    "stazioni": {
+      "calabria": {
+        "2024-10": [
+          15.6,
+          25.2,
+          20.3
+        ],
+        "2024-11": [
+          10.2,
+          19.8,
+          15
+        ],
+        "2024-12": [
+          7.4,
+          15.9,
+          11.6
+        ],
+        "2025-01": [
+          7.4,
+          16.4,
+          12
+        ],
+        "2025-02": [
+          6.6,
+          15.6,
+          11.2
+        ],
+        "2025-03": [
+          10,
+          18.2,
+          14.1
+        ],
+        "2025-04": [
+          10.2,
+          19.4,
+          15.3
+        ],
+        "2025-05": [
+          14,
+          23.2,
+          19
+        ],
+        "2025-06": [
+          19.4,
+          28.8,
+          24.4
+        ],
+        "2025-07": [
+          21.3,
+          31.4,
+          26.8
+        ],
+        "2025-08": [
+          20.1,
+          30.4,
+          25.7
+        ],
+        "2025-09": [
+          17.7,
+          28.6,
+          null
+        ],
+        "2025-10": [
+          13.2,
+          23.1,
+          18.4
+        ],
+        "2025-11": [
+          9.5,
+          19.6,
+          14.4
+        ],
+        "2025-12": [
+          8.3,
+          17.3,
+          12.7
+        ],
+        "2026-01": [
+          6.9,
+          15.5,
+          11.3
+        ],
+        "2026-02": [
+          8.3,
+          15.9,
+          12.6
+        ],
+        "2026-03": [
+          7.7,
+          16.6,
+          12.3
+        ],
+        "2026-04": [
+          10.3,
+          19.7,
+          15.4
+        ],
+        "2026-05": [
+          14.1,
+          23.2,
+          19
+        ],
+        "2026-06": [
+          18.7,
+          28.4,
+          24.2
+        ],
+        "2026-07": [
+          21.4,
+          32.6,
+          27.5
+        ],
+        "2026-08": [
+          23.3,
+          31.9,
+          28
+        ],
+        "2026-09": [
+          18.4,
+          28.6,
+          23.8
+        ],
+        "2026-10": [
+          13.1,
+          23.7,
+          18.6
+        ],
+        "2026-11": [
+          12.3,
+          20.2,
+          16.4
+        ]
+      },
+      "lazio": {
+        "2024-10": [
+          14.8,
+          23,
+          18.8
+        ],
+        "2024-11": [
+          8.1,
+          17.7,
+          12.8
+        ],
+        "2024-12": [
+          4.5,
+          13.7,
+          8.7
+        ],
+        "2025-01": [
+          7,
+          14.2,
+          10.7
+        ],
+        "2025-02": [
+          6,
+          14.9,
+          10.3
+        ],
+        "2025-03": [
+          8.8,
+          16.8,
+          12.5
+        ],
+        "2025-04": [
+          10.4,
+          20.5,
+          15.3
+        ],
+        "2025-05": [
+          13.3,
+          23.8,
+          18.5
+        ],
+        "2025-06": [
+          19.3,
+          32.8,
+          25.9
+        ],
+        "2025-07": [
+          21.2,
+          31.8,
+          26.5
+        ],
+        "2025-08": [
+          20.8,
+          31.9,
+          26.4
+        ],
+        "2025-09": [
+          18.1,
+          27.8,
+          null
+        ],
+        "2025-10": [
+          12.5,
+          22.3,
+          17.2
+        ],
+        "2025-11": [
+          8.3,
+          17.7,
+          12.9
+        ],
+        "2025-12": [
+          5.9,
+          14.7,
+          9.9
+        ],
+        "2026-01": [
+          6,
+          13.2,
+          9.7
+        ],
+        "2026-02": [
+          7.9,
+          15.5,
+          11.6
+        ],
+        "2026-03": [
+          7.3,
+          16.5,
+          11.6
+        ],
+        "2026-04": [
+          10.2,
+          22.1,
+          16.2
+        ],
+        "2026-05": [
+          14.3,
+          24.7,
+          19.5
+        ],
+        "2026-06": [
+          20.1,
+          31.5,
+          25.9
+        ],
+        "2026-07": [
+          23.5,
+          34.3,
+          29
+        ],
+        "2026-08": [
+          23.8,
+          35.5,
+          29.5
+        ],
+        "2026-09": [
+          18.9,
+          29.9,
+          24.4
+        ],
+        "2026-10": [
+          13.7,
+          22.7,
+          18.1
+        ],
+        "2026-11": [
+          11.8,
+          18.1,
+          14.9
+        ]
+      },
+      "sicily": {
+        "2024-10": [
+          18.6,
+          24.6,
+          21.8
+        ],
+        "2024-11": [
+          15.2,
+          20.6,
+          18.1
+        ],
+        "2024-12": [
+          11,
+          16.4,
+          14.3
+        ],
+        "2025-01": [
+          10.9,
+          16.7,
+          14.1
+        ],
+        "2025-02": [
+          10,
+          15.9,
+          13.1
+        ],
+        "2025-03": [
+          12.5,
+          18.1,
+          15.6
+        ],
+        "2025-04": [
+          13.1,
+          19.2,
+          16.4
+        ],
+        "2025-05": [
+          16.5,
+          22.1,
+          19.6
+        ],
+        "2025-06": [
+          20.8,
+          28.8,
+          24.8
+        ],
+        "2025-07": [
+          24.8,
+          30.7,
+          27.7
+        ],
+        "2025-08": [
+          23.5,
+          29.4,
+          26.5
+        ],
+        "2025-09": [
+          21.8,
+          28.3,
+          null
+        ],
+        "2025-10": [
+          17.8,
+          23.6,
+          21
+        ],
+        "2025-11": [
+          13.7,
+          19.6,
+          16.9
+        ],
+        "2025-12": [
+          11.1,
+          17.3,
+          14.2
+        ],
+        "2026-01": [
+          11.6,
+          16.2,
+          14.1
+        ],
+        "2026-02": [
+          12.3,
+          16.8,
+          14.7
+        ],
+        "2026-03": [
+          10.7,
+          15.9,
+          13.5
+        ],
+        "2026-04": [
+          13,
+          19.6,
+          16.4
+        ],
+        "2026-05": [
+          17,
+          22.3,
+          19.7
+        ],
+        "2026-06": [
+          21.6,
+          28.2,
+          25.1
+        ],
+        "2026-07": [
+          25.4,
+          32.3,
+          28.8
+        ],
+        "2026-08": [
+          26,
+          31.7,
+          29.1
+        ],
+        "2026-09": [
+          22.4,
+          28.7,
+          25.9
+        ],
+        "2026-10": [
+          18.4,
+          24.2,
+          21.5
+        ],
+        "2026-11": [
+          17,
+          21.7,
+          19.5
+        ]
+      },
+      "liguria": {
+        "2024-10": [
+          16.9,
+          21.1,
+          19
+        ],
+        "2024-11": [
+          10.8,
+          16.9,
+          13.7
+        ],
+        "2024-12": [
+          8.1,
+          13.8,
+          10.8
+        ],
+        "2025-01": [
+          8,
+          12.6,
+          10.2
+        ],
+        "2025-02": [
+          8.1,
+          12.6,
+          10.1
+        ],
+        "2025-03": [
+          10.4,
+          16,
+          13.3
+        ],
+        "2025-04": [
+          13.2,
+          18.1,
+          15.7
+        ],
+        "2025-05": [
+          16,
+          20.5,
+          18.5
+        ],
+        "2025-06": [
+          22.3,
+          26.9,
+          24.6
+        ],
+        "2025-07": [
+          22.4,
+          27.2,
+          25
+        ],
+        "2025-08": [
+          22.6,
+          28.7,
+          25.6
+        ],
+        "2025-09": [
+          19.2,
+          24.3,
+          null
+        ],
+        "2025-10": [
+          14.6,
+          21.1,
+          17.7
+        ],
+        "2025-11": [
+          10.6,
+          16,
+          13.1
+        ],
+        "2025-12": [
+          9.2,
+          13.8,
+          11.3
+        ],
+        "2026-01": [
+          6.3,
+          11.3,
+          8.7
+        ],
+        "2026-02": [
+          8.9,
+          14.3,
+          11.5
+        ],
+        "2026-03": [
+          10.7,
+          16.5,
+          13.5
+        ],
+        "2026-04": [
+          13.7,
+          19.3,
+          16.6
+        ],
+        "2026-05": [
+          16.1,
+          21.8,
+          19.2
+        ],
+        "2026-06": [
+          21.9,
+          26.3,
+          24.3
+        ],
+        "2026-07": [
+          24.4,
+          29.4,
+          27.2
+        ],
+        "2026-08": [
+          25,
+          29.8,
+          27.5
+        ],
+        "2026-09": [
+          21.9,
+          27.3,
+          24.7
+        ],
+        "2026-10": [
+          16.5,
+          22.6,
+          19.2
+        ],
+        "2026-11": [
+          10.3,
+          15.1,
+          12.5
+        ]
+      },
+      "tuscany": {
+        "2024-10": [
+          14.3,
+          22.5,
+          17.8
+        ],
+        "2024-11": [
+          5.2,
+          17.1,
+          11
+        ],
+        "2024-12": [
+          2.1,
+          11.8,
+          6.9
+        ],
+        "2025-01": [
+          5.5,
+          13.2,
+          9.4
+        ],
+        "2025-02": [
+          5.4,
+          14.7,
+          9.8
+        ],
+        "2025-03": [
+          7.6,
+          17.8,
+          12.5
+        ],
+        "2025-04": [
+          9.7,
+          21.2,
+          15.6
+        ],
+        "2025-05": [
+          11.7,
+          24.4,
+          18.2
+        ],
+        "2025-06": [
+          18.6,
+          33.3,
+          26.4
+        ],
+        "2025-07": [
+          19.2,
+          32.7,
+          25.9
+        ],
+        "2025-08": [
+          18.9,
+          33.7,
+          26.4
+        ],
+        "2025-09": [
+          15.3,
+          27.7,
+          null
+        ],
+        "2025-10": [
+          9.9,
+          21.6,
+          15.7
+        ],
+        "2025-11": [
+          6.1,
+          16.1,
+          11
+        ],
+        "2025-12": [
+          4,
+          13.2,
+          8.1
+        ],
+        "2026-01": [
+          2.9,
+          11,
+          7
+        ],
+        "2026-02": [
+          6.4,
+          14.7,
+          10.3
+        ],
+        "2026-03": [
+          6.2,
+          17.3,
+          11.6
+        ],
+        "2026-04": [
+          9.4,
+          22.8,
+          16.2
+        ],
+        "2026-05": [
+          12.6,
+          25,
+          19
+        ],
+        "2026-06": [
+          17.5,
+          32.7,
+          25.3
+        ],
+        "2026-07": [
+          20.8,
+          35.6,
+          28.4
+        ],
+        "2026-08": [
+          21,
+          36.3,
+          28.7
+        ],
+        "2026-09": [
+          17.9,
+          31.3,
+          24.4
+        ],
+        "2026-10": [
+          11.4,
+          23.9,
+          17.4
+        ],
+        "2026-11": [
+          10.3,
+          16.3,
+          13.2
+        ]
+      },
+      "apulia": {
+        "2024-10": [
+          14.7,
+          23.7,
+          19.3
+        ],
+        "2024-11": [
+          8.8,
+          17.4,
+          13.2
+        ],
+        "2024-12": [
+          6.4,
+          14.1,
+          10.1
+        ],
+        "2025-01": [
+          6.1,
+          14.3,
+          10
+        ],
+        "2025-02": [
+          5.9,
+          13.9,
+          9.8
+        ],
+        "2025-03": [
+          8.5,
+          16.6,
+          12.6
+        ],
+        "2025-04": [
+          10.2,
+          18.8,
+          14.6
+        ],
+        "2025-05": [
+          13.4,
+          23.2,
+          18.7
+        ],
+        "2025-06": [
+          19.3,
+          29.2,
+          25.2
+        ],
+        "2025-07": [
+          21.2,
+          30.9,
+          26.8
+        ],
+        "2025-08": [
+          20.5,
+          29.8,
+          25.4
+        ],
+        "2025-09": [
+          17.9,
+          27.6,
+          null
+        ],
+        "2025-10": [
+          12.7,
+          20.7,
+          16.8
+        ],
+        "2025-11": [
+          9.1,
+          17.2,
+          13
+        ],
+        "2025-12": [
+          6.5,
+          14.5,
+          10.5
+        ],
+        "2026-01": [
+          4.8,
+          13.5,
+          9.2
+        ],
+        "2026-02": [
+          6.4,
+          15,
+          11.1
+        ],
+        "2026-03": [
+          6.6,
+          14.5,
+          10.8
+        ],
+        "2026-04": [
+          10.5,
+          19.4,
+          15.3
+        ],
+        "2026-05": [
+          13.6,
+          23.4,
+          19
+        ],
+        "2026-06": [
+          19,
+          29.4,
+          24.9
+        ],
+        "2026-07": [
+          22.2,
+          31.2,
+          27.1
+        ],
+        "2026-08": [
+          22.5,
+          33.3,
+          28.6
+        ],
+        "2026-09": [
+          20.2,
+          28.8,
+          24.8
+        ],
+        "2026-10": [
+          13.4,
+          22.0,
+          17.8
+        ],
+        "2026-11": [
+          11.2,
+          18.7,
+          15.1
+        ]
+      },
+      "umbria": {
+        "2024-10": [
+          13.2,
+          21.7,
+          16.9
+        ],
+        "2024-11": [
+          4.7,
+          15.9,
+          10
+        ],
+        "2024-12": [
+          2.5,
+          10.6,
+          6.3
+        ],
+        "2025-01": [
+          4.3,
+          12.2,
+          8.3
+        ],
+        "2025-02": [
+          3.7,
+          12.8,
+          7.9
+        ],
+        "2025-03": [
+          5.7,
+          15.8,
+          10.7
+        ],
+        "2025-04": [
+          7.5,
+          19.4,
+          13.3
+        ],
+        "2025-05": [
+          10.1,
+          23.2,
+          16.8
+        ],
+        "2025-06": [
+          17.8,
+          32.6,
+          25.4
+        ],
+        "2025-07": [
+          17.7,
+          32.3,
+          25.1
+        ],
+        "2025-08": [
+          17.4,
+          31.5,
+          24
+        ],
+        "2025-09": [
+          14.8,
+          26.6,
+          null
+        ],
+        "2025-10": [
+          9.4,
+          20.8,
+          14.8
+        ],
+        "2025-11": [
+          5.2,
+          15,
+          9.7
+        ],
+        "2025-12": [
+          2.2,
+          9.9,
+          5.7
+        ],
+        "2026-01": [
+          2.8,
+          10.8,
+          6.7
+        ],
+        "2026-02": [
+          5.1,
+          13.9,
+          9.3
+        ],
+        "2026-03": [
+          4.6,
+          15.1,
+          9.7
+        ],
+        "2026-04": [
+          7,
+          21.6,
+          14.4
+        ],
+        "2026-05": [
+          10.7,
+          24,
+          17.4
+        ],
+        "2026-06": [
+          16.6,
+          32.4,
+          24.8
+        ],
+        "2026-07": [
+          19.4,
+          34.4,
+          27.2
+        ],
+        "2026-08": [
+          20.2,
+          36.4,
+          27.9
+        ],
+        "2026-09": [
+          15.6,
+          29.9,
+          22.6
+        ],
+        "2026-10": [
+          10.9,
+          22.6,
+          16.3
+        ],
+        "2026-11": null
+      },
+      "marche": {
+        "2024-10": [
+          14.8,
+          21.5,
+          18
+        ],
+        "2024-11": [
+          7.5,
+          14.7,
+          11
+        ],
+        "2024-12": [
+          4.2,
+          11.4,
+          7.6
+        ],
+        "2025-01": [
+          4.5,
+          12.9,
+          8.9
+        ],
+        "2025-02": [
+          5,
+          11,
+          8
+        ],
+        "2025-03": [
+          7.2,
+          15,
+          11.1
+        ],
+        "2025-04": [
+          9,
+          18.1,
+          14.1
+        ],
+        "2025-05": [
+          12.8,
+          22.5,
+          17.9
+        ],
+        "2025-06": [
+          19.3,
+          29,
+          24.9
+        ],
+        "2025-07": [
+          19.5,
+          29.2,
+          25.2
+        ],
+        "2025-08": [
+          19.2,
+          28.6,
+          24.1
+        ],
+        "2025-09": [
+          16.4,
+          26.2,
+          null
+        ],
+        "2025-10": [
+          11,
+          19.9,
+          15.5
+        ],
+        "2025-11": [
+          6.8,
+          15.7,
+          11.1
+        ],
+        "2025-12": [
+          4.9,
+          11.6,
+          8.4
+        ],
+        "2026-01": [
+          4,
+          10.5,
+          6.8
+        ],
+        "2026-02": [
+          5.9,
+          13.9,
+          9.9
+        ],
+        "2026-03": [
+          6.5,
+          14.5,
+          10.7
+        ],
+        "2026-04": [
+          9.7,
+          19.5,
+          14.9
+        ],
+        "2026-05": [
+          12.9,
+          23.3,
+          18.6
+        ],
+        "2026-06": [
+          18.7,
+          29.4,
+          24.7
+        ],
+        "2026-07": [
+          20.6,
+          31.4,
+          26.5
+        ],
+        "2026-08": [
+          21.8,
+          32.4,
+          27.6
+        ],
+        "2026-09": [
+          16.9,
+          26.9,
+          22.1
+        ],
+        "2026-10": [
+          12.7,
+          21.1,
+          16.9
+        ],
+        "2026-11": null
+      },
+      "lombardy": {
+        "2024-10": [
+          12.7,
+          18.8,
+          15.6
+        ],
+        "2024-11": [
+          4.3,
+          11.9,
+          7.6
+        ],
+        "2024-12": [
+          0.3,
+          9.2,
+          4.2
+        ],
+        "2025-01": [
+          2.1,
+          7.9,
+          4.8
+        ],
+        "2025-02": [
+          3.4,
+          9.7,
+          6.4
+        ],
+        "2025-03": [
+          6,
+          15.2,
+          10.8
+        ],
+        "2025-04": [
+          10,
+          20,
+          15
+        ],
+        "2025-05": [
+          14,
+          23.6,
+          18.8
+        ],
+        "2025-06": [
+          20.8,
+          31.4,
+          26.3
+        ],
+        "2025-07": [
+          19.6,
+          30.3,
+          25.1
+        ],
+        "2025-08": [
+          19.8,
+          29.9,
+          24.7
+        ],
+        "2025-09": [
+          15.1,
+          24.9,
+          null
+        ],
+        "2025-10": [
+          9.4,
+          18.7,
+          13.9
+        ],
+        "2025-11": [
+          4.3,
+          12.5,
+          8.1
+        ],
+        "2025-12": [
+          3.5,
+          10.1,
+          6.4
+        ],
+        "2026-01": [
+          0.2,
+          6.5,
+          3.5
+        ],
+        "2026-02": [
+          4.1,
+          12.5,
+          8.1
+        ],
+        "2026-03": [
+          6.5,
+          15.9,
+          11.2
+        ],
+        "2026-04": [
+          11,
+          22.4,
+          16.8
+        ],
+        "2026-05": [
+          13.9,
+          25.1,
+          19.7
+        ],
+        "2026-06": [
+          20.4,
+          31.4,
+          26.1
+        ],
+        "2026-07": [
+          21.5,
+          32.8,
+          27.4
+        ],
+        "2026-08": [
+          21.6,
+          33.4,
+          27.6
+        ],
+        "2026-09": [
+          17.7,
+          27.7,
+          22.7
+        ],
+        "2026-10": [
+          11.4,
+          20.1,
+          15.5
+        ],
+        "2026-11": [
+          6.1,
+          11.8,
+          8.7
+        ]
+      },
+      "friuli-venezia-giulia": {
+        "2024-10": [
+          15.2,
+          20.3,
+          17.6
+        ],
+        "2024-11": [
+          8.7,
+          14.5,
+          11.4
+        ],
+        "2024-12": [
+          6.1,
+          10.9,
+          8.2
+        ],
+        "2025-01": [
+          6.6,
+          10.4,
+          8.3
+        ],
+        "2025-02": [
+          5.8,
+          10.3,
+          7.7
+        ],
+        "2025-03": [
+          8.9,
+          14.3,
+          11.3
+        ],
+        "2025-04": null,
+        "2025-05": null,
+        "2025-06": [
+          22,
+          29.3,
+          25.7
+        ],
+        "2025-07": [
+          21.5,
+          29.2,
+          25.5
+        ],
+        "2025-08": [
+          21.7,
+          27.9,
+          24.2
+        ],
+        "2025-09": [
+          17.9,
+          23.6,
+          null
+        ],
+        "2025-10": [
+          12.6,
+          18.3,
+          15
+        ],
+        "2025-11": [
+          9.4,
+          14.5,
+          11.7
+        ],
+        "2025-12": [
+          7.3,
+          12.5,
+          9.6
+        ],
+        "2026-01": [
+          4,
+          8.6,
+          6
+        ],
+        "2026-02": [
+          7,
+          11.7,
+          9.1
+        ],
+        "2026-03": [
+          8.4,
+          14.9,
+          11.5
+        ],
+        "2026-04": [
+          11.8,
+          18.9,
+          14.8
+        ],
+        "2026-05": [
+          15,
+          22.5,
+          18.9
+        ],
+        "2026-06": [
+          21.1,
+          28.6,
+          25
+        ],
+        "2026-07": [
+          22.6,
+          30,
+          26.6
+        ],
+        "2026-08": [
+          25.6,
+          34.5,
+          30.3
+        ],
+        "2026-09": [
+          19.8,
+          27,
+          23.5
+        ],
+        "2026-10": [
+          14,
+          20.6,
+          17.2
+        ],
+        "2026-11": [
+          8.0,
+          12.5,
+          10.1
+        ]
+      },
+      "campania": {
+        "2024-10": [
+          15.8,
+          24.1,
+          19.7
+        ],
+        "2024-11": [
+          10.1,
+          18.6,
+          14.3
+        ],
+        "2024-12": [
+          6.6,
+          15,
+          10.7
+        ],
+        "2025-01": [
+          6.7,
+          14.5,
+          10.9
+        ],
+        "2025-02": [
+          6.6,
+          15.5,
+          11.3
+        ],
+        "2025-03": [
+          9,
+          17.5,
+          13.4
+        ],
+        "2025-04": [
+          11.2,
+          20.3,
+          15.8
+        ],
+        "2025-05": [
+          14.6,
+          23.1,
+          19.1
+        ],
+        "2025-06": [
+          21.9,
+          31.1,
+          26.6
+        ],
+        "2025-07": [
+          22.7,
+          31.5,
+          27.2
+        ],
+        "2025-08": [
+          21.6,
+          31.5,
+          26.5
+        ],
+        "2025-09": [
+          18.9,
+          27.8,
+          null
+        ],
+        "2025-10": [
+          13.6,
+          22.2,
+          17.9
+        ],
+        "2025-11": [
+          9.3,
+          18.1,
+          13.7
+        ],
+        "2025-12": [
+          6.4,
+          15.9,
+          10.9
+        ],
+        "2026-01": [
+          6.2,
+          13.9,
+          10.4
+        ],
+        "2026-02": [
+          8.1,
+          15.7,
+          12.3
+        ],
+        "2026-03": [
+          7.8,
+          16.5,
+          12.3
+        ],
+        "2026-04": [
+          11.5,
+          21.1,
+          16.5
+        ],
+        "2026-05": [
+          15.6,
+          24.7,
+          20.2
+        ],
+        "2026-06": [
+          21.1,
+          30.8,
+          25.9
+        ],
+        "2026-07": [
+          23.8,
+          33.2,
+          28.9
+        ],
+        "2026-08": [
+          25,
+          34,
+          29.4
+        ],
+        "2026-09": [
+          20.4,
+          29.7,
+          25.1
+        ],
+        "2026-10": [
+          14.4,
+          22.9,
+          18.7
+        ],
+        "2026-11": [
+          12.4,
+          18.6,
+          15.4
+        ]
+      },
+      "emilia-romagna": {
+        "2024-10": [
+          14.2,
+          19.9,
+          16.8
+        ],
+        "2024-11": [
+          4.8,
+          12.5,
+          8.2
+        ],
+        "2024-12": [
+          1.2,
+          8.6,
+          4.6
+        ],
+        "2025-01": [
+          1.8,
+          9,
+          5.3
+        ],
+        "2025-02": [
+          3.9,
+          10,
+          6.7
+        ],
+        "2025-03": [
+          6.5,
+          15.5,
+          10.8
+        ],
+        "2025-04": [
+          9.8,
+          19.8,
+          14.7
+        ],
+        "2025-05": [
+          13.1,
+          24.2,
+          18.6
+        ],
+        "2025-06": [
+          20.3,
+          32.5,
+          26.8
+        ],
+        "2025-07": [
+          19.7,
+          31.4,
+          25.7
+        ],
+        "2025-08": [
+          20,
+          31.3,
+          25.4
+        ],
+        "2025-09": [
+          16.4,
+          26.9,
+          null
+        ],
+        "2025-10": [
+          9.8,
+          19.5,
+          14.4
+        ],
+        "2025-11": [
+          5.3,
+          12.9,
+          8.9
+        ],
+        "2025-12": [
+          4.1,
+          9.8,
+          6.8
+        ],
+        "2026-01": [
+          1,
+          6.4,
+          3.7
+        ],
+        "2026-02": [
+          5.2,
+          12.8,
+          8.8
+        ],
+        "2026-03": [
+          5.8,
+          15.3,
+          10.7
+        ],
+        "2026-04": [
+          10.6,
+          20.9,
+          15.8
+        ],
+        "2026-05": [
+          14,
+          25.1,
+          19.8
+        ],
+        "2026-06": [
+          20,
+          32.7,
+          26.7
+        ],
+        "2026-07": [
+          20.8,
+          32.7,
+          26.8
+        ],
+        "2026-08": [
+          22.1,
+          34.3,
+          28.2
+        ],
+        "2026-09": [
+          17.4,
+          28.5,
+          22.9
+        ],
+        "2026-10": [
+          11.3,
+          21.7,
+          16.2
+        ],
+        "2026-11": [
+          6.1,
+          11.4,
+          8.8
+        ]
+      },
+      "sardinia": {
+        "2024-10": [
+          16.6,
+          24.7,
+          20.7
+        ],
+        "2024-11": [
+          10.4,
+          21,
+          15.5
+        ],
+        "2024-12": [
+          5.6,
+          16.3,
+          10.4
+        ],
+        "2025-01": [
+          6.7,
+          16.4,
+          11.4
+        ],
+        "2025-02": [
+          8,
+          16.4,
+          12.2
+        ],
+        "2025-03": [
+          9.7,
+          18.5,
+          14.2
+        ],
+        "2025-04": [
+          11,
+          20.1,
+          15.7
+        ],
+        "2025-05": [
+          14,
+          25,
+          19.6
+        ],
+        "2025-06": [
+          19.6,
+          31.8,
+          25.9
+        ],
+        "2025-07": [
+          22.3,
+          33.5,
+          27.6
+        ],
+        "2025-08": [
+          20.9,
+          32.6,
+          26.6
+        ],
+        "2025-09": [
+          18.6,
+          29.4,
+          null
+        ],
+        "2025-10": [
+          14.5,
+          24.7,
+          19.4
+        ],
+        "2025-11": [
+          10.2,
+          19,
+          14.5
+        ],
+        "2025-12": [
+          9.5,
+          17,
+          13.2
+        ],
+        "2026-01": [
+          7.4,
+          15.1,
+          11.3
+        ],
+        "2026-02": [
+          9.1,
+          16.8,
+          13
+        ],
+        "2026-03": [
+          8.6,
+          17.1,
+          13
+        ],
+        "2026-04": [
+          10.5,
+          22,
+          16.3
+        ],
+        "2026-05": [
+          14.1,
+          25,
+          19.7
+        ],
+        "2026-06": [
+          19.1,
+          30.7,
+          25.2
+        ],
+        "2026-07": [
+          22.8,
+          35.1,
+          28.9
+        ],
+        "2026-08": [
+          24.3,
+          35.3,
+          29.5
+        ],
+        "2026-09": [
+          19.6,
+          31.5,
+          25.5
+        ],
+        "2026-10": [
+          16.1,
+          25.6,
+          20.6
+        ],
+        "2026-11": [
+          12,
+          21.9,
+          16.8
+        ]
+      },
+      "veneto": {
+        "2024-10": [
+          13.4,
+          19.1,
+          16
+        ],
+        "2024-11": [
+          4.4,
+          12.7,
+          8.4
+        ],
+        "2024-12": [
+          1.8,
+          9.3,
+          5.3
+        ],
+        "2025-01": [
+          3,
+          8.8,
+          5.7
+        ],
+        "2025-02": [
+          3.1,
+          10.3,
+          6.4
+        ],
+        "2025-03": [
+          6.8,
+          14.5,
+          10.8
+        ],
+        "2025-04": [
+          10.9,
+          18.2,
+          14.8
+        ],
+        "2025-05": [
+          13.6,
+          21.3,
+          17.8
+        ],
+        "2025-06": [
+          20.9,
+          28.6,
+          25.2
+        ],
+        "2025-07": [
+          20,
+          28.5,
+          24.3
+        ],
+        "2025-08": [
+          19.8,
+          28.3,
+          24.3
+        ],
+        "2025-09": [
+          16.5,
+          24.4,
+          null
+        ],
+        "2025-10": [
+          10.1,
+          17.8,
+          13.8
+        ],
+        "2025-11": [
+          5.5,
+          12.9,
+          8.9
+        ],
+        "2025-12": [
+          3.4,
+          10.5,
+          6.7
+        ],
+        "2026-01": [
+          1,
+          7.4,
+          3.6
+        ],
+        "2026-02": [
+          4.7,
+          10.8,
+          7.8
+        ],
+        "2026-03": [
+          6.7,
+          15,
+          11.1
+        ],
+        "2026-04": [
+          10.3,
+          19.4,
+          15.3
+        ],
+        "2026-05": [
+          14,
+          22.5,
+          18.6
+        ],
+        "2026-06": [
+          20,
+          28.8,
+          24.8
+        ],
+        "2026-07": [
+          21,
+          30.1,
+          26
+        ],
+        "2026-08": [
+          22,
+          31.2,
+          26.8
+        ],
+        "2026-09": [
+          18.6,
+          27.6,
+          23.4
+        ],
+        "2026-10": [
+          11.7,
+          20.9,
+          16
+        ],
+        "2026-11": [
+          6,
+          11.9,
+          8.7
+        ]
+      },
+      "piedmont": {
+        "2024-10": [
+          12.3,
+          18.5,
+          15.2
+        ],
+        "2024-11": [
+          3.1,
+          13.2,
+          7.5
+        ],
+        "2024-12": [
+          -0.3,
+          10.1,
+          4.4
+        ],
+        "2025-01": [
+          0.6,
+          8.1,
+          4.2
+        ],
+        "2025-02": [
+          2.8,
+          9.9,
+          6.1
+        ],
+        "2025-03": [
+          5.6,
+          14.6,
+          10.2
+        ],
+        "2025-04": [
+          9.4,
+          18.9,
+          14.3
+        ],
+        "2025-05": [
+          12.7,
+          22.3,
+          17.6
+        ],
+        "2025-06": [
+          19.6,
+          29.8,
+          24.7
+        ],
+        "2025-07": [
+          18.6,
+          29.2,
+          24.1
+        ],
+        "2025-08": [
+          19.3,
+          29.5,
+          24.5
+        ],
+        "2025-09": [
+          14.8,
+          23.7,
+          null
+        ],
+        "2025-10": [
+          10,
+          18.9,
+          14.2
+        ],
+        "2025-11": [
+          3.8,
+          12.7,
+          7.8
+        ],
+        "2025-12": [
+          3.3,
+          10.5,
+          6.4
+        ],
+        "2026-01": [
+          -0.5,
+          7.4,
+          3.1
+        ],
+        "2026-02": [
+          3.6,
+          12.6,
+          8
+        ],
+        "2026-03": [
+          5.7,
+          15.2,
+          10.5
+        ],
+        "2026-04": [
+          10.5,
+          21.5,
+          16.2
+        ],
+        "2026-05": [
+          13.2,
+          23.6,
+          18.5
+        ],
+        "2026-06": [
+          19.4,
+          31,
+          25.4
+        ],
+        "2026-07": [
+          21.1,
+          32.7,
+          27.3
+        ],
+        "2026-08": [
+          21.3,
+          32.4,
+          26.7
+        ],
+        "2026-09": [
+          17.5,
+          27.6,
+          22.4
+        ],
+        "2026-10": [
+          11,
+          19.6,
+          15.1
+        ],
+        "2026-11": [
+          4.8,
+          11.3,
+          8.1
+        ]
+      }
+    },
+    "esclusi": {
+      "friuli-venezia-giulia": {
+        "2025-04": "tabella giornaliera con i giorni 10–30 a 0/0/0: media del mese non valida",
+        "2025-05": "tabella giornaliera quasi tutta a 0/0/0 (dati reali solo l’8, il 30 e il 31): media non valida"
+      },
+      "marche": {
+        "2026-11": "5 giorni mancanti dalla tabella giornaliera (26-30 novembre)"
+      },
+      "umbria": {
+        "2026-11": "7 giorni mancanti dalla tabella giornaliera (24-30 novembre)"
+      }
+    }
+  },
+  "outlook": {
+    "c3s": {
+      "emesso": "2026-11-10",
+      "periodo": [
+        "2026-12",
+        "2027-01",
+        "2027-02"
+      ],
+      "etichetta": "inverno",
+      "temp": "sopra",
+      "testo": "Alta probabilita' di temperature sopra la media nell'inverno (dicembre-febbraio) nel sud-ovest del continente; anche nel resto d'Europa l'esito piu' probabile e' sopra media, con maggiore incertezza nelle regioni nord-orientali.",
+      "url": "https://climate.copernicus.eu/seasonal-forecasts"
+    },
+    "ilmeteo": {
+      "aggiornamento": "novembre 2026",
+      "mese_agg": "2026-11",
+      "letto": "2026-11-11",
+      "prossimo": "entro l'11 dicembre",
+      "url": "https://www.ilmeteo.it/portale/meteo-stagionali",
+      "modello": "ECMWF",
+      "trimestri": [
+        {
+          "mesi": [
+            "2026-12",
+            "2027-01",
+            "2027-02"
+          ],
+          "lo": 2,
+          "hi": 3,
+          "q": "fino a",
+          "testo": "anomalia positiva diffusa su tutte le regioni italiane, con estensione simile sul resto del continente"
+        },
+        {
+          "mesi": [
+            "2027-01",
+            "2027-02",
+            "2027-03"
+          ],
+          "lo": 2,
+          "hi": 3,
+          "q": "circa",
+          "testo": "l'anomalia positiva persiste su tutte le regioni, mentre sul resto d'Europa la situazione resta quella del mese precedente"
+        },
+        {
+          "mesi": [
+            "2027-02",
+            "2027-03",
+            "2027-04"
+          ],
+          "lo": 2,
+          "hi": 3,
+          "q": "",
+          "testo": "anomalia positiva diffusa sull'Italia, con cambiamenti limitati sul resto del continente"
+        },
+        {
+          "mesi": [
+            "2027-03",
+            "2027-04",
+            "2027-05"
+          ],
+          "lo": 2,
+          "hi": 3,
+          "q": "",
+          "testo": "l'anomalia positiva non si attenua sull'Italia, mentre cala su Europa orientale, Balcani e Grecia"
+        }
+      ]
+    }
+  },
+  "temp_prev": {
+    "letto": "2026-12-07",
+    "dal": "2026-12-14",
+    "fonte": "ilMeteo, previsione a lungo termine per localita' (giorni 8-14), aggiornamento del 7/12 ore 15:21",
+    "stazioni": {
+      "piedmont": [
+        [
+          -1,
+          6
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "liguria": [
+        [
+          8,
+          11
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "lombardy": [
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          8
+        ]
+      ],
+      "veneto": [
+        [
+          2,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "friuli-venezia-giulia": [
+        [
+          4,
+          9
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "emilia-romagna": [
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "tuscany": [
+        [
+          3,
+          10
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          -1,
+          8
+        ],
+        [
+          -1,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          7,
+          11
+        ]
+      ],
+      "marche": [
+        [
+          2,
+          10
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          -1,
+          7
+        ],
+        [
+          -1,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "umbria": [
+        [
+          2,
+          8
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          -1,
+          6
+        ],
+        [
+          -2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          6,
+          10
+        ]
+      ],
+      "lazio": [
+        [
+          7,
+          12
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          13
+        ]
+      ],
+      "campania": [
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          11,
+          14
+        ]
+      ],
+      "apulia": [
+        [
+          4,
+          11
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          9,
+          15
+        ]
+      ],
+      "calabria": [
+        [
+          2,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          6,
+          14
+        ]
+      ],
+      "sicily": [
+        [
+          10,
+          15
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          12,
+          17
+        ]
+      ],
+      "sardinia": [
+        [
+          10,
+          15
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          10,
+          16
+        ]
+      ]
+    }
+  },
+  "temp_prox": {
+    "mese": "2027-01",
+    "y25": {
+      "piedmont": [
+        [
+          1,
+          5
+        ],
+        [
+          -2,
+          7
+        ],
+        [
+          -5,
+          9
+        ],
+        [
+          -6,
+          6
+        ],
+        [
+          -4,
+          4
+        ],
+        [
+          -5,
+          6
+        ],
+        [
+          -5,
+          4
+        ],
+        [
+          -6,
+          6
+        ],
+        [
+          -2,
+          4
+        ],
+        [
+          -3,
+          11
+        ],
+        [
+          -1,
+          11
+        ],
+        [
+          -2,
+          8
+        ],
+        [
+          -1,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          -1,
+          5
+        ],
+        [
+          -1,
+          8
+        ],
+        [
+          -1,
+          5
+        ],
+        [
+          -3,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "liguria": [
+        [
+          6,
+          13
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          7,
+          10
+        ]
+      ],
+      "lombardy": [
+        [
+          -4,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          -1,
+          5
+        ],
+        [
+          -3,
+          4
+        ],
+        [
+          -3,
+          5
+        ],
+        [
+          -5,
+          3
+        ],
+        [
+          -6,
+          6
+        ],
+        [
+          -2,
+          3
+        ],
+        [
+          -4,
+          8
+        ],
+        [
+          -2,
+          10
+        ],
+        [
+          -4,
+          7
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          -3,
+          7
+        ],
+        [
+          -3,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          -2,
+          7
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "veneto": [
+        [
+          -3,
+          4
+        ],
+        [
+          -1,
+          5
+        ],
+        [
+          -1,
+          8
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          -2,
+          6
+        ],
+        [
+          -5,
+          2
+        ],
+        [
+          -3,
+          5
+        ],
+        [
+          -2,
+          9
+        ],
+        [
+          -2,
+          8
+        ],
+        [
+          -2,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          -1,
+          7
+        ],
+        [
+          -3,
+          6
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          -1,
+          7
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ]
+      ],
+      "friuli-venezia-giulia": [
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -1,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          -0.4,
+          7.9
+        ],
+        [
+          0.1,
+          7.6
+        ],
+        [
+          3.5,
+          8.3
+        ],
+        [
+          4.8,
+          8.5
+        ],
+        [
+          6.7,
+          10.2
+        ],
+        [
+          6.1,
+          11.3
+        ],
+        [
+          4.6,
+          9.5
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          13
+        ]
+      ],
+      "emilia-romagna": [
+        [
+          -2,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          -3,
+          3
+        ],
+        [
+          -5,
+          3
+        ],
+        [
+          -2,
+          3
+        ],
+        [
+          -1,
+          7
+        ],
+        [
+          -4,
+          10
+        ],
+        [
+          -1,
+          6
+        ],
+        [
+          -1,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          -1,
+          5
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          -1,
+          8
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "tuscany": [
+        [
+          -5,
+          6
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          -3,
+          6
+        ],
+        [
+          -6,
+          5
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          -4,
+          12
+        ],
+        [
+          -5,
+          7
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          -3,
+          12
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          7,
+          13
+        ]
+      ],
+      "marche": [
+        [
+          -3,
+          11
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          -1,
+          8
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          -2,
+          12
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "umbria": [
+        [
+          -5,
+          5
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          -5,
+          3
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          -1,
+          9
+        ],
+        [
+          -5,
+          8
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          -1,
+          15
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          -2,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ]
+      ],
+      "lazio": [
+        [
+          3,
+          11
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          -1,
+          8
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          -2,
+          11
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          6,
+          13
+        ]
+      ],
+      "campania": [
+        [
+          -4,
+          11
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          4,
+          14
+        ]
+      ],
+      "apulia": [
+        [
+          -2,
+          10
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          10,
+          18
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          2,
+          15
+        ]
+      ],
+      "calabria": [
+        [
+          1,
+          11
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          7,
+          20
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          10,
+          18
+        ],
+        [
+          9,
+          20
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          6,
+          17
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          5,
+          20
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          7,
+          16
+        ]
+      ],
+      "sicily": [
+        [
+          8,
+          16
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          16,
+          19
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          10,
+          15
+        ]
+      ],
+      "sardinia": [
+        [
+          4,
+          15
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          11,
+          18
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          7,
+          16
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          7,
+          13
+        ]
+      ]
+    }
+  },
+  "clima": {
+    "fonte": "ilMeteo.it, medie climatiche per stazione (medie mensili degli ultimi 30 anni)",
+    "url": "https://www.ilmeteo.it/portale/medie-climatiche/",
+    "letto": "2026-09-30",
+    "nota": "dato statico: non si aggiorna",
+    "stazioni": {
+      "piedmont": {
+        "st": "Torino-Caselle",
+        "citta": "Torino",
+        "m": [
+          [
+            -3,
+            6
+          ],
+          [
+            -1,
+            8
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            6,
+            17
+          ],
+          [
+            10,
+            21
+          ],
+          [
+            14,
+            25
+          ],
+          [
+            16,
+            28
+          ],
+          [
+            16,
+            27
+          ],
+          [
+            13,
+            23
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            -2,
+            7
+          ]
+        ]
+      },
+      "liguria": {
+        "st": "Genova-Sestri",
+        "citta": "Genova",
+        "m": [
+          [
+            5,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            11,
+            17
+          ],
+          [
+            14,
+            21
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            14,
+            20
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            6,
+            12
+          ]
+        ]
+      },
+      "lombardy": {
+        "st": "Milano-Linate",
+        "citta": "Milano",
+        "m": [
+          [
+            -2,
+            5
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            7,
+            18
+          ],
+          [
+            11,
+            22
+          ],
+          [
+            15,
+            26
+          ],
+          [
+            17,
+            29
+          ],
+          [
+            17,
+            28
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            -1,
+            5
+          ]
+        ]
+      },
+      "veneto": {
+        "st": "Venezia-Tessera",
+        "citta": "Venezia",
+        "m": [
+          [
+            -1,
+            6
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            12,
+            21
+          ],
+          [
+            16,
+            25
+          ],
+          [
+            18,
+            28
+          ],
+          [
+            17,
+            27
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      },
+      "friuli-venezia-giulia": {
+        "st": "Trieste-Porto",
+        "citta": "Trieste",
+        "m": [
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            10,
+            17
+          ],
+          [
+            14,
+            22
+          ],
+          [
+            18,
+            25
+          ],
+          [
+            20,
+            28
+          ],
+          [
+            20,
+            27
+          ],
+          [
+            17,
+            24
+          ],
+          [
+            13,
+            18
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        "diversa": true
+      },
+      "emilia-romagna": {
+        "st": "Bologna",
+        "citta": "Bologna",
+        "m": [
+          [
+            -2,
+            5
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            12,
+            23
+          ],
+          [
+            16,
+            27
+          ],
+          [
+            18,
+            30
+          ],
+          [
+            18,
+            29
+          ],
+          [
+            15,
+            25
+          ],
+          [
+            10,
+            19
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "tuscany": {
+        "st": "Firenze-Peretola",
+        "citta": "Firenze",
+        "m": [
+          [
+            1,
+            10
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            8,
+            19
+          ],
+          [
+            11,
+            23
+          ],
+          [
+            15,
+            27
+          ],
+          [
+            17,
+            31
+          ],
+          [
+            17,
+            31
+          ],
+          [
+            14,
+            27
+          ],
+          [
+            10,
+            21
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      "marche": {
+        "st": "Ancona-Falconara",
+        "citta": "Ancona",
+        "m": [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            11,
+            22
+          ],
+          [
+            14,
+            25
+          ],
+          [
+            16,
+            28
+          ],
+          [
+            17,
+            28
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      "umbria": {
+        "st": "Perugia",
+        "citta": "Perugia",
+        "m": [
+          [
+            0,
+            9
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            5,
+            17
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            12,
+            26
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            13,
+            26
+          ],
+          [
+            9,
+            20
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            2,
+            9
+          ]
+        ]
+      },
+      "lazio": {
+        "st": "Roma-Ciampino",
+        "citta": "Roma",
+        "m": [
+          [
+            3,
+            12
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            11,
+            23
+          ],
+          [
+            15,
+            27
+          ],
+          [
+            17,
+            30
+          ],
+          [
+            18,
+            30
+          ],
+          [
+            15,
+            27
+          ],
+          [
+            11,
+            22
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            4,
+            13
+          ]
+        ]
+      },
+      "campania": {
+        "st": "Napoli-Capodichino",
+        "citta": "Napoli",
+        "m": [
+          [
+            4,
+            13
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            12,
+            23
+          ],
+          [
+            16,
+            26
+          ],
+          [
+            18,
+            29
+          ],
+          [
+            18,
+            30
+          ],
+          [
+            15,
+            26
+          ],
+          [
+            12,
+            22
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            5,
+            14
+          ]
+        ]
+      },
+      "apulia": {
+        "st": "Bari",
+        "citta": "Bari",
+        "m": [
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            17,
+            26
+          ],
+          [
+            19,
+            28
+          ],
+          [
+            19,
+            28
+          ],
+          [
+            17,
+            25
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            9,
+            17
+          ],
+          [
+            6,
+            14
+          ]
+        ]
+      },
+      "calabria": {
+        "st": "Lamezia",
+        "citta": "Catanzaro",
+        "m": [
+          [
+            6,
+            14
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            12,
+            22
+          ],
+          [
+            16,
+            26
+          ],
+          [
+            18,
+            29
+          ],
+          [
+            18,
+            29
+          ],
+          [
+            16,
+            27
+          ],
+          [
+            13,
+            23
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            7,
+            15
+          ]
+        ]
+      },
+      "sicily": {
+        "st": "Palermo-Boccadifalco",
+        "citta": "Palermo",
+        "m": [
+          [
+            9,
+            14
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            16
+          ],
+          [
+            12,
+            19
+          ],
+          [
+            15,
+            23
+          ],
+          [
+            19,
+            27
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            22,
+            30
+          ],
+          [
+            20,
+            27
+          ],
+          [
+            16,
+            23
+          ],
+          [
+            13,
+            19
+          ],
+          [
+            10,
+            16
+          ]
+        ],
+        "diversa": true
+      },
+      "sardinia": {
+        "st": "Cagliari",
+        "citta": "Cagliari",
+        "m": [
+          [
+            6,
+            14
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            12,
+            22
+          ],
+          [
+            16,
+            27
+          ],
+          [
+            19,
+            30
+          ],
+          [
+            19,
+            30
+          ],
+          [
+            17,
+            27
+          ],
+          [
+            14,
+            23
+          ],
+          [
+            10,
+            18
+          ],
+          [
+            7,
+            15
+          ]
+        ]
+      }
+    }
+  }
+}
