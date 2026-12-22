@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-22T16:07:33+01:00",
+  "aggiornato": "2026-12-22T16:25:37+01:00",
   "oggi": "2026-12-22",
   "mensile": [
     {
@@ -2224,7 +2224,12 @@
         ],
         "ok": true
       }
-    }
+    },
+    "attuale_c": 7.4,
+    "max_oggi_c": 7.7,
+    "min_oggi_c": 2.9,
+    "fonte_meteo": "Open-Meteo",
+    "aggiornato_meteo": "2026-12-22T16:25:37+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -4754,7 +4759,7 @@
     "GME: la sintesi mensile di novembre 2026 (Baseload e prezzi zonali) non risulta ancora pubblicata; mantenuti i dati di ottobre 2026. Il prezzo medio per fasce resta quello di novembre 2026 (già aggiornato)."
   ],
   "controlli": {
-    "data": "2026-12-22T16:07:33+01:00",
+    "data": "2026-12-22T16:25:37+01:00",
     "esiti": [
       {
         "c": "PUN doppia lettura",
@@ -4810,6 +4815,16 @@
         "c": "Sync automatico GitHub Actions",
         "ok": true,
         "nota": "Timestamp aggiornato e struttura JSON verificata; inserimento dati esterni da collegare."
+      },
+      {
+        "c": "Meteo Open-Meteo",
+        "ok": true,
+        "nota": "Aggiornata temperatura di riferimento (7.4 °C)."
+      },
+      {
+        "c": "Sync automatico GitHub Actions",
+        "ok": true,
+        "nota": "Timestamp aggiornato e struttura JSON verificata."
       }
     ]
   },
