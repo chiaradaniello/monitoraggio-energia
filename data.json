@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-22T17:05:23+01:00",
+  "aggiornato": "2026-12-22T17:24:51+01:00",
   "oggi": "2026-12-22",
   "mensile": [
     {
@@ -2225,11 +2225,11 @@
         "ok": true
       }
     },
-    "attuale_c": 6.3,
+    "attuale_c": 6.0,
     "max_oggi_c": 7.7,
     "min_oggi_c": 2.9,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-22T17:05:23+01:00"
+    "aggiornato_meteo": "2026-12-22T17:24:51+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -4759,7 +4759,7 @@
     "GME: la sintesi mensile di novembre 2026 (Baseload e prezzi zonali) non risulta ancora pubblicata; mantenuti i dati di ottobre 2026. Il prezzo medio per fasce resta quello di novembre 2026 (già aggiornato)."
   ],
   "controlli": {
-    "data": "2026-12-22T17:05:23+01:00",
+    "data": "2026-12-22T17:24:51+01:00",
     "esiti": [
       {
         "c": "PUN doppia lettura",
@@ -4814,7 +4814,7 @@
       {
         "c": "Meteo Open-Meteo",
         "ok": true,
-        "nota": "Aggiornata temperatura di riferimento (6.3 °C)."
+        "nota": "Aggiornata temperatura di riferimento (6.0 °C)."
       },
       {
         "c": "Sync automatico GitHub Actions",
@@ -4823,7 +4823,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-22T17:05:23+01:00",
+  "aggiornato_completo": "2026-12-22T17:24:51+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
