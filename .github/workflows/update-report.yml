@@ -2,8 +2,8 @@ name: Aggiorna report energia
 
 on:
   schedule:
-    # 13:05 UTC = 14:05 CET (inverno) / 15:05 CEST (estate)
-    - cron: "5 13 * * *"
+# 08:00 UTC = 09:00 CET (inverno). In estate (CEST) usa "0 7 * * *"
+  - cron: "0 8 * * *"
   workflow_dispatch: {}
 
 permissions:
