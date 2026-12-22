@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-22T17:36:10+01:00",
+  "aggiornato": "2026-12-22T17:45:06+01:00",
   "oggi": "2026-12-22",
   "mensile": [
     {
@@ -2376,11 +2376,11 @@
         "ok": true
       }
     },
-    "attuale_c": 5.9,
+    "attuale_c": 5.6,
     "max_oggi_c": 8,
     "min_oggi_c": 3,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-22T17:36:10+01:00"
+    "aggiornato_meteo": "2026-12-22T17:45:06+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -5748,12 +5748,12 @@
   },
   "avvisi": [],
   "controlli": {
-    "data": "2026-12-22T17:36:10+01:00",
+    "data": "2026-12-22T17:45:06+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
         "ok": true,
-        "nota": "Giorni aggiunti: 14 (2026-12-18=201.63, 2026-12-19=186.38, 2026-12-20=185.81, 2026-12-21=197.44, 2026-12-22=187.88), domani 2026-12-23=191.71."
+        "nota": "Giorni aggiunti: 0 (nessuno nuovo), domani 2026-12-23=191.71."
       },
       {
         "c": "Sintesi mensile e fasce GME",
@@ -5768,7 +5768,7 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 21); Milano attuale 5.9 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 21); Milano attuale 5.6 °C."
       },
       {
         "c": "Notizie energia (RSS)",
@@ -5782,7 +5782,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-22T17:36:10+01:00",
+  "aggiornato_completo": "2026-12-22T17:45:06+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
