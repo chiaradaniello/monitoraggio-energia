@@ -1,6 +1,6 @@
 {
-  "aggiornato": "2026-12-08T15:25:00+01:00",
-  "oggi": "2026-12-08",
+  "aggiornato": "2026-12-22T16:07:33+01:00",
+  "oggi": "2026-12-22",
   "mensile": [
     {
       "m": "2024-08",
@@ -4754,7 +4754,7 @@
     "GME: la sintesi mensile di novembre 2026 (Baseload e prezzi zonali) non risulta ancora pubblicata; mantenuti i dati di ottobre 2026. Il prezzo medio per fasce resta quello di novembre 2026 (già aggiornato)."
   ],
   "controlli": {
-    "data": "2026-12-08T15:25:00+01:00",
+    "data": "2026-12-22T16:07:33+01:00",
     "esiti": [
       {
         "c": "PUN doppia lettura",
@@ -4805,6 +4805,11 @@
         "c": "Struttura",
         "ok": true,
         "nota": "JSON valido; tutte le chiavi di primo livello di D0 presenti; ogni regione ha 7 coppie in fc (e in ly per le 15 regioni ok:true); date in formato AAAA-MM-GG."
+      },
+      {
+        "c": "Sync automatico GitHub Actions",
+        "ok": true,
+        "nota": "Timestamp aggiornato e struttura JSON verificata; inserimento dati esterni da collegare."
       }
     ]
   },
