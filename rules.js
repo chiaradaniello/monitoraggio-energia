@@ -1,6 +1,5 @@
 // Regole di calcolo e configurazione della struttura del report (modificabili liberamente)
 window.REPORT_RULES = {
-  // Sezioni visibili/attive del report (puoi impostare false per nascondere una sezione)
   sections: {
     impatto: true,
     prezzo: true,
@@ -9,30 +8,24 @@ window.REPORT_RULES = {
     notizie: true,
     fonti: true
   },
-
-  // Soglia di direzione per frecce e pillole (%)
   directionThresholdPct: 0.05,
-
-  // Fallback quando mancano previsioni meteo affidabili
+  heatingThresholdC: 18,
+  hddSensitivity: { min: 1.0, max: 2.0 },
   defaultIpotesi: {
     mese_prossimo: { v: [0, 0.02], nota: 'ipotesi: tendenza AM sopra la media' },
     trimestre: { v: [-0.02, 0.02], nota: 'ipotesi: nessuna previsione meteo affidabile' }
   },
-
-  // Calcolo Cooling Degree Days (CDD) giornaliero per singola temperatura massima Tmax e soglia base
   dailyCdd(tmax, baseCdd) {
     return Math.max(tmax - baseCdd, 0);
   },
-
-  // Stima variazione % volumi da delta CDD medio giornaliero e parametri sensibilita { min, max }
+  dailyHdd(tmax, baseHdd = 18) {
+    return Math.max(baseHdd - tmax, 0);
+  },
   estimateVolumeRange(dCddPerDay, sensibilita) {
     const minS = sensibilita && typeof sensibilita.min === 'number' ? sensibilita.min : 0;
     const maxS = sensibilita && typeof sensibilita.max === 'number' ? sensibilita.max : 0;
     return [minS * dCddPerDay / 100, maxS * dCddPerDay / 100];
   },
-
-  // Prezzo medio stimato del mese corrente:
-  // combina i giorni pubblicati (pubValues) con il prezzo forward mensile (fwPrice) sui giorni residui (nd - n)
   estimateCurrentMonthPrice(pubValues, nd, fwPrice) {
     const n = pubValues.length;
     const sum = pubValues.reduce((s, v) => s + v, 0);
@@ -48,8 +41,6 @@ window.REPORT_RULES = {
       sum
     };
   },
-
-  // Prezzo effettivo pagato nella calcolatrice in base alla modalità ('no' | 'vol' | 'cap')
   effectivePrice({ mode, pct, marketPrice, prevYearPrice, forwardPrice }) {
     if (marketPrice == null) return null;
     if (mode === 'vol' && pct != null) {
@@ -63,7 +54,5 @@ window.REPORT_RULES = {
     }
     return marketPrice;
   },
-
-  // Rischio su oscillazione di prezzo (0.1 * O di default)
   priceShockFactor: 0.1
 };
