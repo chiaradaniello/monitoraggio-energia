@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-23T12:47:10+01:00",
+  "aggiornato": "2026-12-23T13:00:54+01:00",
   "oggi": "2026-12-23",
   "mensile": [
     {
@@ -964,6 +964,13 @@
     {
       "data": "2026-12-23",
       "fonte": "ANSA",
+      "titolo": "Pichetto, disponibilità da Comuni e Regioni a ospitare centrale nucleare",
+      "testo": "Manifestata al ministro. \"Ci sono aree più sensibili nel paese\"",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/pichetto-disponibilita-da-comuni-e-regioni-a-ospitare-centrale-nucleare_47c8bdfc-7d1f-491e-8d51-a96e299de2dd.html"
+    },
+    {
+      "data": "2026-12-23",
+      "fonte": "ANSA",
       "titolo": "Pichetto, decreto attuativo su nucleare trasmesso ieri a Palazzo Chigi",
       "testo": "Previsto dalla legge delega approvata ad ottobre dal parlamento",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/pichetto-decreto-attuativo-su-nucleare-trasmesso-ieri-a-palazzo-chigi_f195f369-4dd6-4b0b-a2c0-550cd50fa229.html"
@@ -981,13 +988,6 @@
       "titolo": "I futures su gas a 70 euro, seduta volatile",
       "testo": "Oscilla il prezzo del gas naturale ad Amsterdam",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/i-futures-su-gas-a-70-euro-seduta-volatile_dfab6c73-8249-4485-b1ab-9849fbd33b39.html"
-    },
-    {
-      "data": "2026-12-23",
-      "fonte": "ANSA",
-      "titolo": "Prezzo petrolio in ribasso, Wti scambiato a 83,55 dollari",
-      "testo": "Brent passa di mano a 92,69 dollari",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/prezzo-petrolio-in-ribasso-wti-scambiato-a-8355-dollari_aa7652ca-3fe1-4cba-9ade-1472bdd895d1.html"
     }
   ],
   "fonti": {
@@ -1120,7 +1120,7 @@
           ],
           [
             0,
-            7
+            8
           ],
           [
             2,
@@ -1253,7 +1253,7 @@
             7
           ],
           [
-            2,
+            1,
             5
           ],
           [
@@ -1452,7 +1452,7 @@
         "fc": [
           [
             5,
-            12
+            11
           ],
           [
             6,
@@ -1523,7 +1523,7 @@
           ],
           [
             4,
-            7
+            8
           ],
           [
             2,
@@ -1585,7 +1585,7 @@
         "fp": "Firenze",
         "fc": [
           [
-            6,
+            5,
             13
           ],
           [
@@ -1787,7 +1787,7 @@
         "fc": [
           [
             5,
-            14
+            13
           ],
           [
             4,
@@ -2191,11 +2191,11 @@
         "fp": "Lamezia Terme",
         "fc": [
           [
-            10,
+            9,
             14
           ],
           [
-            9,
+            8,
             16
           ],
           [
@@ -2263,7 +2263,7 @@
           ],
           [
             13,
-            15
+            16
           ],
           [
             13,
@@ -2386,11 +2386,11 @@
         "ok": true
       }
     },
-    "attuale_c": 6.2,
+    "attuale_c": 6.4,
     "max_oggi_c": 7,
     "min_oggi_c": 3,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-23T12:47:10+01:00"
+    "aggiornato_meteo": "2026-12-23T13:00:54+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -5818,7 +5818,7 @@
   },
   "avvisi": [],
   "controlli": {
-    "data": "2026-12-23T12:47:10+01:00",
+    "data": "2026-12-23T13:00:54+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -5838,12 +5838,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 22); Milano attuale 6.2 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 22); Milano attuale 6.4 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 23 articoli recenti su energia/gas."
+        "nota": "Aggiornati 22 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -5852,7 +5852,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-23T12:47:10+01:00",
+  "aggiornato_completo": "2026-12-23T13:00:54+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
