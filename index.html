@@ -922,6 +922,12 @@ const IT=area();
 const dCddDay=(IT.c26-IT.c25)/N;
 const SEN=D.sensibilita;
 const volLo=SEN.min*dCddDay/100,volHi=SEN.max*dCddDay/100;
+const BASE_HDD=(window.REPORT_RULES&&typeof window.REPORT_RULES.heatingThresholdC==='number')?window.REPORT_RULES.heatingThresholdC:18;
+const SEN_HDD=(window.REPORT_RULES&&window.REPORT_RULES.hddSensitivity)||{min:1.0,max:2.0};
+const hddArea=(a)=>{const s=OK.filter(r=>!a||(a==='Sud'?(r.a==='Sud'||r.a==='Isole'):r.a===a));const hdd=arr=>arr.reduce((t,x)=>t+Math.max(BASE_HDD-x[1],0),0);const av=fn=>s.reduce((t,r)=>t+fn(r),0)/s.length;return {h26:av(r=>hdd(r.fc)),h25:av(r=>hdd(r.ly))};};
+const ITH=hddArea();
+const dHddDay=(ITH.h26-ITH.h25)/N;
+const hddLo=SEN_HDD.min*dHddDay/100,hddHi=SEN_HDD.max*dHddDay/100;
 
 /* month temperature model: measured days + forecast, same stations */
 const TM=D.temp_mese,MON=TM.mese,MD=dim(MON),FS=+D.temp.dal.slice(8),MSH=MESI[+MON.slice(5)-1],MLN=ML[+MON.slice(5)-1];
@@ -974,7 +980,7 @@ const SCB=D.forward.scambi===0?'0 contratti scambiati in settimana':'pochi scamb
 function renderImpact(){
   const lyM=addM(curM,-12),lyN=addM(nm,-12),nmL=ML[+nm.slice(5)-1],yr=m=>m.slice(0,4);
   const H=[
-    {h:cap(MLN),cmp:MSH+' '+yr(lyM),hs:'PUN 1–'+CUR.n+' '+MESI[+curM.slice(5)-1]+' '+yr(curM)+(CUR.n>=CUR.nd?' · mese completo':' · '+CUR.n+' giorni su '+CUR.nd+' pubblicati'+(CUR.fw?', restanti '+(CUR.nd-CUR.n)+' al prezzo a termine del mese':', restanti uguali alla media')),p:prS,rp:4,rv:2,v:[mVolLo,mVolHi],
+    {h:cap(MLN),cmp:MSH+' '+yr(lyM),hs:'PUN 1–'+mtd.length+' '+MESI[+curM.slice(5)-1]+' '+yr(curM)+(mtd.length>=CUR.nd?' · mese completo':' · '+mtd.length+' giorni su '+CUR.nd+' pubblicati'+(tom.d.startsWith(curM)?' + domani':'')+(CUR.fw?', restanti '+(CUR.nd-CUR.n)+' al prezzo a termine del mese':', restanti uguali alla media')),p:prS,rp:4,rv:2,v:[mVolLo,mVolHi],
      pc:'<span class="yl">'+yr(curM)+'</span>'+nl(CUR.v,'#reg-giorni',CUR.fw?'Media dei '+CUR.n+' report giornalieri GME di '+MLN+' '+yr(curM)+' ('+f(pS)+') e, per i '+(CUR.nd-CUR.n)+' giorni restanti, mercato a termine del mese ('+f(CUR.fw.v)+', report GME settimana '+CUR.fw.w+')':'Media dei '+pub.length+' report giornalieri GME di '+MLN+' '+yr(curM)+' (elenco nelle fonti, in fondo)')+'<span class="yl">'+yr(lyM)+'</span>'+nl(act[lyM],mURL(lyM),'GME, Dati di sintesi mensile '+mLong(lyM)+': '+WHERE_M(lyM)),
      vc:'eccesso della massima sopra i '+BASE+' °C, media al giorno: '+f(ITM.mon.c26,1)+' °C ('+yr(lyM)+': '+f(ITM.mon.c25,1)+') → '+sgn(ITM.mon.c26-ITM.mon.c25,1)+' × '+senS+' per grado'}
   ];
@@ -1170,7 +1176,8 @@ function renderCons(){
   document.getElementById('cons-g').innerHTML=[
     ['w',sgn(dT,1)+' °C','massime vs '+vsL],
     ['w',c25>0.05?sgn(pct(c26,c25),0)+'%':'n.s.','gradi di raffrescamento vs '+vsL],
-    ['w',sg0(lo*100,1)+' / '+sg0(hi*100,1)+'%','consumi stimati vs '+vsL],
+    ['w',sg0(lo*100,1)+' / '+sg0(hi*100,1)+'%','raffrescamento (CDD) vs '+vsL],
+    ['w',sg0((m?0:hddLo)*100,1)+' / '+sg0((m?0:hddHi)*100,1)+'%','riscaldamento (HDD '+BASE_HDD+'°) vs '+vsL],
     ['',heatDays+' giorni','all\'accensione in zona E (15 ott)']
   ].map(s=>'<div><span class="v '+s[0]+'"'+(s[1].length>9?' style="font-size:21px;white-space:nowrap"':'')+'>'+s[1]+'</span><span class="l">'+s[2]+'</span></div>').join('');
   document.getElementById('cons-a').innerHTML='<span class="hd">Area</span><span class="hd r">Massime vs '+YL+'</span><span class="hd r">Consumi vs '+YL+'</span>'+[['Nord','Nord'],['Centro','Centro'],['Sud e isole','Sud']].map(a=>{
