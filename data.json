@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-23T15:26:26+01:00",
+  "aggiornato": "2026-12-23T20:08:03+01:00",
   "oggi": "2026-12-23",
   "mensile": [
     {
@@ -964,30 +964,30 @@
     {
       "data": "2026-12-23",
       "fonte": "ANSA",
-      "titolo": "Il gas di nuovo sui livelli dello scorso mese di agosto a 67 euro",
-      "testo": "I contratti future sul mese di gennaio cedono oltre il 4% al Ttf di Amsterdam",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/il-gas-di-nuovo-sui-livelli-dello-scorso-mese-di-agosto-a-67-euro_208c1125-bb13-4af1-a506-b69fe3c38cd8.html"
+      "titolo": "Il Decreto Bollette è legge, price cap al gas per la produzione elettrica",
+      "testo": "Pichetto Fratin, 'prosegue l'azione per ridurre il costo dell'energia'",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/il-decreto-bollette-e-legge-price-cap-al-gas-per-la-produzione-elettrica_11c0b634-e0df-4ef5-92a2-08c519c74f6e.html"
     },
     {
       "data": "2026-12-23",
       "fonte": "ANSA",
-      "titolo": "Pichetto, disponibilità da Comuni e Regioni a ospitare centrale nucleare",
-      "testo": "Manifestata al ministro. \"Ci sono aree più sensibili nel paese\"",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/pichetto-disponibilita-da-comuni-e-regioni-a-ospitare-centrale-nucleare_47c8bdfc-7d1f-491e-8d51-a96e299de2dd.html"
+      "titolo": "Asta Terna per accumuli, Cip si aggiudica contratti per 1,2 Gw di potenza",
+      "testo": "Per dieci progetti a batterie nel Nord Italia",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/asta-terna-per-accumuli-cip-si-aggiudica-contratti-per-12-gw-di-potenza_1df34799-de52-43f5-a2d7-2a32759f0860.html"
     },
     {
       "data": "2026-12-23",
       "fonte": "ANSA",
-      "titolo": "Pichetto, decreto attuativo su nucleare trasmesso ieri a Palazzo Chigi",
-      "testo": "Previsto dalla legge delega approvata ad ottobre dal parlamento",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/pichetto-decreto-attuativo-su-nucleare-trasmesso-ieri-a-palazzo-chigi_f195f369-4dd6-4b0b-a2c0-550cd50fa229.html"
+      "titolo": "Borsa: Europa positiva nel finale insieme a Wall Street, Milano +1,15%",
+      "testo": "Greggio e calo in gas dopo le rassicurazioni di Trump sull'Iran",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/borsa-europa-positiva-nel-finale-insieme-a-wall-street-milano-115_e1853f2a-f9ad-4e15-b35e-65f3c81d0933.html"
     },
     {
       "data": "2026-12-23",
       "fonte": "ANSA",
-      "titolo": "Edison e Zelestra, progetto Bess in Campania",
-      "testo": "Costruiscono un sistema di accumulo energetico a batterie da 100 MW / 400 MWh",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/edison-e-zelestra-progetto-bess-in-campania_2d55a42e-f261-422d-9d5e-cf4e9388c257.html"
+      "titolo": "Borsa: l'Europa sale, future Usa positivi dopo l'inflazione, Milano +1,1%",
+      "testo": "Frenano il greggio e il gas dopo le rassicurazioni di Trump sull'Iran",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/borsa-leuropa-sale-future-usa-positivi-dopo-linflazione-milano-11_aa0069b5-0f25-4770-acd0-1d199e8ab00c.html"
     }
   ],
   "fonti": {
@@ -1055,24 +1055,24 @@
             17
           ],
           [
-            9,
-            17
-          ],
-          [
-            11,
+            12,
             19
           ],
           [
-            8,
-            14
+            9,
+            19
           ],
           [
             6,
-            11
+            13
           ],
           [
-            4,
-            11
+            6,
+            12
+          ],
+          [
+            3,
+            10
           ]
         ],
         "ly": [
@@ -1119,12 +1119,12 @@
             7
           ],
           [
-            0,
+            -1,
             8
           ],
           [
             2,
-            12
+            14
           ],
           [
             2,
@@ -1135,8 +1135,8 @@
             6
           ],
           [
-            1,
-            10
+            2,
+            11
           ],
           [
             2,
@@ -1191,7 +1191,7 @@
           ],
           [
             8,
-            18
+            16
           ],
           [
             10,
@@ -1199,14 +1199,14 @@
           ],
           [
             10,
-            13
+            12
           ],
           [
             10,
-            14
+            15
           ],
           [
-            10,
+            12,
             13
           ]
         ],
@@ -1249,32 +1249,32 @@
         "fp": "Milano",
         "fc": [
           [
-            4,
+            3,
             7
           ],
           [
-            2,
+            1,
             6
           ],
           [
-            1,
+            0,
             10
           ],
           [
-            0,
+            1,
             9
           ],
           [
-            -1,
-            3
+            0,
+            5
+          ],
+          [
+            2,
+            9
           ],
           [
             1,
-            10
-          ],
-          [
-            1,
-            4
+            5
           ]
         ],
         "ly": [
@@ -1325,23 +1325,23 @@
           ],
           [
             4,
-            11
+            12
           ],
           [
             5,
-            11
+            12
           ],
           [
             6,
             10
           ],
           [
-            4,
-            9
+            6,
+            10
           ],
           [
-            3,
-            9
+            5,
+            10
           ]
         ],
         "ly": [
@@ -1384,32 +1384,32 @@
         "fp": "Venezia",
         "fc": [
           [
-            4,
+            3,
             7
           ],
           [
-            3,
+            2,
             6
           ],
           [
             2,
-            11
+            10
           ],
           [
             4,
-            10
+            11
           ],
           [
-            2,
+            1,
+            8
+          ],
+          [
+            5,
             9
           ],
           [
-            2,
-            10
-          ],
-          [
-            2,
-            9
+            5,
+            8
           ]
         ],
         "ly": [
@@ -1459,23 +1459,23 @@
             9
           ],
           [
+            5,
+            11
+          ],
+          [
+            7,
+            13
+          ],
+          [
             6,
             13
           ],
           [
-            7,
-            11
-          ],
-          [
-            7,
-            13
-          ],
-          [
             5,
-            11
+            12
           ],
           [
-            5,
+            4,
             11
           ]
         ],
@@ -1518,7 +1518,7 @@
         "fp": "Bologna",
         "fc": [
           [
-            6,
+            5,
             8
           ],
           [
@@ -1526,8 +1526,8 @@
             7
           ],
           [
-            2,
-            9
+            1,
+            8
           ],
           [
             2,
@@ -1535,11 +1535,11 @@
           ],
           [
             3,
-            6
+            5
           ],
           [
-            3,
-            12
+            2,
+            11
           ],
           [
             2,
@@ -1585,7 +1585,7 @@
         "fp": "Firenze",
         "fc": [
           [
-            5,
+            6,
             13
           ],
           [
@@ -1593,19 +1593,19 @@
             10
           ],
           [
+            2,
+            11
+          ],
+          [
             4,
             14
           ],
           [
-            4,
-            13
-          ],
-          [
             2,
-            12
+            11
           ],
           [
-            3,
+            4,
             13
           ],
           [
@@ -1656,28 +1656,28 @@
             10
           ],
           [
-            4,
+            5,
             11
           ],
           [
-            3,
-            12
+            4,
+            10
           ],
           [
-            5,
+            4,
             13
           ],
           [
-            2,
-            11
+            1,
+            12
           ],
           [
             4,
-            11
+            10
           ],
           [
             4,
-            11
+            12
           ]
         ],
         "ly": [
@@ -1724,27 +1724,27 @@
           ],
           [
             4,
-            11
+            12
           ],
           [
-            4,
+            3,
             14
           ],
           [
-            4,
+            5,
             12
           ],
           [
             2,
-            13
-          ],
-          [
-            1,
-            11
-          ],
-          [
-            3,
             12
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            0,
+            11
           ]
         ],
         "ly": [
@@ -1787,30 +1787,30 @@
         "fc": [
           [
             5,
-            13
+            14
           ],
           [
             4,
             12
           ],
           [
-            6,
+            5,
             12
+          ],
+          [
+            4,
+            14
           ],
           [
             3,
             13
-          ],
-          [
-            3,
-            12
           ],
           [
             4,
             13
           ],
           [
-            6,
+            5,
             13
           ]
         ],
@@ -1857,28 +1857,28 @@
             8
           ],
           [
-            1,
+            2,
             9
           ],
           [
-            3,
+            1,
             10
-          ],
-          [
-            0,
-            8
-          ],
-          [
-            0,
-            7
           ],
           [
             0,
             9
           ],
           [
-            1,
+            -1,
             10
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            11
           ]
         ],
         "ly": [
@@ -1929,19 +1929,19 @@
             8
           ],
           [
-            3,
+            2,
             8
           ],
           [
             2,
-            6
-          ],
-          [
-            0,
             7
           ],
           [
-            0,
+            1,
+            10
+          ],
+          [
+            1,
             8
           ],
           [
@@ -1998,19 +1998,19 @@
           ],
           [
             6,
+            15
+          ],
+          [
+            6,
             14
           ],
           [
-            5,
-            14
-          ],
-          [
-            3,
+            4,
             13
           ],
           [
-            2,
-            14
+            4,
+            13
           ],
           [
             3,
@@ -2057,30 +2057,30 @@
         "fc": [
           [
             6,
-            13
+            14
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            9,
+            14
           ],
           [
             8,
             13
           ],
           [
-            8,
-            12
+            5,
+            14
           ],
           [
-            8,
-            13
-          ],
-          [
-            7,
+            5,
             13
           ],
           [
             6,
-            13
-          ],
-          [
-            4,
             14
           ]
         ],
@@ -2139,11 +2139,11 @@
             6
           ],
           [
-            3,
-            7
+            0,
+            9
           ],
           [
-            1,
+            0,
             8
           ],
           [
@@ -2192,31 +2192,31 @@
         "fc": [
           [
             9,
-            14
-          ],
-          [
-            8,
-            16
+            15
           ],
           [
             9,
-            14
+            16
+          ],
+          [
+            8,
+            15
           ],
           [
             7,
             16
           ],
           [
-            6,
+            7,
             14
+          ],
+          [
+            5,
+            15
           ],
           [
             4,
             14
-          ],
-          [
-            6,
-            15
           ]
         ],
         "ly": [
@@ -2274,12 +2274,12 @@
             14
           ],
           [
-            9,
+            11,
             15
           ],
           [
-            8,
-            17
+            10,
+            16
           ],
           [
             11,
@@ -2326,7 +2326,7 @@
         "fc": [
           [
             8,
-            16
+            17
           ],
           [
             6,
@@ -2342,15 +2342,15 @@
           ],
           [
             5,
+            17
+          ],
+          [
+            6,
             16
           ],
           [
             4,
-            15
-          ],
-          [
-            3,
-            15
+            16
           ]
         ],
         "ly": [
@@ -2386,11 +2386,11 @@
         "ok": true
       }
     },
-    "attuale_c": 6.5,
+    "attuale_c": 4.3,
     "max_oggi_c": 7,
-    "min_oggi_c": 4,
+    "min_oggi_c": 3,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-23T15:26:26+01:00"
+    "aggiornato_meteo": "2026-12-23T20:08:03+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -5818,7 +5818,7 @@
   },
   "avvisi": [],
   "controlli": {
-    "data": "2026-12-23T15:26:26+01:00",
+    "data": "2026-12-23T20:08:03+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -5838,12 +5838,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 22); Milano attuale 6.5 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 22); Milano attuale 4.3 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 22 articoli recenti su energia/gas."
+        "nota": "Aggiornati 24 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -5852,7 +5852,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-23T15:26:26+01:00",
+  "aggiornato_completo": "2026-12-23T20:08:03+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
@@ -7939,12 +7939,12 @@
       ],
       "liguria": [
         [
-          8,
-          12
+          10,
+          14
         ],
         [
           3,
-          10
+          11
         ],
         [
           2,
@@ -7970,7 +7970,7 @@
       "lombardy": [
         [
           4,
-          8
+          6
         ],
         [
           2,
@@ -7999,8 +7999,8 @@
       ],
       "veneto": [
         [
-          3,
-          8
+          6,
+          7
         ],
         [
           5,
@@ -8034,7 +8034,7 @@
         ],
         [
           3,
-          9
+          10
         ],
         [
           0,
@@ -8059,7 +8059,7 @@
       ],
       "emilia-romagna": [
         [
-          4,
+          5,
           7
         ],
         [
@@ -8089,7 +8089,7 @@
       ],
       "tuscany": [
         [
-          8,
+          9,
           12
         ],
         [
@@ -8149,7 +8149,7 @@
       ],
       "umbria": [
         [
-          7,
+          6,
           12
         ],
         [
@@ -8179,8 +8179,8 @@
       ],
       "lazio": [
         [
-          8,
-          14
+          9,
+          13
         ],
         [
           4,
@@ -8209,8 +8209,8 @@
       ],
       "campania": [
         [
-          8,
-          13
+          9,
+          14
         ],
         [
           7,
@@ -8240,7 +8240,7 @@
       "apulia": [
         [
           5,
-          14
+          15
         ],
         [
           7,
@@ -8269,7 +8269,7 @@
       ],
       "calabria": [
         [
-          6,
+          5,
           15
         ],
         [
@@ -8299,7 +8299,7 @@
       ],
       "sicily": [
         [
-          11,
+          12,
           16
         ],
         [
@@ -8329,8 +8329,8 @@
       ],
       "sardinia": [
         [
-          7,
-          15
+          6,
+          17
         ],
         [
           8,
