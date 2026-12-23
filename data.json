@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-23T13:00:54+01:00",
+  "aggiornato": "2026-12-23T15:26:26+01:00",
   "oggi": "2026-12-23",
   "mensile": [
     {
@@ -423,10 +423,10 @@
     }
   ],
   "domani": {
-    "d": "2026-12-23",
-    "v": 191.71,
-    "peak": 191.71,
-    "offpeak": 191.71
+    "d": "2026-12-24",
+    "v": 178.56,
+    "peak": 178.56,
+    "offpeak": 178.56
   },
   "giornaliero_ly": [
     {
@@ -964,6 +964,13 @@
     {
       "data": "2026-12-23",
       "fonte": "ANSA",
+      "titolo": "Il gas di nuovo sui livelli dello scorso mese di agosto a 67 euro",
+      "testo": "I contratti future sul mese di gennaio cedono oltre il 4% al Ttf di Amsterdam",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/il-gas-di-nuovo-sui-livelli-dello-scorso-mese-di-agosto-a-67-euro_208c1125-bb13-4af1-a506-b69fe3c38cd8.html"
+    },
+    {
+      "data": "2026-12-23",
+      "fonte": "ANSA",
       "titolo": "Pichetto, disponibilità da Comuni e Regioni a ospitare centrale nucleare",
       "testo": "Manifestata al ministro. \"Ci sono aree più sensibili nel paese\"",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/pichetto-disponibilita-da-comuni-e-regioni-a-ospitare-centrale-nucleare_47c8bdfc-7d1f-491e-8d51-a96e299de2dd.html"
@@ -981,13 +988,6 @@
       "titolo": "Edison e Zelestra, progetto Bess in Campania",
       "testo": "Costruiscono un sistema di accumulo energetico a batterie da 100 MW / 400 MWh",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/edison-e-zelestra-progetto-bess-in-campania_2d55a42e-f261-422d-9d5e-cf4e9388c257.html"
-    },
-    {
-      "data": "2026-12-23",
-      "fonte": "ANSA",
-      "titolo": "I futures su gas a 70 euro, seduta volatile",
-      "testo": "Oscilla il prezzo del gas naturale ad Amsterdam",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/i-futures-su-gas-a-70-euro-seduta-volatile_dfab6c73-8249-4485-b1ab-9849fbd33b39.html"
     }
   ],
   "fonti": {
@@ -1116,7 +1116,7 @@
         "fc": [
           [
             0,
-            8
+            7
           ],
           [
             0,
@@ -1124,7 +1124,7 @@
           ],
           [
             2,
-            11
+            12
           ],
           [
             2,
@@ -1249,12 +1249,12 @@
         "fp": "Milano",
         "fc": [
           [
-            3,
+            4,
             7
           ],
           [
-            1,
-            5
+            2,
+            6
           ],
           [
             1,
@@ -1321,7 +1321,7 @@
           ],
           [
             1,
-            9
+            8
           ],
           [
             4,
@@ -1385,14 +1385,14 @@
         "fc": [
           [
             4,
-            8
+            7
           ],
           [
             3,
             6
           ],
           [
-            3,
+            2,
             11
           ],
           [
@@ -1452,11 +1452,11 @@
         "fc": [
           [
             5,
-            11
+            10
           ],
           [
-            6,
-            10
+            5,
+            9
           ],
           [
             6,
@@ -1523,7 +1523,7 @@
           ],
           [
             4,
-            8
+            7
           ],
           [
             2,
@@ -1590,7 +1590,7 @@
           ],
           [
             1,
-            11
+            10
           ],
           [
             4,
@@ -1653,7 +1653,7 @@
         "fc": [
           [
             4,
-            9
+            10
           ],
           [
             4,
@@ -2386,11 +2386,11 @@
         "ok": true
       }
     },
-    "attuale_c": 6.4,
+    "attuale_c": 6.5,
     "max_oggi_c": 7,
-    "min_oggi_c": 3,
+    "min_oggi_c": 4,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-23T13:00:54+01:00"
+    "aggiornato_meteo": "2026-12-23T15:26:26+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -5818,12 +5818,12 @@
   },
   "avvisi": [],
   "controlli": {
-    "data": "2026-12-23T13:00:54+01:00",
+    "data": "2026-12-23T15:26:26+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
         "ok": true,
-        "nota": "Giorni aggiunti: 0 (nessuno nuovo) (report di domani 2026-12-24 non ancora pubblicato)."
+        "nota": "Giorni aggiunti: 0 (nessuno nuovo), domani 2026-12-24=178.56."
       },
       {
         "c": "Sintesi mensile e fasce GME",
@@ -5838,7 +5838,7 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 22); Milano attuale 6.4 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 22); Milano attuale 6.5 °C."
       },
       {
         "c": "Notizie energia (RSS)",
@@ -5852,7 +5852,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-23T13:00:54+01:00",
+  "aggiornato_completo": "2026-12-23T15:26:26+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
