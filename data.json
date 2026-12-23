@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-23T09:16:46+01:00",
+  "aggiornato": "2026-12-23T10:51:15+01:00",
   "oggi": "2026-12-23",
   "mensile": [
     {
@@ -978,16 +978,16 @@
     {
       "data": "2026-12-23",
       "fonte": "ANSA",
-      "titolo": "I futures su gas a 70 euro, seduta volatile",
-      "testo": "Oscilla il prezzo del gas naturale ad Amsterdam",
-      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/23/i-futures-su-gas-a-70-euro-seduta-volatile_2996ebc6-8c03-4f13-b7c9-eed702387654.html"
+      "titolo": "Kiev, raid russo su ponte nord, 330mila senza elettricità",
+      "testo": "Dieci morti in Ucraina in 48 ore alla vigilia della tregua",
+      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/23/kiev-raid-russo-su-ponte-nord-330mila-senza-elettricita_5a21a225-515f-4e5d-a152-4930741e107c.html"
     },
     {
       "data": "2026-12-23",
       "fonte": "QualEnergia",
-      "titolo": "Rinnovabili, batterie e auto elettriche: le nuove traiettorie della transizione energetica",
-      "testo": "Il calo previsto delle nuove installazioni fotovoltaiche, le nuove frontiere delle batterie allo stato solido, la crescita della domanda globale di inverter, le incertezze dell’eolico offshore, le vendite in aumento di veicoli elettrici e altro ancora. Il 2026 si sta per...",
-      "url": "https://www.qualenergia.it/articoli/rinnovabili-batterie-auto-elettriche-nuove-traiettorie-transizione-energetica/"
+      "titolo": "Idrogeno, due consultazioni sui regolamenti europei",
+      "testo": "Sarà possibile partecipare fino al 1° febbraio 2027 a due consultazioni pubbliche indette dalla Commissione europea in tema di idrogeno. Al centro dell’iniziativa ci sono altrettante bozze di regolamenti delegati (disponibili in basso): integrazioni alle direttive 2018/2001 e...",
+      "url": "https://www.qualenergia.it/pro/articoli-pro/idrogeno-consultazioni-regolamenti-europei/"
     }
   ],
   "fonti": {
@@ -1051,7 +1051,7 @@
             11
           ],
           [
-            7,
+            6,
             17
           ],
           [
@@ -1316,7 +1316,7 @@
         "fp": "Bolzano",
         "fc": [
           [
-            0,
+            -1,
             5
           ],
           [
@@ -1455,7 +1455,7 @@
             12
           ],
           [
-            5,
+            6,
             9
           ],
           [
@@ -1522,7 +1522,7 @@
             8
           ],
           [
-            4,
+            3,
             8
           ],
           [
@@ -2386,11 +2386,11 @@
         "ok": true
       }
     },
-    "attuale_c": 4.3,
+    "attuale_c": 4.5,
     "max_oggi_c": 6,
     "min_oggi_c": 2,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-23T09:16:46+01:00"
+    "aggiornato_meteo": "2026-12-23T10:51:15+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -5818,12 +5818,12 @@
   },
   "avvisi": [],
   "controlli": {
-    "data": "2026-12-23T09:16:46+01:00",
+    "data": "2026-12-23T10:51:15+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
         "ok": true,
-        "nota": "Giorni aggiunti: 1 (2026-12-23=191.71) (report di domani 2026-12-24 non ancora pubblicato)."
+        "nota": "Giorni aggiunti: 0 (nessuno nuovo) (report di domani 2026-12-24 non ancora pubblicato)."
       },
       {
         "c": "Sintesi mensile e fasce GME",
@@ -5838,12 +5838,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 22); Milano attuale 4.3 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 22); Milano attuale 4.5 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 25 articoli recenti su energia/gas."
+        "nota": "Aggiornati 23 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -5852,7 +5852,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-23T09:16:46+01:00",
+  "aggiornato_completo": "2026-12-23T10:51:15+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
