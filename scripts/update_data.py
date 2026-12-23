@@ -710,6 +710,15 @@ def clean_html(s: str) -> str:
     return re.sub(r"\s+", " ", unescape(s)).strip()
 
 
+STRONG_ENERGY_KW = re.compile(
+    r"\b(gas|ttf|gnl|pun|megawattora|mwh|elettricit\w*|bollett\w*|rinnovabil\w*|"
+    r"fotovoltaic\w*|idroelettric\w*|nucleare|terna|arera|gme|fer\s*x|brent|wti|petrolio)\b",
+    re.IGNORECASE,
+)
+
+def norm_title(t: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+
 def update_news(raw: dict, today: date) -> tuple[bool, str]:
     feeds = [
         ("ANSA", "https://www.ansa.it/sito/notizie/economia/economia_rss.xml"),
@@ -718,6 +727,7 @@ def update_news(raw: dict, today: date) -> tuple[bool, str]:
     ]
     collected: list[dict] = []
     seen_urls: set[str] = set()
+    seen_titles: set[str] = set()
 
     for fonte, furl in feeds:
         xml_bytes = http_get(furl, timeout=15)
@@ -735,7 +745,10 @@ def update_news(raw: dict, today: date) -> tuple[bool, str]:
             pub = (item.findtext("pubDate") or "").strip()
             if not title or not link or link in seen_urls:
                 continue
-            if not ENERGY_KW.search(f"{title} {desc}"):
+            nt = norm_title(title)
+            if not nt or nt in seen_titles:
+                continue
+            if not STRONG_ENERGY_KW.search(f"{title} {desc}"):
                 continue
 
             # Parsing data RFC-2822
@@ -759,6 +772,7 @@ def update_news(raw: dict, today: date) -> tuple[bool, str]:
             if len(desc) > 280:
                 desc = desc[:277].rsplit(" ", 1)[0] + "..."
             seen_urls.add(link)
+            seen_titles.add(nt)
             collected.append({
                 "data": item_date,
                 "fonte": fonte,
