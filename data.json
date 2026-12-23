@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-23T10:51:15+01:00",
+  "aggiornato": "2026-12-23T12:47:10+01:00",
   "oggi": "2026-12-23",
   "mensile": [
     {
@@ -964,6 +964,20 @@
     {
       "data": "2026-12-23",
       "fonte": "ANSA",
+      "titolo": "Pichetto, decreto attuativo su nucleare trasmesso ieri a Palazzo Chigi",
+      "testo": "Previsto dalla legge delega approvata ad ottobre dal parlamento",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/pichetto-decreto-attuativo-su-nucleare-trasmesso-ieri-a-palazzo-chigi_f195f369-4dd6-4b0b-a2c0-550cd50fa229.html"
+    },
+    {
+      "data": "2026-12-23",
+      "fonte": "ANSA",
+      "titolo": "Edison e Zelestra, progetto Bess in Campania",
+      "testo": "Costruiscono un sistema di accumulo energetico a batterie da 100 MW / 400 MWh",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/edison-e-zelestra-progetto-bess-in-campania_2d55a42e-f261-422d-9d5e-cf4e9388c257.html"
+    },
+    {
+      "data": "2026-12-23",
+      "fonte": "ANSA",
       "titolo": "I futures su gas a 70 euro, seduta volatile",
       "testo": "Oscilla il prezzo del gas naturale ad Amsterdam",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/i-futures-su-gas-a-70-euro-seduta-volatile_dfab6c73-8249-4485-b1ab-9849fbd33b39.html"
@@ -974,20 +988,6 @@
       "titolo": "Prezzo petrolio in ribasso, Wti scambiato a 83,55 dollari",
       "testo": "Brent passa di mano a 92,69 dollari",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/prezzo-petrolio-in-ribasso-wti-scambiato-a-8355-dollari_aa7652ca-3fe1-4cba-9ade-1472bdd895d1.html"
-    },
-    {
-      "data": "2026-12-23",
-      "fonte": "ANSA",
-      "titolo": "Kiev, raid russo su ponte nord, 330mila senza elettricità",
-      "testo": "Dieci morti in Ucraina in 48 ore alla vigilia della tregua",
-      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/23/kiev-raid-russo-su-ponte-nord-330mila-senza-elettricita_5a21a225-515f-4e5d-a152-4930741e107c.html"
-    },
-    {
-      "data": "2026-12-23",
-      "fonte": "QualEnergia",
-      "titolo": "Idrogeno, due consultazioni sui regolamenti europei",
-      "testo": "Sarà possibile partecipare fino al 1° febbraio 2027 a due consultazioni pubbliche indette dalla Commissione europea in tema di idrogeno. Al centro dell’iniziativa ci sono altrettante bozze di regolamenti delegati (disponibili in basso): integrazioni alle direttive 2018/2001 e...",
-      "url": "https://www.qualenergia.it/pro/articoli-pro/idrogeno-consultazioni-regolamenti-europei/"
     }
   ],
   "fonti": {
@@ -1048,26 +1048,26 @@
         "fc": [
           [
             2,
-            11
+            12
           ],
           [
             6,
             17
           ],
           [
-            10,
-            18
+            9,
+            17
           ],
           [
-            12,
-            18
+            11,
+            19
           ],
           [
-            5,
-            12
+            8,
+            14
           ],
           [
-            4,
+            6,
             11
           ],
           [
@@ -1116,26 +1116,26 @@
         "fc": [
           [
             0,
+            8
+          ],
+          [
+            0,
             7
           ],
           [
-            -1,
-            6
-          ],
-          [
             2,
-            12
+            11
           ],
           [
             2,
             9
           ],
           [
-            1,
-            5
+            0,
+            6
           ],
           [
-            2,
+            1,
             10
           ],
           [
@@ -1186,20 +1186,20 @@
             14
           ],
           [
-            7,
+            8,
             14
           ],
           [
-            9,
-            16
+            8,
+            18
           ],
           [
-            11,
+            10,
             15
           ],
           [
-            8,
-            12
+            10,
+            13
           ],
           [
             10,
@@ -1249,27 +1249,27 @@
         "fp": "Milano",
         "fc": [
           [
-            2,
-            6
-          ],
-          [
-            1,
-            6
+            3,
+            7
           ],
           [
             2,
-            11
-          ],
-          [
-            2,
-            8
-          ],
-          [
-            0,
             5
           ],
           [
-            2,
+            1,
+            10
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            -1,
+            3
+          ],
+          [
+            1,
             10
           ],
           [
@@ -1317,7 +1317,7 @@
         "fc": [
           [
             -1,
-            5
+            7
           ],
           [
             1,
@@ -1325,15 +1325,15 @@
           ],
           [
             4,
-            12
+            11
           ],
           [
-            7,
-            12
+            5,
+            11
           ],
           [
             6,
-            8
+            10
           ],
           [
             4,
@@ -1392,7 +1392,7 @@
             6
           ],
           [
-            4,
+            3,
             11
           ],
           [
@@ -1400,11 +1400,11 @@
             10
           ],
           [
-            1,
-            8
+            2,
+            9
           ],
           [
-            3,
+            2,
             10
           ],
           [
@@ -1456,19 +1456,19 @@
           ],
           [
             6,
-            9
-          ],
-          [
-            7,
-            14
+            10
           ],
           [
             6,
-            12
+            13
           ],
           [
             7,
             11
+          ],
+          [
+            7,
+            13
           ],
           [
             5,
@@ -1522,20 +1522,20 @@
             8
           ],
           [
-            3,
-            8
+            4,
+            7
           ],
           [
-            3,
+            2,
+            9
+          ],
+          [
+            2,
             10
           ],
           [
             3,
-            9
-          ],
-          [
-            5,
-            7
+            6
           ],
           [
             3,
@@ -1590,7 +1590,7 @@
           ],
           [
             1,
-            10
+            11
           ],
           [
             4,
@@ -1602,10 +1602,10 @@
           ],
           [
             2,
-            13
+            12
           ],
           [
-            5,
+            3,
             13
           ],
           [
@@ -1657,22 +1657,22 @@
           ],
           [
             4,
+            11
+          ],
+          [
+            3,
             12
           ],
           [
-            4,
+            5,
+            13
+          ],
+          [
+            2,
             11
           ],
           [
             4,
-            12
-          ],
-          [
-            2,
-            12
-          ],
-          [
-            6,
             11
           ],
           [
@@ -1723,23 +1723,23 @@
             12
           ],
           [
-            3,
-            12
-          ],
-          [
-            3,
-            14
-          ],
-          [
-            5,
-            12
-          ],
-          [
-            3,
-            12
+            4,
+            11
           ],
           [
             4,
+            14
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            1,
             11
           ],
           [
@@ -1786,27 +1786,27 @@
         "fp": "Roma",
         "fc": [
           [
-            6,
+            5,
             14
           ],
           [
             4,
-            13
+            12
           ],
           [
             6,
             12
           ],
           [
-            4,
+            3,
             13
           ],
           [
-            2,
-            14
+            3,
+            12
           ],
           [
-            7,
+            4,
             13
           ],
           [
@@ -1857,23 +1857,23 @@
             8
           ],
           [
-            0,
+            1,
             9
           ],
           [
-            1,
+            3,
             10
           ],
           [
-            1,
+            0,
             8
           ],
           [
             0,
-            11
+            7
           ],
           [
-            1,
+            0,
             9
           ],
           [
@@ -1925,7 +1925,7 @@
             8
           ],
           [
-            3,
+            4,
             8
           ],
           [
@@ -1934,14 +1934,14 @@
           ],
           [
             2,
+            6
+          ],
+          [
+            0,
             7
           ],
           [
-            1,
-            10
-          ],
-          [
-            1,
+            0,
             8
           ],
           [
@@ -2001,15 +2001,15 @@
             14
           ],
           [
-            6,
+            5,
             14
           ],
           [
-            4,
+            3,
             13
           ],
           [
-            5,
+            2,
             14
           ],
           [
@@ -2064,19 +2064,19 @@
             13
           ],
           [
-            9,
-            13
+            8,
+            12
           ],
           [
             8,
             13
           ],
           [
-            4,
+            7,
             13
           ],
           [
-            4,
+            6,
             13
           ],
           [
@@ -2139,8 +2139,8 @@
             6
           ],
           [
-            0,
-            9
+            3,
+            7
           ],
           [
             1,
@@ -2195,23 +2195,23 @@
             14
           ],
           [
-            8,
+            9,
             16
           ],
           [
             9,
-            15
+            14
           ],
           [
             7,
-            15
+            16
           ],
           [
             6,
             14
           ],
           [
-            5,
+            4,
             14
           ],
           [
@@ -2267,10 +2267,10 @@
           ],
           [
             13,
-            15
+            16
           ],
           [
-            11,
+            12,
             14
           ],
           [
@@ -2278,7 +2278,7 @@
             15
           ],
           [
-            12,
+            8,
             17
           ],
           [
@@ -2333,15 +2333,15 @@
             16
           ],
           [
-            9,
-            17
-          ],
-          [
-            7,
+            8,
             17
           ],
           [
             6,
+            18
+          ],
+          [
+            5,
             16
           ],
           [
@@ -2386,11 +2386,11 @@
         "ok": true
       }
     },
-    "attuale_c": 4.5,
-    "max_oggi_c": 6,
-    "min_oggi_c": 2,
+    "attuale_c": 6.2,
+    "max_oggi_c": 7,
+    "min_oggi_c": 3,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-23T10:51:15+01:00"
+    "aggiornato_meteo": "2026-12-23T12:47:10+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -5818,7 +5818,7 @@
   },
   "avvisi": [],
   "controlli": {
-    "data": "2026-12-23T10:51:15+01:00",
+    "data": "2026-12-23T12:47:10+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -5838,7 +5838,7 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 22); Milano attuale 4.5 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 22); Milano attuale 6.2 °C."
       },
       {
         "c": "Notizie energia (RSS)",
@@ -5852,7 +5852,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-23T10:51:15+01:00",
+  "aggiornato_completo": "2026-12-23T12:47:10+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
