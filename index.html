@@ -992,21 +992,23 @@ function hddMonthEst(m){
     }
     if(!vals.length)return null;
     const dh=vals.reduce((a,b)=>a+b,0)/vals.length;
-    return {txt:sg0(SEN_HDD.min*dh,1)+' / '+sg0(SEN_HDD.max*dh,1)+'%',nota:'HDD '+BASE_HDD+'° (ipotesi): '+sgn(dh,1)+' °C/gg × '+senH};
+    return {txt:sg0(SEN_HDD.min*dh,1)+' / '+sg0(SEN_HDD.max*dh,1)+'%',nota:'HDD '+BASE_HDD+'° (ipotesi, '+vals.length+' gg): '+sgn(dh,1)+' °C/gg × '+senH};
   }
   const lyM=addM(m,-12);
   const P25=D.temp_prox&&D.temp_prox.mese===m?D.temp_prox.y25:null;
   const fcs=[];
   if(P25){
-    Object.keys(PREV).forEach(id=>{
-      const r=byR[id];if(!r||!r.ok||!P25[id])return;
-      const nd=dim(m);
-      for(let d=1;d<=nd;d++){
-        const ds=m+'-'+String(d).padStart(2,'0');
+    const nd=dim(m);
+    for(let d=1;d<=nd;d++){
+      const ds=m+'-'+String(d).padStart(2,'0');
+      const dayDiffs=[];
+      Object.keys(PREV).forEach(id=>{
+        const r=byR[id];if(!r||!r.ok||!P25[id])return;
         const p=PREV[id][ds],l=P25[id][d-1];
-        if(p&&p[1]!=null&&l&&l[1]!=null)fcs.push(Math.max(BASE_HDD-p[1],0)-Math.max(BASE_HDD-l[1],0));
-      }
-    });
+        if(p&&p[1]!=null&&l&&l[1]!=null)dayDiffs.push(Math.max(BASE_HDD-p[1],0)-Math.max(BASE_HDD-l[1],0));
+      });
+      if(dayDiffs.length)fcs.push(dayDiffs.reduce((a,b)=>a+b,0)/dayDiffs.length);
+    }
   }
   if(fcs.length){
     const dh=fcs.reduce((a,b)=>a+b,0)/fcs.length;
@@ -1019,6 +1021,22 @@ function hddMonthEst(m){
   const est26=avgLy+(an?(an.lo+an.hi)/2:0);
   const dh=Math.max(BASE_HDD-est26,0)-Math.max(BASE_HDD-avgLy,0);
   return {txt:sg0(SEN_HDD.min*dh,1)+' / '+sg0(SEN_HDD.max*dh,1)+'%',nota:'HDD '+BASE_HDD+'° (ipotesi da clima/anno prima)'};
+}
+function hddQuarterEst(ms){
+  if(!ms||!ms.length)return null;
+  const parts=ms.map(m=>({m,w:dim(m),e:hddMonthEst(m)})).filter(x=>x.e);
+  if(!parts.length)return null;
+  const totW=parts.reduce((s,x)=>s+x.w,0);
+  const numRe=/([+-−±]?\d+(?:,\d+)?)\s*\/\s*([+-−±]?\d+(?:,\d+)?)/;
+  const parseS=s=>Number(s.replace('−','-').replace('±','0').replace(',','.'));
+  let lo=0,hi=0;
+  parts.forEach(x=>{
+    const mm=x.e.txt.match(numRe);
+    if(mm){lo+=parseS(mm[1])*x.w;hi+=parseS(mm[2])*x.w;}
+  });
+  const loAv=lo/totW,hiAv=hi/totW;
+  const fmt=v=>(v>0.05?'+':v<-0.05?'−':'±')+Math.abs(v).toFixed(1).replace('.',',');
+  return {txt:fmt(loAv)+' / '+fmt(hiAv)+'%',nota:'HDD '+BASE_HDD+'° (ipotesi, media pesata '+parts.map(x=>x.m.slice(5)).join('–')+')'};
 }
 function renderImpact(){
   const lyM=addM(curM,-12),lyN=addM(nm,-12),nmL=ML[+nm.slice(5)-1],yr=m=>m.slice(0,4);
@@ -1036,7 +1054,7 @@ function renderImpact(){
       pc:'<span class="yl">'+yr(p.m)+'</span>'+nl(p.v,S.gme_settimanale.url,'GME, report settimanale n. '+D.forward.settimana+': '+WHERE_MTE(pCode(p)))+'<span class="yl">'+yr(lyP)+'</span>'+nl(act[lyP],mURL(lyP),'GME, Dati di sintesi mensile '+mLong(lyP)+': '+WHERE_M(lyP)),
       vc:cE.nota});});
   const cQ=QPV?consEstQ(QM):null;
-  if(QPV&&qly!=null)H.push({h:qLab,cmp:qCmp,hs:'prezzo atteso dal mercato a termine',p:QP.v/qly-1,rp:2,rv:cQ.rv,v:cQ.v,vs:cQ.vs,hdd:QM.length?hddMonthEst(QM[0]):null,
+  if(QPV&&qly!=null)H.push({h:qLab,cmp:qCmp,hs:'prezzo atteso dal mercato a termine',p:QP.v/qly-1,rp:2,rv:cQ.rv,v:cQ.v,vs:cQ.vs,hdd:QM.length?hddQuarterEst(QM):null,
      pc:'<span class="yl">'+yr(QM[0])+'</span>'+nl(QP.v,S.gme_settimanale.url,'GME, report settimanale n. '+D.forward.settimana+': '+WHERE_MTE(pCode(QP)))+'<span class="yl">'+QLY[0].slice(0,4)+'</span>'+nl(qly,'#reg-prezzi','Media di '+QLY.map(m=>ML[+m.slice(5)-1]).join(', ')+' '+QLY[0].slice(0,4)+' pesata sui giorni: calcolo e fonti in fondo'),
      vc:cQ.nota});
   document.getElementById('hz').style.setProperty('--hzn',H.length);
