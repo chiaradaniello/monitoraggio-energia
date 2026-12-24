@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-24T09:16:20+01:00",
+  "aggiornato": "2026-12-24T15:23:21+01:00",
   "oggi": "2026-12-24",
   "mensile": [
     {
@@ -428,10 +428,10 @@
     }
   ],
   "domani": {
-    "d": "2026-12-24",
-    "v": 178.56,
-    "peak": 178.56,
-    "offpeak": 178.56
+    "d": "2026-12-25",
+    "v": 175.63,
+    "peak": 175.63,
+    "offpeak": 175.63
   },
   "giornaliero_ly": [
     {
@@ -974,6 +974,20 @@
     {
       "data": "2026-12-24",
       "fonte": "ANSA",
+      "titolo": "Ft, gli Usa pronti a vendere 45 miliardi di dollari di Gnl all'Ue (2)",
+      "testo": "Intervista a White, il gas dovrebbe arrivare nel terminale belga di Zeebrugge",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/24/ft-gli-usa-pronti-a-vendere-45-miliardi-di-dollari-di-gnl-allue-2_a8612f66-6474-4402-ade7-0eb5f4a3dc71.html"
+    },
+    {
+      "data": "2026-12-24",
+      "fonte": "ANSA",
+      "titolo": "Il gas inverte la rotta e scende (-2,4%) sotto i 65 euro al Megawattora",
+      "testo": "Il metano ritocca i minimi da agosto",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/24/il-gas-inverte-la-rotta-e-scende-24-sotto-i-65-euro-al-megawattora_1d48136b-8548-45e6-b700-a1cd8ce3cb2b.html"
+    },
+    {
+      "data": "2026-12-24",
+      "fonte": "ANSA",
       "titolo": "Il gas parte in leggero rialzo (+0,3%) a 66,7 euro al Megawattora",
       "testo": "Sul mercato di Amsterdam di riferimento per l'Europa",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/24/il-gas-parte-in-leggero-rialzo-03-a-667-euro-al-megawattora_1506327f-5ef3-45c0-9d78-e76f78fe348f.html"
@@ -984,20 +998,6 @@
       "titolo": "Prezzo petrolio ancora in calo, Wti a 81,94 dollari",
       "testo": "Brent passa di mano sotto quota 90 dollari",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/24/prezzo-petrolio-ancora-in-calo-wti-a-8194-dollari_e0d2fd08-a094-4e05-b26b-fad5ee7b3b1a.html"
-    },
-    {
-      "data": "2026-12-24",
-      "fonte": "ANSA",
-      "titolo": "Trump al Wsj, 'Cuba ha una bella costa ma non ha il petrolio'",
-      "testo": "Il presidente ammette, regime potrebbe cadere subito o processo più lungo",
-      "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/24/trump-al-wsj-cuba-ha-una-bella-costa-ma-non-ha-il-petrolio_3403a826-6a4a-4440-9da5-eaa1d39dfc07.html"
-    },
-    {
-      "data": "2026-12-24",
-      "fonte": "QualEnergia",
-      "titolo": "Fer X, cosa ci dicono i risultati della prima asta",
-      "testo": "Per il fotovoltaico l’aumento dei prezzi rispetto al Fer X transitorio sembra riflettere più il diverso disegno delle aste e la distribuzione geografica degli aggiudicatari che un peggioramento degli economics dei progetti. Nell’eolico, invece, si fa sentire la scarsità di...",
-      "url": "https://www.qualenergia.it/pro/articoli-pro/fer-x-cosa-dicono-risultati-prima-asta/"
     }
   ],
   "fonti": {
@@ -1057,24 +1057,24 @@
         "fp": "Aosta",
         "fc": [
           [
-            5,
-            16
-          ],
-          [
-            5,
+            4,
             18
           ],
           [
             7,
-            19
+            18
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            7,
+            14
           ],
           [
             6,
             12
-          ],
-          [
-            6,
-            13
           ],
           [
             3,
@@ -1130,18 +1130,18 @@
           ],
           [
             2,
-            14
+            15
           ],
           [
             2,
             9
           ],
           [
-            0,
+            1,
             4
           ],
           [
-            3,
+            2,
             9
           ],
           [
@@ -1200,19 +1200,19 @@
             15
           ],
           [
-            10,
+            9,
             16
           ],
           [
-            9,
+            10,
             13
           ],
           [
             10,
-            16
+            15
           ],
           [
-            12,
+            11,
             13
           ],
           [
@@ -1259,24 +1259,24 @@
         "fp": "Milano",
         "fc": [
           [
-            1,
+            0,
             6
           ],
           [
             1,
-            10
+            11
           ],
           [
             2,
-            8
+            6
           ],
           [
-            1,
-            4
+            0,
+            3
           ],
           [
-            3,
-            8
+            2,
+            6
           ],
           [
             1,
@@ -1327,18 +1327,18 @@
         "fc": [
           [
             -1,
-            6
+            7
           ],
           [
-            4,
-            11
+            3,
+            12
           ],
           [
             5,
             12
           ],
           [
-            6,
+            5,
             10
           ],
           [
@@ -1395,26 +1395,26 @@
         "fc": [
           [
             1,
-            6
-          ],
-          [
-            3,
-            9
-          ],
-          [
-            4,
-            11
+            5
           ],
           [
             2,
-            7
+            9
           ],
           [
             3,
+            10
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
             8
           ],
           [
-            5,
+            4,
             8
           ],
           [
@@ -1462,23 +1462,23 @@
         "fc": [
           [
             4,
-            9
+            8
           ],
           [
             6,
             10
           ],
           [
+            8,
+            13
+          ],
+          [
             7,
             12
           ],
           [
-            6,
-            12
-          ],
-          [
-            5,
-            12
+            7,
+            13
           ],
           [
             4,
@@ -1536,16 +1536,16 @@
             10
           ],
           [
-            2,
-            8
+            1,
+            7
           ],
           [
-            3,
+            2,
             4
           ],
           [
-            2,
-            8
+            3,
+            7
           ],
           [
             2,
@@ -1600,22 +1600,22 @@
           ],
           [
             2,
+            11
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            2,
             12
           ],
           [
             4,
-            15
+            14
           ],
           [
-            1,
-            12
-          ],
-          [
-            4,
-            12
-          ],
-          [
-            4,
+            3,
             12
           ],
           [
@@ -1663,26 +1663,26 @@
         "fc": [
           [
             6,
-            11
-          ],
-          [
-            4,
-            12
-          ],
-          [
-            5,
-            13
-          ],
-          [
-            0,
-            11
-          ],
-          [
-            2,
             10
           ],
           [
             4,
+            11
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            3,
             12
           ],
           [
@@ -1730,26 +1730,26 @@
         "fc": [
           [
             4,
+            11
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            5,
             12
           ],
           [
             2,
-            14
+            11
           ],
           [
-            4,
+            3,
             11
           ],
           [
             1,
-            11
-          ],
-          [
-            2,
-            10
-          ],
-          [
-            0,
             11
           ],
           [
@@ -1800,15 +1800,15 @@
             12
           ],
           [
-            5,
-            12
-          ],
-          [
-            5,
+            6,
             13
           ],
           [
-            3,
+            4,
+            14
+          ],
+          [
+            4,
             13
           ],
           [
@@ -1864,26 +1864,26 @@
         "fc": [
           [
             2,
-            8
-          ],
-          [
-            2,
-            11
-          ],
-          [
-            0,
-            8
-          ],
-          [
-            -1,
-            10
-          ],
-          [
-            0,
-            10
+            9
           ],
           [
             1,
+            12
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
             11
           ],
           [
@@ -1935,15 +1935,15 @@
             8
           ],
           [
-            3,
+            2,
             9
           ],
           [
-            2,
-            6
+            3,
+            7
           ],
           [
-            0,
+            1,
             9
           ],
           [
@@ -2007,7 +2007,7 @@
             13
           ],
           [
-            6,
+            5,
             14
           ],
           [
@@ -2078,15 +2078,15 @@
             13
           ],
           [
-            6,
+            5,
             13
           ],
           [
-            6,
+            4,
             14
           ],
           [
-            6,
+            5,
             14
           ],
           [
@@ -2142,18 +2142,18 @@
           ],
           [
             3,
-            6
-          ],
-          [
-            1,
-            9
-          ],
-          [
-            0,
             7
           ],
           [
-            2,
+            0,
+            8
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
             10
           ],
           [
@@ -2201,15 +2201,15 @@
         "fp": "Lamezia Terme",
         "fc": [
           [
-            8,
+            7,
             16
           ],
           [
-            7,
+            8,
             15
           ],
           [
-            7,
+            6,
             16
           ],
           [
@@ -2268,7 +2268,7 @@
         "fp": "Palermo",
         "fc": [
           [
-            13,
+            12,
             15
           ],
           [
@@ -2280,15 +2280,15 @@
             14
           ],
           [
-            10,
+            9,
             15
           ],
           [
-            9,
-            17
+            8,
+            16
           ],
           [
-            11,
+            9,
             16
           ],
           [
@@ -2336,7 +2336,7 @@
         "fc": [
           [
             8,
-            16
+            15
           ],
           [
             8,
@@ -2344,15 +2344,15 @@
           ],
           [
             6,
-            18
+            17
           ],
           [
             5,
             17
           ],
           [
-            7,
-            16
+            10,
+            17
           ],
           [
             4,
@@ -2396,11 +2396,11 @@
         "ok": true
       }
     },
-    "attuale_c": 0.9,
+    "attuale_c": 4.9,
     "max_oggi_c": 6,
-    "min_oggi_c": 1,
+    "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-24T09:16:20+01:00"
+    "aggiornato_meteo": "2026-12-24T15:23:21+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -5888,12 +5888,12 @@
   },
   "avvisi": [],
   "controlli": {
-    "data": "2026-12-24T09:16:20+01:00",
+    "data": "2026-12-24T15:23:21+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
         "ok": true,
-        "nota": "Giorni aggiunti: 1 (2026-12-24=178.56) (report di domani 2026-12-25 non ancora pubblicato)."
+        "nota": "Giorni aggiunti: 0 (nessuno nuovo), domani 2026-12-25=175.63."
       },
       {
         "c": "Sintesi mensile e fasce GME",
@@ -5908,12 +5908,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 23); Milano attuale 0.9 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 23); Milano attuale 4.9 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 26 articoli recenti su energia/gas."
+        "nota": "Aggiornati 23 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -5922,7 +5922,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-24T09:16:20+01:00",
+  "aggiornato_completo": "2026-12-24T15:23:21+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
