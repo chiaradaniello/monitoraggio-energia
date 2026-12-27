@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-27T15:11:36+01:00",
+  "aggiornato": "2026-12-27T19:57:21+01:00",
   "oggi": "2026-12-27",
   "mensile": [
     {
@@ -6098,7 +6098,7 @@
   },
   "avvisi": [],
   "controlli": {
-    "data": "2026-12-27T15:11:36+01:00",
+    "data": "2026-12-27T19:57:21+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -6117,8 +6117,8 @@
       },
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
-        "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 26); Milano attuale 4.4 °C."
+        "ok": false,
+        "nota": "Open-Meteo forecast non raggiungibile; mantenute ultime temperature valide."
       },
       {
         "c": "Notizie energia (RSS)",
