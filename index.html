@@ -1132,7 +1132,7 @@ tM.onclick=()=>{tM.setAttribute('aria-pressed','true');tD.setAttribute('aria-pre
 drawDaily();
 document.getElementById('p-stats').innerHTML=[
   ['Oggi, '+GG[dObj(last.d).getDay()]+' '+dLab(last.d),last.v,[[pct(last.v,prev.v),'su ieri']],repURL(last.d),'GME, report giornaliero '+dLong(last.d)+': '+WHERE_D],
-  ['Domani, '+GG[dObj(tom.d).getDay()]+' '+dLab(tom.d),tom.v,[[pct(tom.v,last.v),'su oggi']],repURL(tom.d),'GME, report giornaliero '+dLong(tom.d)+': '+WHERE_D],
+  (tom.d===last.d?['Domani (in attesa GME)',last.v,[[0,'non ancora pubblicato']],repURL(last.d),'Report GME di domani non ancora pubblicato; mostrato il valore di oggi']:['Domani, '+GG[dObj(tom.d).getDay()]+' '+dLab(tom.d),tom.v,[[pct(tom.v,last.v),'su oggi']],repURL(tom.d),'GME, report giornaliero '+dLong(tom.d)+': '+WHERE_D]),
   ['Media '+ML[+curM.slice(5)-1]+' ('+mtd.length+' gg)',mtdAvg,[[pct(mtdAvg,act[addM(curM,-12)]),'su '+MESI[+curM.slice(5)-1]+' '+(+curM.slice(2,4)-1)]],'#reg-giorni','Media dei report giornalieri GME: elenco nelle fonti'],
   ['Atteso '+ML[+nm.slice(5)-1],fwM[nm],[[pct(fwM[nm],act[addM(nm,-12)]),'su '+MESI[+nm.slice(5)-1]+' '+(+nm.slice(2,4)-1)]],S.gme_settimanale.url,'GME, report settimanale n. '+D.forward.settimana+': '+WHERE_MTE('BL-M-'+nm)]
 ].map(s=>'<div class="st"><span class="l">'+s[0]+'</span><span class="v">'+nl(s[1],s[3],s[4])+'<small>€/MWh</small></span><span class="x">'+s[2].map(z=>pill(z[0])+'<span>'+z[1]+'</span>').join(' ')+'</span></div>').join('');
@@ -1143,13 +1143,16 @@ document.getElementById('fw-r').innerHTML=rate(2);document.getElementById('am-r'
 document.getElementById('fw-sub').innerHTML='Prezzi di controllo GME, <a href="'+S.gme_settimanale.url+'" target="_blank" rel="noopener">report settimanale n. '+D.forward.settimana+'</a> ('+dLab(D.forward.pubblicato)+'), tabella MTE · clic sul numero per il documento';
 document.getElementById('fwl').innerHTML='<div class="scroll-x"><table class="fwt"><thead><tr><th></th><th>€/MWh</th><th>anno prima</th><th>vs anno prima</th><th>vs sett. '+(D.forward.settimana-1)+'</th></tr></thead><tbody>'+FW.map(p=>{const ly=pLy(p);return '<tr><td title="'+p.p+'"><b>'+pShort(p)+'</b></td><td class="v">'+nl(p.v,S.gme_settimanale.url,'GME, report settimanale n. '+D.forward.settimana+': '+WHERE_MTE(pCode(p)))+'</td><td class="ly">'+(ly==null?'n.d.':p.k==='M'?nl(ly,mURL(addM(p.m,-12)),'GME, Dati di sintesi mensile '+mLong(addM(p.m,-12))+': '+WHERE_M(addM(p.m,-12)),1):nl(ly,'#reg-prezzi','Media '+qCmp+' pesata sui giorni: calcolo nelle fonti',1))+'</td><td>'+(ly==null?'':tx(pct(p.v,ly)))+'</td><td>'+(pPrev(p)==null?'':tx(pct(p.v,pPrev(p))))+'</td></tr>';}).join('')+'</tbody></table></div>';
 (function(){const big=FW.filter(p=>pPrev(p)!=null&&Math.abs(pct(p.v,pPrev(p)))>=10).map(p=>p.p.split(' ')[0].toLowerCase());
-  document.getElementById('fw-note').innerHTML=(D.forward.scambi===0?'<b>Nessuno scambio</b>: prezzi di controllo GME, non di contratti.':'<b>'+D.forward.scambi+' contratti</b> scambiati in settimana.')+(big.length?' Oltre il 10% in una settimana: '+big.join(', ')+'.':'');})();
+  const noPrev=FW.every(p=>pPrev(p)===p.v);
+  document.getElementById('fw-note').innerHTML=(D.forward.scambi===0?'<b>Nessuno scambio</b>: prezzi di controllo GME, non di contratti.':'<b>'+D.forward.scambi+' contratti</b> scambiati in settimana.')+(noPrev?' Confronto settimanale non disponibile (0,0% di riferimento).':'')+(big.length?' Oltre il 10% in una settimana: '+big.join(', ')+'.':'');})();
 
 /* fasce/zone */
 (function(){const Fm=D.fasce_mese,Zm=D.zone_mese,lab={F1:'lun–ven 8–19',F2:'sera e sabato',F3:'notte e domenica'};
   const draw=(rows)=>{const mx=Math.max(...rows.map(r=>r.v));document.getElementById('fz').innerHTML=rows.map(r=>'<div class="bar-row"><span>'+r.n+(r.s?'<small>'+r.s+'</small>':'')+'</span><span class="track"><span class="fill'+(r.v===mx?' hot':'')+'" style="width:'+(r.v/mx*100).toFixed(1)+'%"></span></span><span class="v">'+f(r.v,1)+'</span></div>').join('');};
   const tf=document.getElementById('tab-f'),tz=document.getElementById('tab-z');
-  const showF=()=>{tf.setAttribute('aria-pressed','true');tz.setAttribute('aria-pressed','false');document.getElementById('h-fz').textContent='Per fascia oraria, '+mLong(Fm.m);draw(['F1','F2','F3'].map(k=>({n:k,s:lab[k],v:Fm[k].v})));document.getElementById('fz-note').textContent='La sera (F2) costa di più: cala il solare e il gas fissa il prezzo.';document.getElementById('src-fz').innerHTML='<span class="sb uff">Ufficiale</span><a href="'+S.gme_fasce.url+'" target="_blank" rel="noopener">GME, prezzo medio per fasce, '+mLong(Fm.m)+': tabella "Prezzo medio di acquisto per fasce orarie"</a>';};
+  const showF=()=>{tf.setAttribute('aria-pressed','true');tz.setAttribute('aria-pressed','false');document.getElementById('h-fz').textContent='Per fascia oraria, '+mLong(Fm.m);draw(['F1','F2','F3'].map(k=>({n:k,s:lab[k],v:Fm[k].v})));const fMaxKey=['F1','F2','F3'].reduce((a,b)=>Fm[a].v>=Fm[b].v?a:b);
+    const fMaxLbl=fMaxKey==='F1'?'La fascia diurna (F1) costa di più':(fMaxKey==='F2'?'La sera (F2) costa di più':'La notte/weekend (F3) costa di più');
+    document.getElementById('fz-note').textContent=fMaxLbl+' ('+f(Fm[fMaxKey].v,1)+' €/MWh); cala il solare e il gas fissa il prezzo nelle ore di punta.';document.getElementById('src-fz').innerHTML='<span class="sb uff">Ufficiale</span><a href="'+S.gme_fasce.url+'" target="_blank" rel="noopener">GME, prezzo medio per fasce, '+mLong(Fm.m)+': tabella "Prezzo medio di acquisto per fasce orarie"</a>';};
   const showZ=()=>{tz.setAttribute('aria-pressed','true');tf.setAttribute('aria-pressed','false');document.getElementById('h-fz').textContent='Per zona, '+mLong(Zm.m);draw(Zm.zone.map(z=>({n:z.z,v:z.v})));document.getElementById('fz-note').textContent='Il Nord è la zona più economica, la Sicilia la più cara.';document.getElementById('src-fz').innerHTML='<span class="sb uff">Ufficiale</span><a href="'+mURL(Zm.m)+'" target="_blank" rel="noopener">GME, sintesi mensile '+mLong(Zm.m)+': sezione "Prezzo zonale", riga Baseload</a>';};
   tf.onclick=showF;tz.onclick=showZ;showF();})();
 
@@ -1238,8 +1241,8 @@ function renderCons(){
     ['w',sgn(dT,1)+' °C','massime vs '+vsL],
     ['w',c25>0.05?sgn(pct(c26,c25),0)+'%':'n.s.','gradi di raffrescamento vs '+vsL],
     ['w',sg0(lo*100,1)+' / '+sg0(hi*100,1)+'%','raffrescamento (CDD) vs '+vsL],
-    ['w',sg0((m?0:hddLo)*100,1)+' / '+sg0((m?0:hddHi)*100,1)+'%','riscaldamento (HDD '+BASE_HDD+'°) vs '+vsL],
-    ['',heatDays+' giorni','all\'accensione in zona E (15 ott)']
+    ['w',(function(){if(!m)return sg0(hddLo*100,1)+' / '+sg0(hddHi*100,1)+'%';const hm=hddMonthEst(MON);return hm?hm.txt:'0,0 / 0,0%';})(),'riscaldamento (HDD '+BASE_HDD+'°) vs '+vsL],
+    ['',(function(){if(heatDays>=0)return heatDays+' giorni';const ref=dObj(D.temp.dal);const nextOct=new Date(ref.getFullYear()+1,9,15);return Math.round((nextOct-ref)/864e5)+' giorni';})(),(heatDays>=0?'all\'accensione in zona E (15 ott)':'alla prossima accensione zona E (15 ott '+(+MON.slice(0,4)+1)+')')]
   ].map(s=>'<div><span class="v '+s[0]+'"'+(s[1].length>9?' style="font-size:21px;white-space:nowrap"':'')+'>'+s[1]+'</span><span class="l">'+s[2]+'</span></div>').join('');
   document.getElementById('cons-a').innerHTML='<span class="hd">Area</span><span class="hd r">Massime vs '+YL+'</span><span class="hd r">Consumi vs '+YL+'</span>'+[['Nord','Nord'],['Centro','Centro'],['Sud e isole','Sud']].map(a=>{
     let d,dc;if(m){const x=mArea(a[1]).mon;d=x.d;dc=x.c26-x.c25;}else{const x=area(a[1]);d=x.d;dc=(x.c26-x.c25)/N;}
@@ -1654,7 +1657,7 @@ function cPrice(m){
   const sc='';
   if(m===curM){const {n,nd,sum,fw}=CUR;
     if(n>=nd)return {v:sum/n,o:0,tag:'consuntivo GME',url:'#reg-giorni',t:'Media dei '+n+' report giornalieri GME del mese'};
-    if(fw)return {v:CUR.v,o:fw.v*(nd-n)/nd,tag:'consuntivo 1–'+n+' + termine'+sc,url:'#reg-giorni',t:'PUN dei '+n+' giorni pubblicati (report GME) e, per i '+(nd-n)+' giorni restanti, mercato a termine del mese ('+f(fw.v)+', settimana '+fw.w+')'};
+    if(fw)return {v:CUR.v,o:fw.v*(nd-n)/nd,tag:'consuntivo 1–'+mtd.length+' + termine'+sc,url:'#reg-giorni',t:'PUN dei '+mtd.length+' giorni pubblicati (report GME)'+(tom.d.startsWith(curM)&&tom.d!==last.d?' + domani':'')+' e, per i '+(nd-n)+' giorni restanti, mercato a termine del mese ('+f(fw.v)+', settimana '+fw.w+')'};
     return {v:sum/n,o:sum/n*(nd-n)/nd,tag:'consuntivo 1–'+n,url:'#reg-giorni',t:'Media dei '+n+' giorni pubblicati; i restanti ipotizzati uguali'};}
   const p=FW.find(q=>q.k==='M'&&q.m===m);
   if(p)return {v:p.v,o:p.v,tag:'a termine'+sc,url:S.gme_settimanale.url,t:'GME, report settimanale n. '+D.forward.settimana+': '+WHERE_MTE(pCode(p))};
