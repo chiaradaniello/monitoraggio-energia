@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-28T15:46:30+01:00",
+  "aggiornato": "2026-12-28T16:01:13+01:00",
   "oggi": "2026-12-28",
   "mensile": [
     {
@@ -1009,6 +1009,13 @@
     {
       "data": "2026-12-28",
       "fonte": "ANSA",
+      "titolo": "Borsa: l'Europa prosegue cauta, cala il petrolio",
+      "testo": "L'euro è debole sul dollaro, sale il prezzo del gas",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/borsa-leuropa-prosegue-cauta-cala-il-petrolio_5d4d5b55-fccf-4f26-9dd8-dc7501983539.html"
+    },
+    {
+      "data": "2026-12-28",
+      "fonte": "ANSA",
       "titolo": "Prezzo del gas oltre 66 euro con temperature più fredde nei prossimi giorni",
       "testo": "I contratti Ttf ad Amsterdam crescono del 3,78 per cento",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/prezzo-del-gas-oltre-66-euro-con-temperature-piu-fredde-nei_0b43ab61-fdf7-4a04-915d-dff9c2ffec87.html"
@@ -1026,13 +1033,6 @@
       "titolo": "Scambi italiani con Cuba ai minimi, ma i sigari resistono",
       "testo": "Azzerate le importazioni in Italia di petrolio, prodotti minerari e di prodotti alimentari",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/scambi-italiani-con-cuba-ai-minimi-ma-i-sigari-resistono_3ffc0dbc-e577-4527-93a0-fca3731a2e2f.html"
-    },
-    {
-      "data": "2026-12-28",
-      "fonte": "ANSA",
-      "titolo": "L'attacco Usa a Cuba spinge il greggio e soprattutto il gas",
-      "testo": "Il petrolio in rialzo a New York a 81,22 dollari",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/lattacco-usa-a-cuba-spinge-il-greggio-e-soprattutto-il-gas_73b0bfa8-aeaf-47b4-b0ba-db847fb41c92.html"
     }
   ],
   "fonti": {
@@ -1299,7 +1299,7 @@
           ],
           [
             1,
-            7
+            8
           ],
           [
             4,
@@ -2431,11 +2431,11 @@
         "ok": true
       }
     },
-    "attuale_c": 8.8,
+    "attuale_c": 8.9,
     "max_oggi_c": 9,
     "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-28T15:46:30+01:00"
+    "aggiornato_meteo": "2026-12-28T16:01:13+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6165,7 +6165,7 @@
     "Outlook stagionale datato: Copernicus C3S fermo al 2026-11-10 (48 gg fa); ECMWF/ilMeteo stagionale letto il 2026-11-11 (47 gg fa). Verifica manuale consigliata."
   ],
   "controlli": {
-    "data": "2026-12-28T15:46:30+01:00",
+    "data": "2026-12-28T16:01:13+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -6185,12 +6185,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 27); Milano attuale 8.8 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 27); Milano attuale 8.9 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 24 articoli recenti su energia/gas."
+        "nota": "Aggiornati 25 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -6209,7 +6209,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-28T15:46:30+01:00",
+  "aggiornato_completo": "2026-12-28T16:01:13+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
