@@ -7,6 +7,10 @@ on:
     - cron: "15 18 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: aggiorna-data-json
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -37,5 +41,8 @@ jobs:
             echo "Nessuna modifica a data.json"
           else
             git commit -m "chore: aggiorna data.json automatico"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && break
+              sleep 2
+            done
           fi
