@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-28T15:24:52+01:00",
+  "aggiornato": "2026-12-28T15:46:30+01:00",
   "oggi": "2026-12-28",
   "mensile": [
     {
@@ -1009,6 +1009,13 @@
     {
       "data": "2026-12-28",
       "fonte": "ANSA",
+      "titolo": "Prezzo del gas oltre 66 euro con temperature più fredde nei prossimi giorni",
+      "testo": "I contratti Ttf ad Amsterdam crescono del 3,78 per cento",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/prezzo-del-gas-oltre-66-euro-con-temperature-piu-fredde-nei_0b43ab61-fdf7-4a04-915d-dff9c2ffec87.html"
+    },
+    {
+      "data": "2026-12-28",
+      "fonte": "ANSA",
       "titolo": "Borsa: Europa cauta con Londra chiusa e future in rosso, Milano +0,3%",
       "testo": "L'attacco a Cuba spinge il dollaro e il gas. Timori sui microchip",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/borsa-europa-cauta-con-londra-chiusa-e-future-in-rosso-milano-03_767afed7-fe90-4733-be19-833f97215a16.html"
@@ -1026,13 +1033,6 @@
       "titolo": "L'attacco Usa a Cuba spinge il greggio e soprattutto il gas",
       "testo": "Il petrolio in rialzo a New York a 81,22 dollari",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/lattacco-usa-a-cuba-spinge-il-greggio-e-soprattutto-il-gas_73b0bfa8-aeaf-47b4-b0ba-db847fb41c92.html"
-    },
-    {
-      "data": "2026-12-28",
-      "fonte": "ANSA",
-      "titolo": "Borsa: Europa a ranghi ridotti senza Londra, future in rosso, Milano +0,3%",
-      "testo": "L'attacco a Cuba spinge dollaro e gas, scivola l'oro, timori su microchip",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/borsa-europa-a-ranghi-ridotti-senza-londra-future-in-rosso-milano-03_d67539bc-152d-4f00-85e2-d6c27fcb3a2e.html"
     }
   ],
   "fonti": {
@@ -2435,7 +2435,7 @@
     "max_oggi_c": 9,
     "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-28T15:24:52+01:00"
+    "aggiornato_meteo": "2026-12-28T15:46:30+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6165,7 +6165,7 @@
     "Outlook stagionale datato: Copernicus C3S fermo al 2026-11-10 (48 gg fa); ECMWF/ilMeteo stagionale letto il 2026-11-11 (47 gg fa). Verifica manuale consigliata."
   ],
   "controlli": {
-    "data": "2026-12-28T15:24:52+01:00",
+    "data": "2026-12-28T15:46:30+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -6190,7 +6190,7 @@
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 23 articoli recenti su energia/gas."
+        "nota": "Aggiornati 24 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -6209,7 +6209,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-28T15:24:52+01:00",
+  "aggiornato_completo": "2026-12-28T15:46:30+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
