@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-28T17:05:41+01:00",
+  "aggiornato": "2026-12-28T17:24:57+01:00",
   "oggi": "2026-12-28",
   "mensile": [
     {
@@ -2431,11 +2431,11 @@
         "ok": true
       }
     },
-    "attuale_c": 7.6,
+    "attuale_c": 7.4,
     "max_oggi_c": 9,
     "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-28T17:05:41+01:00"
+    "aggiornato_meteo": "2026-12-28T17:24:57+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6165,7 +6165,7 @@
     "Outlook stagionale datato: Copernicus C3S fermo al 2026-11-10 (48 gg fa); ECMWF/ilMeteo stagionale letto il 2026-11-11 (47 gg fa). Verifica manuale consigliata."
   ],
   "controlli": {
-    "data": "2026-12-28T17:05:41+01:00",
+    "data": "2026-12-28T17:24:57+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -6185,7 +6185,7 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 27); Milano attuale 7.6 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 27); Milano attuale 7.4 °C."
       },
       {
         "c": "Notizie energia (RSS)",
@@ -6200,7 +6200,7 @@
       {
         "c": "Tendenza 4 settimane (Aeronautica Militare)",
         "ok": true,
-        "nota": "Finestre AM valide (fino al 2027-01-03); mantenuto testo verificato."
+        "nota": "Finestre AM valide (fino al 2027-01-03); pagina AM raggiungibile."
       },
       {
         "c": "Freschezza outlook stagionale (C3S/ECMWF)",
@@ -6209,7 +6209,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-28T17:05:41+01:00",
+  "aggiornato_completo": "2026-12-28T17:24:57+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
