@@ -1,4 +1,4 @@
-/ Regole di calcolo e configurazione della struttura del report (modificabili liberamente)
+// Regole di calcolo e configurazione della struttura del report (modificabili liberamente)
 window.REPORT_RULES = {
   sections: {
     impatto: true,
