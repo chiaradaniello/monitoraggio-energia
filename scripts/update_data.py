@@ -343,6 +343,45 @@ def update_gme_monthly(raw: dict, today: date) -> tuple[bool, str, list[str]]:
 
 
 # ---------------- 3. GME SETTIMANALE (FORWARD MTE) ----------------
+
+REPORTS_INDEX_URLS = [
+    "https://www.mercatoelettrico.org/it-it/Home/Esiti/Elettricita/MGP/Statistiche/Rapporti",
+    "https://www.mercatoelettrico.org/Home/Esiti/Elettricita/MGP/Statistiche/Rapporti",
+]
+
+
+def _discover_weekly_pdf_urls() -> list[tuple[date, int, str]]:
+    """Estrae eventuali URL PDF settimanali (es. 20261221MGPreportsettimanale51.pdf) dalla pagina indice GME."""
+    discovered: list[tuple[date, int, str]] = []
+    seen: set[str] = set()
+    for idx_url in REPORTS_INDEX_URLS:
+        html_bytes = http_get(idx_url, timeout=15)
+        if not html_bytes:
+            continue
+        html = unescape(html_bytes.decode("utf-8", errors="ignore"))
+        for m in re.finditer(
+            r"""(?:href=["'])?([^"'\s<>]*?(\d{8})MGPreportsettimanale0?(\d{1,2})\.pdf[^"'\s<>]*)""",
+            html,
+            re.IGNORECASE,
+        ):
+            raw_u, ds, w_s = m.group(1), m.group(2), m.group(3)
+            if raw_u.startswith("/"):
+                full_u = "https://www.mercatoelettrico.org" + raw_u
+            elif raw_u.startswith("http"):
+                full_u = raw_u
+            else:
+                full_u = "https://www.mercatoelettrico.org/Portals/0/Documents/it-IT/" + raw_u
+            if full_u in seen:
+                continue
+            seen.add(full_u)
+            try:
+                pub_d = date(int(ds[:4]), int(ds[4:6]), int(ds[6:8]))
+                discovered.append((pub_d, int(w_s), full_u))
+            except ValueError:
+                continue
+    discovered.sort(key=lambda x: (x[1], x[0]))
+    return discovered
+
 def _weekly_candidate_urls(pub_d: date, w: int) -> list[str]:
     ds = pub_d.strftime("%Y%m%d")
     yy = pub_d.strftime("%y")
@@ -376,33 +415,39 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             if code:
                 prev_prices[code] = float(p["v"])
 
+    # 1) Prova prima i link scoperti direttamente dalla pagina indice GME
+    candidates_queue: list[tuple[date, int, str]] = [
+        (pub_d, w, u)
+        for pub_d, w, u in _discover_weekly_pdf_urls()
+        if (w > cur_week) or (w == cur_week and pub_d.isoformat() > old_pub)
+    ]
+
+    # 2) Fallback deterministico sulle date/settimane attese
     _, iso_w, _ = today.isocalendar()
     candidate_weeks = sorted({w for w in range(max(1, cur_week), cur_week + 5)} | {max(1, iso_w - 1), iso_w})
+    seen_urls = {u for _, _, u in candidates_queue}
+    for w in candidate_weeks:
+        for back in range(0, 28):
+            cand_d = today - timedelta(days=back)
+            if cand_d.isoformat() == old_pub and w == cur_week:
+                continue
+            for u in _weekly_candidate_urls(cand_d, w):
+                if u not in seen_urls:
+                    seen_urls.add(u)
+                    candidates_queue.append((cand_d, w, u))
 
     found_new = False
     notes: list[str] = []
     tried_count = 0
 
-    for w in candidate_weeks:
-        pdf_bytes = None
-        used_url = ""
-        pub_date = today
-        for back in range(0, 21):
-            cand_d = today - timedelta(days=back)
-            if cand_d.isoformat() == old_pub and w == cur_week:
-                continue
-            for u in _weekly_candidate_urls(cand_d, w):
-                tried_count += 1
-                b = http_get(u, timeout=10)
-                if b and b.startswith(b"%PDF"):
-                    pdf_bytes = b
-                    used_url = u
-                    pub_date = cand_d
-                    break
-            if pdf_bytes:
-                break
-
-        if not pdf_bytes:
+    for pub_date, w, used_url in candidates_queue:
+        if w < cur_week:
+            continue
+        if w == cur_week and pub_date.isoformat() <= old_pub:
+            continue
+        tried_count += 1
+        pdf_bytes = http_get(used_url, timeout=12)
+        if not (pdf_bytes and pdf_bytes.startswith(b"%PDF")):
             continue
 
         txt = pdf_text(pdf_bytes)
@@ -417,7 +462,8 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         q_code = f"BL-Q-{qy:04d}-{q_num:02d}"
 
         def find_mte_price(code: str) -> float | None:
-            m = re.search(re.escape(code) + r"([^\n]{0,160})", txt, re.IGNORECASE)
+            m = re.search(re.escape(code) + r"([^
+]{0,160})", txt, re.IGNORECASE)
             if not m:
                 return None
             nums = [parse_it_num(x) for x in re.findall(r"\d{1,4}[.,]\d{2}", m.group(1))]
@@ -453,7 +499,7 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         mc_code = f"BL-M-{cur_ym}"
         mc_val = find_mte_price(mc_code)
 
-        if len(new_prodotti) >= 1 and (w > cur_week or pub_date.isoformat() > old_pub):
+        if len(new_prodotti) >= 1:
             if old_url and old_url != used_url:
                 raw.setdefault("fonti", {})["gme_settimanale_prev"] = {
                     "nome": old_nome,
@@ -493,7 +539,7 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         print(f"[weekly] {msg}")
         return False, msg
 
-    print(f"[weekly] { '; '.join(notes) }")
+    print(f"[weekly] {'; '.join(notes)}")
     return True, "; ".join(notes)
 
 
@@ -913,6 +959,10 @@ def main() -> None:
         encoding="utf-8",
     )
     print(f"Aggiornamento completato ({now_iso}). Controlli superati: {sum(e['ok'] for e in esiti)}/{len(esiti)}")
+
+
+if __name__ == "__main__":
+    main()
 
 
 if __name__ == "__main__":
