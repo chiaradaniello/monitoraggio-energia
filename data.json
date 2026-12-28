@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-28T09:30:45+01:00",
+  "aggiornato": "2026-12-28T14:55:58+01:00",
   "oggi": "2026-12-28",
   "mensile": [
     {
@@ -443,10 +443,10 @@
     }
   ],
   "domani": {
-    "d": "2026-12-28",
-    "v": 180.35,
-    "peak": 180.35,
-    "offpeak": 180.35
+    "d": "2026-12-29",
+    "v": 187.64,
+    "peak": 187.64,
+    "offpeak": 187.64
   },
   "giornaliero_ly": [
     {
@@ -1009,30 +1009,30 @@
     {
       "data": "2026-12-28",
       "fonte": "ANSA",
-      "titolo": "Prezzo petrolio poco mosso, Wti scambiato a 81,13 dollari",
-      "testo": "Brent passa di mano a 90,77 dollari",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/prezzo-petrolio-poco-mosso-wti-scambiato-a-8113-dollari_2c686d67-7eed-47c2-ab9b-f62ffbc79bbf.html"
+      "titolo": "Borsa: Europa cauta con Londra chiusa e future in rosso, Milano +0,3%",
+      "testo": "L'attacco a Cuba spinge il dollaro e il gas. Timori sui microchip",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/borsa-europa-cauta-con-londra-chiusa-e-future-in-rosso-milano-03_767afed7-fe90-4733-be19-833f97215a16.html"
     },
     {
       "data": "2026-12-28",
       "fonte": "ANSA",
-      "titolo": "Il gas gira al rialzo a 64,75 euro dopo l'attacco Usa a Cuba",
-      "testo": "I contratti future sul mese di gennaio guadagnano l'1,4%",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/il-gas-gira-al-rialzo-a-6475-euro-dopo-lattacco-usa-a-cuba_b550733f-e8ac-4429-a520-edd55062e19a.html"
+      "titolo": "Scambi italiani con Cuba ai minimi, ma i sigari resistono",
+      "testo": "Azzerate le importazioni in Italia di petrolio, prodotti minerari e di prodotti alimentari",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/scambi-italiani-con-cuba-ai-minimi-ma-i-sigari-resistono_3ffc0dbc-e577-4527-93a0-fca3731a2e2f.html"
     },
     {
       "data": "2026-12-28",
       "fonte": "ANSA",
-      "titolo": "Il gas si mantiene sotto i 64 euro sulla piazza Ttf di Amsterdam",
-      "testo": "I contratti future sul mese di gennaio cedono lo 0,5% a 63,5 euro al MWh",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/il-gas-si-mantiene-sotto-i-64-euro-sulla-piazza-ttf-di-amsterdam_db71a22c-12dd-4cd1-b602-cce6cb6f53d1.html"
+      "titolo": "L'attacco Usa a Cuba spinge il greggio e soprattutto il gas",
+      "testo": "Il petrolio Wti sopra gli 81 dollari, i future sul metano sopra i 65 euro",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/lattacco-usa-a-cuba-spinge-il-greggio-e-soprattutto-il-gas_73b0bfa8-aeaf-47b4-b0ba-db847fb41c92.html"
     },
     {
       "data": "2026-12-28",
-      "fonte": "QualEnergia",
-      "titolo": "Rinnovabili in Italia: oltre 21 GW già ammessi agli incentivi e non ancora in esercizio",
-      "testo": "In Italia ci sono oltre 21 GW di potenza rinnovabile non ancora in esercizio riconducibile ai meccanismi di sostegno gestiti dal Gse, di cui circa 19 GW fotovoltaici e una parte consistente potrebbe essere realizzata nel prossimo biennio. A fine ottobre, emerge da una nota...",
-      "url": "https://www.qualenergia.it/pro/articoli-pro/rinnovabili-italia-21-gw-ammessi-incentivi-non-ancora-esercizio/"
+      "fonte": "ANSA",
+      "titolo": "Borsa: Europa a ranghi ridotti senza Londra, future in rosso, Milano +0,3%",
+      "testo": "L'attacco a Cuba spinge dollaro e gas, scivola l'oro, timori su microchip",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/borsa-europa-a-ranghi-ridotti-senza-londra-future-in-rosso-milano-03_d67539bc-152d-4f00-85e2-d6c27fcb3a2e.html"
     }
   ],
   "fonti": {
@@ -1093,22 +1093,22 @@
         "fc": [
           [
             3,
-            15
+            16
           ],
           [
             0,
-            13
+            12
           ],
           [
-            -1,
+            0,
+            9
+          ],
+          [
+            2,
             8
           ],
           [
-            3,
-            7
-          ],
-          [
-            0,
+            1,
             6
           ],
           [
@@ -1164,20 +1164,20 @@
             10
           ],
           [
-            -1,
+            1,
             8
           ],
           [
-            -2,
-            4
+            1,
+            5
           ],
           [
             2,
             5
           ],
           [
-            0,
-            8
+            1,
+            10
           ],
           [
             1,
@@ -1228,14 +1228,14 @@
         "fc": [
           [
             9,
-            14
+            15
           ],
           [
             8,
             14
           ],
           [
-            11,
+            12,
             14
           ],
           [
@@ -1243,12 +1243,12 @@
             14
           ],
           [
-            7,
-            13
+            8,
+            14
           ],
           [
             8,
-            11
+            12
           ],
           [
             5,
@@ -1295,26 +1295,26 @@
         "fc": [
           [
             0,
-            8
+            9
           ],
           [
-            0,
+            1,
+            7
+          ],
+          [
+            4,
             4
           ],
           [
-            2,
-            4
-          ],
-          [
-            3,
-            6
+            4,
+            5
           ],
           [
             1,
             9
           ],
           [
-            0,
+            1,
             5
           ],
           [
@@ -1362,14 +1362,14 @@
         "fc": [
           [
             1,
-            8
-          ],
-          [
-            0,
             9
           ],
           [
-            -1,
+            1,
+            9
+          ],
+          [
+            1,
             7
           ],
           [
@@ -1377,11 +1377,11 @@
             7
           ],
           [
-            1,
+            3,
             7
           ],
           [
-            -2,
+            -1,
             3
           ],
           [
@@ -1430,11 +1430,11 @@
         "fc": [
           [
             4,
-            9
+            10
           ],
           [
             4,
-            6
+            10
           ],
           [
             6,
@@ -1442,15 +1442,15 @@
           ],
           [
             6,
+            8
+          ],
+          [
+            6,
             9
           ],
           [
-            4,
-            10
-          ],
-          [
             1,
-            5
+            6
           ],
           [
             3,
@@ -1497,14 +1497,14 @@
         "fc": [
           [
             7,
-            11
+            12
           ],
           [
-            5,
-            11
+            6,
+            12
           ],
           [
-            7,
+            8,
             10
           ],
           [
@@ -1512,12 +1512,12 @@
             14
           ],
           [
-            6,
+            5,
             12
           ],
           [
             5,
-            10
+            11
           ],
           [
             6,
@@ -1563,28 +1563,28 @@
         "fp": "Bologna",
         "fc": [
           [
-            2,
-            10
+            3,
+            11
           ],
           [
-            1,
-            4
+            0,
+            7
           ],
           [
             2,
             5
           ],
           [
-            4,
-            17
+            5,
+            16
           ],
           [
-            3,
-            11
+            2,
+            12
           ],
           [
-            0,
-            4
+            2,
+            5
           ],
           [
             2,
@@ -1639,10 +1639,10 @@
           ],
           [
             6,
-            10
+            11
           ],
           [
-            9,
+            8,
             16
           ],
           [
@@ -1650,7 +1650,7 @@
             13
           ],
           [
-            6,
+            9,
             12
           ],
           [
@@ -1710,7 +1710,7 @@
           ],
           [
             8,
-            14
+            16
           ],
           [
             8,
@@ -1765,11 +1765,11 @@
         "fc": [
           [
             4,
-            13
+            12
           ],
           [
-            2,
-            10
+            1,
+            9
           ],
           [
             4,
@@ -1780,11 +1780,11 @@
             14
           ],
           [
-            6,
+            7,
             12
           ],
           [
-            5,
+            7,
             11
           ],
           [
@@ -1832,26 +1832,26 @@
         "fc": [
           [
             5,
-            13
+            12
           ],
           [
             4,
-            14
+            13
           ],
           [
-            7,
-            15
+            6,
+            14
           ],
           [
             11,
             15
           ],
           [
-            7,
+            6,
             14
           ],
           [
-            6,
+            7,
             13
           ],
           [
@@ -1898,8 +1898,8 @@
         "fp": "L'Aquila",
         "fc": [
           [
-            2,
-            9
+            1,
+            8
           ],
           [
             0,
@@ -1907,7 +1907,7 @@
           ],
           [
             2,
-            12
+            11
           ],
           [
             6,
@@ -1978,15 +1978,15 @@
             12
           ],
           [
-            7,
+            8,
+            12
+          ],
+          [
+            5,
             11
           ],
           [
-            4,
-            10
-          ],
-          [
-            0,
+            2,
             10
           ],
           [
@@ -2034,10 +2034,6 @@
         "fp": "Napoli",
         "fc": [
           [
-            7,
-            14
-          ],
-          [
             6,
             14
           ],
@@ -2046,15 +2042,19 @@
             14
           ],
           [
+            6,
+            15
+          ],
+          [
             13,
             15
           ],
           [
-            10,
-            14
+            11,
+            15
           ],
           [
-            6,
+            7,
             13
           ],
           [
@@ -2105,20 +2105,20 @@
             13
           ],
           [
-            6,
+            5,
             15
           ],
           [
             5,
-            17
+            16
           ],
           [
             8,
             17
           ],
           [
-            9,
-            15
+            8,
+            16
           ],
           [
             6,
@@ -2169,26 +2169,26 @@
         "fc": [
           [
             1,
-            8
+            7
           ],
           [
-            1,
-            11
+            0,
+            12
           ],
           [
             2,
             12
           ],
           [
-            3,
+            4,
             11
           ],
           [
-            5,
+            6,
             10
           ],
           [
-            3,
+            4,
             8
           ],
           [
@@ -2240,7 +2240,7 @@
             15
           ],
           [
-            8,
+            7,
             15
           ],
           [
@@ -2248,15 +2248,15 @@
             16
           ],
           [
-            6,
-            18
+            7,
+            17
           ],
           [
-            10,
-            16
+            9,
+            17
           ],
           [
-            10,
+            11,
             14
           ],
           [
@@ -2307,11 +2307,11 @@
             16
           ],
           [
-            11,
-            16
+            12,
+            17
           ],
           [
-            11,
+            12,
             16
           ],
           [
@@ -2323,7 +2323,7 @@
             15
           ],
           [
-            13,
+            10,
             15
           ],
           [
@@ -2371,10 +2371,10 @@
         "fc": [
           [
             8,
-            17
+            16
           ],
           [
-            7,
+            6,
             16
           ],
           [
@@ -2383,14 +2383,14 @@
           ],
           [
             8,
-            18
+            17
           ],
           [
             7,
             15
           ],
           [
-            9,
+            3,
             17
           ],
           [
@@ -2431,11 +2431,11 @@
         "ok": true
       }
     },
-    "attuale_c": 2.0,
-    "max_oggi_c": 8,
+    "attuale_c": 8.5,
+    "max_oggi_c": 9,
     "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-28T09:30:45+01:00"
+    "aggiornato_meteo": "2026-12-28T14:55:58+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6163,12 +6163,12 @@
   },
   "avvisi": [],
   "controlli": {
-    "data": "2026-12-28T09:30:45+01:00",
+    "data": "2026-12-28T14:55:58+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
         "ok": true,
-        "nota": "Giorni aggiunti: 1 (2026-12-28=180.35) (report di domani 2026-12-29 non ancora pubblicato)."
+        "nota": "Giorni aggiunti: 0 (nessuno nuovo), domani 2026-12-29=187.64."
       },
       {
         "c": "Sintesi mensile e fasce GME",
@@ -6183,12 +6183,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 27); Milano attuale 2.0 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 27); Milano attuale 8.5 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 20 articoli recenti su energia/gas."
+        "nota": "Aggiornati 23 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -6197,7 +6197,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-28T09:30:45+01:00",
+  "aggiornato_completo": "2026-12-28T14:55:58+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
