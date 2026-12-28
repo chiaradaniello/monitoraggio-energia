@@ -462,13 +462,12 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         q_code = f"BL-Q-{qy:04d}-{q_num:02d}"
 
         def find_mte_price(code: str) -> float | None:
-            m = re.search(re.escape(code) + r"([^
-]{0,160})", txt, re.IGNORECASE)
-            if not m:
-                return None
-            nums = [parse_it_num(x) for x in re.findall(r"\d{1,4}[.,]\d{2}", m.group(1))]
-            nums = [n for n in nums if n is not None and 10.0 <= n <= 2000.0]
-            return nums[-1] if nums else None
+    m = re.search(re.escape(code) + r"([^\n]{0,160})", txt, re.IGNORECASE)
+    if not m:
+        return None
+    nums = [parse_it_num(x) for x in re.findall(r"\d{1,4}[.,]\d{2}", m.group(1))]
+    nums = [n for n in nums if n is not None and 10.0 <= n <= 2000.0]
+    return nums[-1] if nums else None
 
         new_prodotti = []
         for m_ym in (m1, m2, m3):
