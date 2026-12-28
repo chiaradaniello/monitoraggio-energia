@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-28T15:08:56+01:00",
+  "aggiornato": "2026-12-28T15:24:52+01:00",
   "oggi": "2026-12-28",
   "mensile": [
     {
@@ -2435,7 +2435,7 @@
     "max_oggi_c": 9,
     "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-28T15:08:56+01:00"
+    "aggiornato_meteo": "2026-12-28T15:24:52+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6161,9 +6161,11 @@
       "nota": "ipotesi: nessuna previsione meteo affidabile"
     }
   },
-  "avvisi": [],
+  "avvisi": [
+    "Outlook stagionale datato: Copernicus C3S fermo al 2026-11-10 (48 gg fa); ECMWF/ilMeteo stagionale letto il 2026-11-11 (47 gg fa). Verifica manuale consigliata."
+  ],
   "controlli": {
-    "data": "2026-12-28T15:08:56+01:00",
+    "data": "2026-12-28T15:24:52+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -6194,10 +6196,20 @@
         "c": "Struttura JSON",
         "ok": true,
         "nota": "Tutte le chiavi richieste verificate e allineate."
+      },
+      {
+        "c": "Tendenza 4 settimane (Aeronautica Militare)",
+        "ok": true,
+        "nota": "Finestre AM valide (fino al 2027-01-03); pagina AM raggiungibile."
+      },
+      {
+        "c": "Freschezza outlook stagionale (C3S/ECMWF)",
+        "ok": false,
+        "nota": "Outlook stagionale datato: Copernicus C3S fermo al 2026-11-10 (48 gg fa); ECMWF/ilMeteo stagionale letto il 2026-11-11 (47 gg fa). Verifica manuale consigliata."
       }
     ]
   },
-  "aggiornato_completo": "2026-12-28T15:08:56+01:00",
+  "aggiornato_completo": "2026-12-28T15:24:52+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
