@@ -223,7 +223,7 @@ def update_gme_daily(raw: dict, today: date) -> tuple[bool, str]:
 
     has_today = today.isoformat() in by_d
     nota = (
-        f"Giorni aggiunti: {len(added_days)} ({', '.join(added_days[-5:]) if added_days else 'nessuno nuovo'})"
+        f"Giorni aggiunti: {len(added_days)} ({ ', '.join(added_days[-5:]) if added_days else 'nessuno nuovo' })"
         f"{tom_note}."
     )
     return has_today or bool(added_days), nota
@@ -493,7 +493,7 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         print(f"[weekly] {msg}")
         return False, msg
 
-    print(f"[weekly] {'; '.join(notes)}")
+    print(f"[weekly] { '; '.join(notes) }")
     return True, "; ".join(notes)
 
 
@@ -781,6 +781,82 @@ def update_news(raw: dict, today: date) -> tuple[bool, str]:
     return True, "Nessuna nuova notizia rilevante nei feed RSS; mantenute le ultime disponibili."
 
 
+
+# ---------------- 6. OUTLOOK STALENESS CHECK & METEO AM ----------------
+def check_outlook_staleness(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, str]:
+    outlook = raw.get("outlook") or {}
+    msgs: list[str] = []
+    stale = False
+
+    c3s = outlook.get("c3s") or {}
+    emesso = str(c3s.get("emesso") or "")
+    if emesso:
+        try:
+            d_em = date.fromisoformat(emesso[:10])
+            age = (today - d_em).days
+            if age > 35:
+                stale = True
+                msgs.append(f"Copernicus C3S fermo al {emesso[:10]} ({age} gg fa)")
+        except ValueError:
+            pass
+
+    ilm = outlook.get("ilmeteo") or {}
+    letto = str(ilm.get("letto") or "")
+    if letto:
+        try:
+            d_lt = date.fromisoformat(letto[:10])
+            age_lt = (today - d_lt).days
+            if age_lt > 35:
+                stale = True
+                msgs.append(f"ECMWF/ilMeteo stagionale letto il {letto[:10]} ({age_lt} gg fa)")
+        except ValueError:
+            pass
+
+    if stale:
+        msg = "Outlook stagionale datato: " + "; ".join(msgs) + ". Verifica manuale consigliata."
+        avvisi.append(msg)
+        return False, msg
+    return True, "Outlook stagionale entro la soglia dei 35 giorni."
+
+
+def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, str]:
+    meteo_am = raw.get("meteo_am") or {}
+    weeks = meteo_am.get("settimane") or []
+    if not isinstance(weeks, list) or not weeks:
+        return False, "meteo_am assente o vuoto; mantenuto dato esistente."
+
+    # Verifica che almeno una finestra copra la settimana corrente o futura
+    valid_future = False
+    latest_al = ""
+    for w in weeks:
+        if not isinstance(w, dict):
+            continue
+        al_s = str(w.get("al") or "")
+        if al_s:
+            latest_al = max(latest_al, al_s)
+            try:
+                if date.fromisoformat(al_s[:10]) >= today - timedelta(days=2):
+                    valid_future = True
+            except ValueError:
+                pass
+
+    # Tentativo leggero di fetch testuale da meteoam.it (non bloccante)
+    html_bytes = http_get("https://www.meteoam.it/it/previsioni-mensili", timeout=12)
+    fetched_ok = False
+    if html_bytes:
+        txt = re.sub(r"<[^>]+>", " ", html_bytes.decode("utf-8", errors="ignore"))
+        txt = re.sub(r"\s+", " ", unescape(txt))
+        if "settiman" in txt.lower() or "anomalia" in txt.lower():
+            fetched_ok = True
+
+    if not valid_future:
+        msg = f"Aeronautica Militare (meteo_am): finestre scadute (ultima al {latest_al or 'n.d.'}); aggiornamento manuale consigliato."
+        avvisi.append(msg)
+        return False, msg
+
+    nota = f"Finestre AM valide (fino al {latest_al})" + ("; pagina AM raggiungibile." if fetched_ok else "; mantenuto testo verificato.")
+    return True, nota
+
 # ---------------- MAIN ----------------
 def main() -> None:
     raw = json.loads(DATA_PATH.read_text(encoding="utf-8"))
@@ -817,6 +893,12 @@ def main() -> None:
         "ok": True,
         "nota": "Tutte le chiavi richieste verificate e allineate.",
     })
+
+    ok_am, nota_am = update_meteo_am(raw, today, avvisi)
+    esiti.append({"c": "Tendenza 4 settimane (Aeronautica Militare)", "ok": ok_am, "nota": nota_am})
+
+    ok_out, nota_out = check_outlook_staleness(raw, today, avvisi)
+    esiti.append({"c": "Freschezza outlook stagionale (C3S/ECMWF)", "ok": ok_out, "nota": nota_out})
 
     raw["avvisi"] = avvisi
     raw["controlli"] = {
