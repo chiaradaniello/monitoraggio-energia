@@ -382,6 +382,7 @@ def _discover_weekly_pdf_urls() -> list[tuple[date, int, str]]:
     discovered.sort(key=lambda x: (x[1], x[0]))
     return discovered
 
+
 def _weekly_candidate_urls(pub_d: date, w: int) -> list[str]:
     ds = pub_d.strftime("%Y%m%d")
     yy = pub_d.strftime("%y")
@@ -499,25 +500,25 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         def extract_table_fallback(codes_order: list[str]) -> dict[str, float]:
             """Fallback per tabelle GME in cui i codici BL-* compaiono in blocco e i valori sono in una sezione/colonna vicina."""
             found: dict[str, float] = {}
-            anchor = re.search(r"BL-M-\d{4}-\d{2}", norm_txt)
-            if not anchor:
+            matches = list(re.finditer(r"BL-M-\d{4}-\d{2}", norm_txt))
+            if not matches:
                 return found
-            window = norm_txt[max(0, anchor.start() - 200): anchor.end() + 2600]
-            nums = [
-                parse_it_num(x)
-                for x in re.findall(r"(?<!\d)\d{1,4}[.,]\d{2}(?!\d)", window)
-            ]
-            valid_nums = [n for n in nums if n is not None and 10.0 <= n <= 2000.0]
-            present_codes = [c for c in codes_order if re.search(re.escape(c), window, re.IGNORECASE)]
-            print(
-                f'[weekly-fb] codes={present_codes} '
-                f'valid_nums_cnt={len(valid_nums)} sample_nums={valid_nums[:12]} tail={valid_nums[-8:]}'
-            )
-            if present_codes and len(valid_nums) >= len(present_codes):
-                # Prende l'ultima sequenza di lunghezza pari a present_codes (tipicamente prezzo medio/settlement)
-                tail = valid_nums[-len(present_codes):]
-                for c, v in zip(present_codes, tail):
-                    found[c] = v
+
+            for anchor in matches:
+                window = norm_txt[max(0, anchor.start() - 200): anchor.end() + 3500]
+                raw_nums = re.findall(r"[+-]?\d[\d\s.,]*", window)
+                parsed = [parse_it_num(x) for x in raw_nums]
+                valid_nums = [n for n in parsed if n is not None and 10.0 <= n <= 2000.0]
+                present_codes = [c for c in codes_order if re.search(re.escape(c), window, re.IGNORECASE)]
+                if present_codes and len(valid_nums) >= len(present_codes):
+                    tail = valid_nums[-len(present_codes):]
+                    for c, v in zip(present_codes, tail):
+                        found[c] = v
+                    return found
+
+            last_a = matches[-1]
+            ctx = re.sub(r"\s+", " ", norm_txt[max(0, last_a.start() - 120): last_a.end() + 450])
+            print(f"[weekly-fb-raw] matches={len(matches)} ctx={ctx[:320]!r}")
             return found
 
         new_prodotti = []
@@ -632,6 +633,8 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
 
     print(f"[weekly] {'; '.join(notes)}")
     return True, "; ".join(notes)
+
+
 # ---------------- 4. METEO REGIONALE + MILANO LIVE (OPEN-METEO) ----------------
 def fetch_open_meteo_batch(coords: list[tuple[float, float]], params: dict) -> list[dict] | None:
     lats = ",".join(f"{lat:.4f}" for lat, _ in coords)
