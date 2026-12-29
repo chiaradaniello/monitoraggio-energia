@@ -3,13 +3,11 @@
 Script automatico di aggiornamento completo per data.json (GitHub Actions):
 1. PUN giornaliero + domani + anno precedente dai PDF ufficiali GME
 2. Sintesi mensile GME (Baseload mensile + prezzi zonali) e Prezzo medio per fasce
-3. Report settimanale MGP/MTE GME (mercato a termine forward + settimane_gme)
-4. Temperature regionali (previsioni 1-7 gg, 8-14 gg, storico mese corrente e anno precedente) + Milano live via Open-Meteo sulle coordinate delle stazioni aeroportuali ICAO
+3. Report settimanale MGP/MTE GME (mercato a termine forward + settimane_gme, con auto-riparazione da PDF ufficiali)
+4. Temperature regionali (previsioni 1-7 gg, 8-14 gg, storico mese corrente e anno precedente) + Milano live via Open-Meteo
 5. Ultime notizie energia dai feed RSS ANSA / QualEnergia
 """
-
 from __future__ import annotations
-
 import calendar
 import io
 import json
@@ -34,7 +32,7 @@ except ImportError:
     pdfplumber = None  # type: ignore[assignment]
 
 DATA_PATH = Path("data.json")
-UA = "Mozilla/5.0 (compatible; MonitoraggioEnergiaBot/2.1; +https://github.com)"
+UA = "Mozilla/5.0 (compatible; MonitoraggioEnergiaBot/2.2; +https://github.com)"
 
 MESI_IT = [
     "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
@@ -83,14 +81,28 @@ def http_get(url: str, timeout: int = 20) -> bytes | None:
         return None
 
 
+def pdf_pages_text(data: bytes) -> list[str]:
+    if not data or not data.startswith(b"%PDF"):
+        return []
+    if PdfReader:
+        try:
+            reader = PdfReader(io.BytesIO(data))
+            pages = [(p.extract_text() or "") for p in reader.pages]
+            if any(pages):
+                return pages
+        except Exception:
+            pass
+    if pdfplumber:
+        try:
+            with pdfplumber.open(io.BytesIO(data)) as pdf:
+                return [(p.extract_text() or "") for p in pdf.pages]
+        except Exception:
+            pass
+    return []
+
+
 def pdf_text(data: bytes) -> str:
-    if not PdfReader or not data or not data.startswith(b"%PDF"):
-        return ""
-    try:
-        reader = PdfReader(io.BytesIO(data))
-        return "\n".join((p.extract_text() or "") for p in reader.pages)
-    except Exception:
-        return ""
+    return "\n".join(pdf_pages_text(data))
 
 
 def parse_it_num(s: str) -> float | None:
@@ -135,16 +147,40 @@ def gme_daily_urls(d: date) -> list[str]:
 def parse_gme_daily_pdf(text: str) -> dict[str, float] | None:
     if not text or "PUN" not in text.upper():
         return None
-    num_re = r"(\d{1,4}[.,]\d{2})"
-    m_base = re.search(r"Baseload[^\d\n]{0,40}" + num_re, text, re.IGNORECASE)
-    if not m_base:
-        return None
-    base = parse_it_num(m_base.group(1))
+    flat = re.sub(r"\s+", " ", text)
+    num_re = r"(\d{1,4},\d{2})"
+
+    # Caso 1: layout standard o riga diretta "Baseload <num>"
+    m_base = re.search(r"Baseload[^\d]{0,40}" + num_re, flat, re.IGNORECASE)
+    base = parse_it_num(m_base.group(1)) if m_base else None
+
+    # Caso 2: layout Spotfire GME (blocco numeri dopo "PUN Index GME" seguito dalle etichette Baseload / Picco / Fuori Picco)
+    m_spot = re.search(
+        r"PUN\s+Index\s+GME\s+"
+        r"(\d{1,4},\d{2})(?:\s+[+-]?\d{1,4},\d{2}\s+[+-]?\d+,\d+%)?\s+"
+        r"(\d{1,4},\d{2})(?:\s+[+-]?\d{1,4},\d{2}\s+[+-]?\d+,\d+%)?\s+"
+        r"(\d{1,4},\d{2})",
+        flat,
+        re.IGNORECASE,
+    )
+    if m_spot:
+        b_sp = parse_it_num(m_spot.group(1))
+        p_sp = parse_it_num(m_spot.group(2))
+        op_sp = parse_it_num(m_spot.group(3))
+        if b_sp and 5.0 <= b_sp <= 2000.0:
+            out: dict[str, float] = {"v": b_sp}
+            if p_sp and 5.0 <= p_sp <= 2000.0:
+                out["peak"] = p_sp
+            if op_sp and 5.0 <= op_sp <= 2000.0:
+                out["offpeak"] = op_sp
+            return out
+
     if base is None or not (5.0 <= base <= 2000.0):
         return None
-    out: dict[str, float] = {"v": base}
-    m_peak = re.search(r"Peak\s*(?:load)?[^\d\n]{0,40}" + num_re, text, re.IGNORECASE)
-    m_off = re.search(r"Off[-\s]*Peak(?:\s*load)?[^\d\n]{0,40}" + num_re, text, re.IGNORECASE)
+
+    out = {"v": base}
+    m_peak = re.search(r"(?:Picco|Peak\s*(?:load)?)(?<!Fuori\sPicco)[^\d]{0,40}" + num_re, flat, re.IGNORECASE)
+    m_off = re.search(r"(?:Fuori\s*Picco|Off[-\s]*Peak(?:\s*load)?)[^\d]{0,40}" + num_re, flat, re.IGNORECASE)
     if m_peak:
         pv = parse_it_num(m_peak.group(1))
         if pv is not None:
@@ -167,15 +203,12 @@ def fetch_gme_daily_for_date(d: date) -> dict[str, float] | None:
 
 
 def update_gme_daily(raw: dict, today: date) -> tuple[bool, str]:
-    if not PdfReader:
-        return False, "pypdf non installato; PUN giornaliero non aggiornato."
-
+    if not PdfReader and not pdfplumber:
+        return False, "Librerie PDF non installate; PUN giornaliero non aggiornato."
     g_list: list[dict] = raw.get("giornaliero") or []
     by_d: dict[str, dict] = {x["d"]: x for x in g_list if isinstance(x, dict) and "d" in x}
-
     last_str = max(by_d.keys()) if by_d else (today - timedelta(days=15)).isoformat()
     start_d = max(date.fromisoformat(last_str) + timedelta(days=1), today - timedelta(days=40))
-
     added_days: list[str] = []
     cur = start_d
     while cur <= today:
@@ -228,23 +261,46 @@ def update_gme_daily(raw: dict, today: date) -> tuple[bool, str]:
 
     has_today = today.isoformat() in by_d
     nota = (
-        f"Giorni aggiunti: {len(added_days)} ({ ', '.join(added_days[-5:]) if added_days else 'nessuno nuovo' })"
+        f"Giorni aggiunti: {len(added_days)} ({', '.join(added_days[-5:]) if added_days else 'nessuno nuovo'})"
         f"{tom_note}."
     )
     return has_today or bool(added_days), nota
 
 
 # ---------------- 2. GME MENSILE & FASCE ----------------
+def _extract_monthly_zones(txt: str) -> list[float] | None:
+    """Estrae i 7 prezzi zonali Baseload dalla sezione 'Prezzo zonale' della sintesi mensile GME."""
+    flat = re.sub(r"\s+", " ", txt)
+    z_sec = re.search(r"Prezzo\s+zonale(.{0,3000})", flat, re.IGNORECASE)
+    if not z_sec:
+        return None
+    sec = z_sec.group(1)
+
+    # Layout Spotfire: 7 coppie "<prezzo> <var%>" subito dopo "Prezzo zonale"
+    pairs = re.findall(r"(\d{1,4},\d{2})\s+[+-]?\d+,\d+%", sec)
+    if len(pairs) >= 7:
+        vals = [parse_it_num(x) for x in pairs[:7]]
+        if all(v is not None and 10.0 <= v <= 2000.0 for v in vals):
+            return [float(v) for v in vals if v is not None]
+
+    # Layout classico: riga Baseload seguita da 7 valori (con o senza % intercalate)
+    z_bl = re.search(r"Baseload((?:\s+\d{1,4},\d{2}(?:\s+[+-]?\d+,\d+%)?){7})", sec, re.IGNORECASE)
+    if z_bl:
+        raw_nums = re.findall(r"(\d{1,4},\d{2})(?!\s*%)", z_bl.group(1))
+        vals = [parse_it_num(x) for x in raw_nums[:7]]
+        if len(vals) == 7 and all(v is not None and 10.0 <= v <= 2000.0 for v in vals):
+            return [float(v) for v in vals if v is not None]
+    return None
+
+
 def update_gme_monthly(raw: dict, today: date) -> tuple[bool, str, list[str]]:
     avvisi: list[str] = []
-    if not PdfReader:
-        return False, "pypdf non installato.", avvisi
-
+    if not PdfReader and not pdfplumber:
+        return False, "Librerie PDF non installate.", avvisi
     cur_ym = today.strftime("%Y-%m")
     prev_ym = add_months(cur_ym, -1)
     mensile: list[dict] = raw.get("mensile") or []
     m_by_k: dict[str, float] = {x["m"]: x["v"] for x in mensile if isinstance(x, dict) and "m" in x}
-
     notes: list[str] = []
     ok_monthly = True
 
@@ -267,7 +323,11 @@ def update_gme_monthly(raw: dict, today: date) -> tuple[bool, str, list[str]]:
 
         if pdf_bytes:
             txt = pdf_text(pdf_bytes)
-            m_bl = re.search(r"Baseload[^\d\n]{0,40}(\d{1,4}[.,]\d{2})", txt, re.IGNORECASE)
+            flat = re.sub(r"\s+", " ", txt)
+            # Cerca prima PUN Index GME / Baseload mensile
+            m_bl = re.search(r"Baseload[^\d]{0,40}(\d{1,4},\d{2})", flat, re.IGNORECASE)
+            if not m_bl:
+                m_bl = re.search(r"PUN\s+Index\s+GME\s+(\d{1,4},\d{2})", flat, re.IGNORECASE)
             if m_bl:
                 val = parse_it_num(m_bl.group(1))
                 if val and 10.0 <= val <= 2000.0:
@@ -282,17 +342,13 @@ def update_gme_monthly(raw: dict, today: date) -> tuple[bool, str, list[str]]:
                     notes.append(f"Sintesi {target_ym}={val}")
 
             zone_names = ["Nord", "Centro Nord", "Centro Sud", "Sud", "Calabria", "Sicilia", "Sardegna"]
-            z_sec = re.search(r"Prezzo\s+zonale(.{0,2500})", txt, re.IGNORECASE | re.DOTALL)
-            if z_sec:
-                z_bl = re.search(r"Baseload((?:\s+\d{1,4}[.,]\d{2}){7})", z_sec.group(1), re.IGNORECASE)
-                if z_bl:
-                    nums = [parse_it_num(x) for x in re.findall(r"\d{1,4}[.,]\d{2}", z_bl.group(1))]
-                    if len(nums) == 7 and all(n is not None for n in nums):
-                        raw["zone_mese"] = {
-                            "m": target_ym,
-                            "zone": [{"z": zn, "v": nv} for zn, nv in zip(zone_names, nums)],
-                        }
-                        notes.append(f"Zone {target_ym} aggiornate")
+            z_vals = _extract_monthly_zones(txt)
+            if z_vals and len(z_vals) == 7 and raw.get("zone_mese", {}).get("m", "") <= target_ym:
+                raw["zone_mese"] = {
+                    "m": target_ym,
+                    "zone": [{"z": zn, "v": nv} for zn, nv in zip(zone_names, z_vals)],
+                }
+                notes.append(f"Zone {target_ym} aggiornate")
         else:
             if target_ym == prev_ym and target_ym not in m_by_k:
                 y_s, m_s = target_ym.split("-")
@@ -313,10 +369,10 @@ def update_gme_monthly(raw: dict, today: date) -> tuple[bool, str, list[str]]:
         cy, cm = cur_ym.split("-")
         candidates = [
             f"https://gme.mercatoelettrico.org/Portals/0/Documents/it-IT/{cy}{cm}{day:02d}Prezzomedioperfasce{m_cap}{y_s}.pdf"
-            for day in range(1, 10)
+            for day in range(1, 12)
         ] + [
             f"https://www.mercatoelettrico.org/Portals/0/Documents/it-IT/{cy}{cm}{day:02d}Prezzomedioperfasce{m_cap}{y_s}.pdf"
-            for day in range(1, 10)
+            for day in range(1, 12)
         ]
         for cu in candidates:
             b = http_get(cu, timeout=12)
@@ -347,80 +403,112 @@ def update_gme_monthly(raw: dict, today: date) -> tuple[bool, str, list[str]]:
     return ok_monthly, "; ".join(notes), avvisi
 
 
-# ---------------- 3. GME SETTIMANALE (FORWARD MTE) ----------------
+# ---------------- 3. GME SETTIMANALE (FORWARD MTE + PUN SETTIMANALE) ----------------
+def parse_gme_weekly_pdf(pdf_bytes: bytes) -> tuple[float | None, dict[str, float], int | None]:
+    """
+    Legge dal PDF settimanale ufficiale GME (generato con Spotfire):
+    1) PUN Index GME Baseload medio della settimana (Pagina 1)
+    2) Prezzi di controllo (€/MWh) MTE per ogni codice BL-* (Pagina 4, prima di MPEG/PCE)
+    3) Numero totale di negoziazioni/contratti scambiati sull'MTE in settimana
+    """
+    pages = pdf_pages_text(pdf_bytes)
+    if not pages:
+        return None, {}, None
 
-def _extract_mte_prices_pdfplumber(pdf_bytes: bytes) -> dict[str, float]:
-    """Estrae i Prezzi di controllo (€/MWh) dalla tabella MTE usando pdfplumber se disponibile."""
-    if not pdfplumber or not pdf_bytes:
-        return {}
-    prices: dict[str, float] = {}
-    code_re = re.compile(r"\b(BL-(?:M-\d{4}-\d{2}|Q-\d{4}-\d{2}|Y-\d{4}))\b", re.IGNORECASE)
-    try:
-        with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
-            for page in pdf.pages:
-                tables = page.extract_tables() or []
-                for tbl in tables:
-                    for row in tbl:
-                        if not row:
-                            continue
-                        cells = [re.sub(r"\s+", " ", (c or "")).strip() for c in row]
-                        row_txt = " ".join(cells)
-                        m = code_re.search(row_txt)
-                        if not m:
-                            continue
-                        code = m.group(1).upper()
-                        if code in prices:
-                            continue
-                        for c in cells:
-                            if "%" in c:
-                                continue
-                            if re.fullmatch(r"\d{1,3}(?:,\d{2})", c) or re.fullmatch(r"\d{1,3}(?:\.\d{2})", c):
-                                val = parse_it_num(c)
-                                if val is not None and 30.0 <= val <= 500.0:
-                                    prices[code] = val
-                                    break
-    except Exception:
-        return {}
-    return prices
+    # 1. Pagina 1: PUN Index GME Baseload settimanale
+    pun_week: float | None = None
+    p1_flat = re.sub(r"\s+", " ", pages[0])
+    m_pun = re.search(
+        r"PUN\s+Index\s+GME\s+(\d{1,4},\d{2})\s+[+-]?\d{1,4},\d{2}\s+[+-]?\d+,\d+%",
+        p1_flat,
+        re.IGNORECASE,
+    )
+    if m_pun:
+        v_p = parse_it_num(m_pun.group(1))
+        if v_p is not None and 10.0 <= v_p <= 1500.0:
+            pun_week = v_p
 
+    # 2. Pagina MTE (quella che contiene l'intestazione 'Prezzo di controllo' e i codici 'BL-')
+    code_re = re.compile(r"\b((?:BL|PL)-(?:M-\d{4}-\d{2}|Q-\d{4}-\d{2}|Y-\d{4}))\b")
+    mte_prices: dict[str, float] = {}
+    total_trades: int | None = None
 
-REPORTS_INDEX_URLS = [
-    "https://www.mercatoelettrico.org/it-it/Home/Esiti/Elettricita/MGP/Statistiche/Rapporti",
-    "https://www.mercatoelettrico.org/Home/Esiti/Elettricita/MGP/Statistiche/Rapporti",
-]
-
-
-def _discover_weekly_pdf_urls() -> list[tuple[date, int, str]]:
-    """Estrae eventuali URL PDF settimanali (es. 20261221MGPreportsettimanale51.pdf) dalla pagina indice GME."""
-    discovered: list[tuple[date, int, str]] = []
-    seen: set[str] = set()
-    for idx_url in REPORTS_INDEX_URLS:
-        html_bytes = http_get(idx_url, timeout=15)
-        if not html_bytes:
+    for page_raw in pages:
+        if "BL-" not in page_raw or "controllo" not in page_raw.lower():
             continue
-        html = unescape(html_bytes.decode("utf-8", errors="ignore"))
-        for m in re.finditer(
-            r"""(?:href=["'])?([^"'\s<>]*?(\d{8})MGPreportsettimanale0?(\d{1,2})\.pdf[^"'\s<>]*)""",
-            html,
-            re.IGNORECASE,
-        ):
-            raw_u, ds, w_s = m.group(1), m.group(2), m.group(3)
-            if raw_u.startswith("/"):
-                full_u = "https://www.mercatoelettrico.org" + raw_u
-            elif raw_u.startswith("http"):
-                full_u = raw_u
-            else:
-                full_u = "https://www.mercatoelettrico.org/Portals/0/Documents/it-IT/" + raw_u
-            if full_u in seen:
-                continue
-            seen.add(full_u)
-            try:
-                pub_d = date(int(ds[:4]), int(ds[4:6]), int(ds[6:8]))
-                discovered.append((pub_d, int(w_s), full_u))
-            except ValueError:
-                continue
-    discovered.sort(key=lambda x: (x[1], x[0]))
-    return discovered
+        flat = re.sub(r"\s+", " ", page_raw)
+
+        # In Spotfire (pag. 4) la struttura è:
+        # "MTE <blocco righe numeriche> Prezzo min (€/MWh) ... Prezzo di controllo (€/MWh) ... Baseload BL-... Peakload PL-... MPEG ..."
+        m_mte = re.search(r"\bMTE\b", flat)
+        m_hdr = re.search(r"Prezzo\s+min\s*\(€/MWh\)", flat, re.IGNORECASE)
+        m_end = re.search(r"\bMPEG\b", flat)
+        if m_mte and m_hdr and m_mte.end() < m_hdr.start():
+            num_block = flat[m_mte.end(): m_hdr.start()]
+            lbl_block = flat[m_hdr.end(): m_end.start() if (m_end and m_end.start() > m_hdr.end()) else len(flat)]
+            codes = code_re.findall(lbl_block)
+
+            # In ogni riga MTE, il Prezzo di controllo (€/MWh) è l'importo decimale xx,xx
+            # immediatamente seguito da Prezzo di controllo (var) in % (es. "227,16 0,0%" o "245,50 -2,1%")
+            # seguito dall'intero "Negoziazioni" (es. "0" o "3").
+            row_matches = list(
+                re.finditer(r"(\d{1,4},\d{2})\s+[+-]?\d+,\d+%\s+(\d+)\b", num_block)
+            )
+            if codes and len(row_matches) == len(codes):
+                trades_sum = 0
+                for code, rm in zip(codes, row_matches):
+                    val = parse_it_num(rm.group(1))
+                    trades_sum += int(rm.group(2))
+                    if code.startswith("BL-") and val is not None and 15.0 <= val <= 1000.0:
+                        mte_prices[code.upper()] = val
+                total_trades = trades_sum
+                break
+
+            # Fallback senza cattura negoziazioni se il formato spazi cambia
+            ctrl_vals = [
+                parse_it_num(m.group(1))
+                for m in re.finditer(r"(\d{1,4},\d{2})\s+[+-]?\d+,\d+%", num_block)
+            ]
+            ctrl_vals_clean = [v for v in ctrl_vals if v is not None]
+            if codes and len(ctrl_vals_clean) == len(codes):
+                for code, val in zip(codes, ctrl_vals_clean):
+                    if code.startswith("BL-") and 15.0 <= val <= 1000.0:
+                        mte_prices[code.upper()] = val
+                break
+
+    # 3. Fallback geometrico con pdfplumber (coord Y delle righe) se il layout testuale dovesse cambiare
+    if not mte_prices and pdfplumber:
+        try:
+            with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+                for page in pdf.pages:
+                    ptxt = page.extract_text() or ""
+                    if "BL-" not in ptxt or "controllo" not in ptxt.lower():
+                        continue
+                    words = page.extract_words() or []
+                    # Trova la X della colonna "controllo" (prima occorrenza = Prezzo di controllo €/MWh)
+                    ctrl_w = [w for w in words if w["text"].lower() == "controllo"]
+                    code_words = [w for w in words if code_re.fullmatch(w["text"])]
+                    if not ctrl_w or not code_words:
+                        continue
+                    x_ctrl = ctrl_w[0]["x0"]
+                    for cw in code_words:
+                        c_name = cw["text"].upper()
+                        if not c_name.startswith("BL-"):
+                            continue
+                        same_row = [
+                            w for w in words
+                            if abs(w["top"] - cw["top"]) <= 3.5
+                            and re.fullmatch(r"\d{1,4},\d{2}", w["text"])
+                        ]
+                        if same_row:
+                            best = min(same_row, key=lambda w: abs(w["x0"] - x_ctrl))
+                            val = parse_it_num(best["text"])
+                            if val is not None and 15.0 <= val <= 1000.0:
+                                mte_prices[c_name] = val
+        except Exception:
+            pass
+
+    return pun_week, mte_prices, total_trades
 
 
 def _weekly_candidate_urls(pub_d: date, w: int) -> list[str]:
@@ -439,78 +527,100 @@ def _weekly_candidate_urls(pub_d: date, w: int) -> list[str]:
     return urls
 
 
+def _fetch_official_weekly_report(w: int, approx_monday: date) -> tuple[date, str, bytes] | None:
+    """Cerca il PDF ufficiale della settimana `w` intorno al lunedì di pubblicazione (lunedì..giovedì)."""
+    search_days = [approx_monday + timedelta(days=offset) for offset in (0, 1, 2, -1, 3)]
+    for cand_d in search_days:
+        for u in _weekly_candidate_urls(cand_d, w):
+            b = http_get(u, timeout=12)
+            if b and b.startswith(b"%PDF"):
+                return cand_d, u, b
+    return None
+
+
+def _week_needs_repair(wk_entry: dict, daily_by_d: dict[str, float]) -> bool:
+    """Verifica se una voce in settimane_gme ha un valore fuori scala o incoerente coi PUN giornalieri GME."""
+    v = wk_entry.get("v")
+    if not isinstance(v, (int, float)) or not (30.0 <= float(v) <= 500.0):
+        return True
+    dal_s, al_s = str(wk_entry.get("dal") or ""), str(wk_entry.get("al") or "")
+    if dal_s and al_s:
+        try:
+            d0, d1 = date.fromisoformat(dal_s), date.fromisoformat(al_s)
+            vals = [
+                daily_by_d[(d0 + timedelta(days=i)).isoformat()]
+                for i in range((d1 - d0).days + 1)
+                if (d0 + timedelta(days=i)).isoformat() in daily_by_d
+            ]
+            # Il PUN settimanale GME deve coincidere entro pochi €/MWh con la media dei giorni della settimana
+            if len(vals) >= 5 and abs(float(v) - (sum(vals) / len(vals))) > 25.0:
+                return True
+        except ValueError:
+            pass
+    return False
+
+
 def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
-    if not PdfReader:
-        return False, "pypdf non installato."
+    if not PdfReader and not pdfplumber:
+        return False, "Librerie PDF non installate."
 
     fw = raw.get("forward") or {}
     cur_week = int(fw.get("settimana") or 0)
     old_pub = str(fw.get("pubblicato") or "")
-    old_url = raw.get("fonti", {}).get("gme_settimanale", {}).get("url", "")
-    old_nome = raw.get("fonti", {}).get("gme_settimanale", {}).get("nome", "")
+    notes: list[str] = []
 
-    prev_prices: dict[str, float] = {}
-    for p in (fw.get("prodotti") or []):
-        if isinstance(p, dict) and isinstance(p.get("v"), (int, float)):
-            code = p.get("code") or (f"BL-M-{p['m']}" if p.get("m") else "")
-            if code:
-                prev_prices[code] = float(p["v"])
+    daily_by_d = {
+        x["d"]: float(x["v"])
+        for x in (raw.get("giornaliero") or [])
+        if isinstance(x, dict) and "d" in x and isinstance(x.get("v"), (int, float))
+    }
 
-    _, iso_w, _ = today.isocalendar()
-    candidates_queue: list[tuple[date, int, str]] = []
-    seen_urls: set[str] = set()
+    # A) Auto-riparazione da PDF ufficiali GME di eventuali settimane in settimane_gme con dati corrotti
+    wk_list: list[dict] = [x for x in (raw.get("settimane_gme") or []) if isinstance(x, dict)]
+    repaired_wks: list[int] = []
+    for entry in wk_list:
+        w_num = int(entry.get("w") or 0)
+        al_s = str(entry.get("al") or "")
+        if w_num <= 0 or not al_s or not _week_needs_repair(entry, daily_by_d):
+            continue
+        try:
+            pub_mon = date.fromisoformat(al_s) + timedelta(days=1)
+        except ValueError:
+            continue
+        found = _fetch_official_weekly_report(w_num, pub_mon)
+        if found:
+            _, _, pdf_b = found
+            pun_w, _, _ = parse_gme_weekly_pdf(pdf_b)
+            if pun_w is not None:
+                entry["v"] = pun_w
+                repaired_wks.append(w_num)
+    if repaired_wks:
+        wk_list.sort(key=lambda x: x.get("w", 0))
+        raw["settimane_gme"] = wk_list
+        notes.append(f"Ripristinati PUN settimanali da PDF GME per sett. {repaired_wks}")
 
-    def add_candidate(pub_d: date, w: int, u: str) -> None:
-        if u in seen_urls:
-            return
-        has_bad_prices = any(
-            isinstance(p, dict)
-            and isinstance(p.get("v"), (int, float))
-            and not (30.0 <= float(p["v"]) <= 500.0)
-            for p in (fw.get("prodotti") or [])
-        )
-        has_bad_wk = any(
-            isinstance(x, dict)
-            and x.get("w") == w
-            and isinstance(x.get("v"), (int, float))
-            and not (30.0 <= float(x["v"]) <= 500.0)
-            for x in (raw.get("settimane_gme") or [])
-        )
-        repair_cur = (w == cur_week and (has_bad_prices or has_bad_wk))
-        if w < cur_week:
-            return
-        if w == cur_week and old_pub and pub_d.isoformat() <= old_pub and not repair_cur:
-            return
-        seen_urls.add(u)
-        candidates_queue.append((pub_d, w, u))
-
-    # 1) Link scoperti dall'indice GME
-    for pub_d, w, u in _discover_weekly_pdf_urls():
-        add_candidate(pub_d, w, u)
-
-    # 2) Priorità assoluta: lunedì delle ultime 4 settimane per le settimane successive a cur_week
-    target_weeks = sorted(
-        {w for w in (iso_w, max(1, iso_w - 1), cur_week + 1, cur_week + 2, cur_week + 3) if w > cur_week},
-        reverse=True,
+    # B) Verifica se i prodotti forward attuali sono corrotti o se i 'prev' sono corrotti
+    prod_list = fw.get("prodotti") or []
+    forward_corrupted = (not prod_list) or any(
+        not isinstance(p, dict)
+        or not isinstance(p.get("v"), (int, float))
+        or not (25.0 <= float(p["v"]) <= 500.0)
+        or not isinstance(p.get("prev"), (int, float))
+        or not (25.0 <= float(p["prev"]) <= 500.0)
+        # Se tutti i prodotti hanno scarti > 300% dalla settimana precedente è sintomo di estrazione GWh
+        or (float(p["prev"]) > 0 and abs(float(p["v"]) / float(p["prev"]) - 1.0) > 2.0)
+        for p in prod_list
     )
-    for back in range(0, 28):
-        cand_d = today - timedelta(days=back)
-        if cand_d.weekday() != 0:
-            continue
-        for w in target_weeks:
-            for u in _weekly_candidate_urls(cand_d, w):
-                add_candidate(cand_d, w, u)
 
-    # 3) Fallback compatto su altri giorni solo per le 2 settimane più recenti
-    for back in range(0, 10):
-        cand_d = today - timedelta(days=back)
-        if cand_d.weekday() == 0:
-            continue
-        for w in target_weeks[:2]:
-            for u in _weekly_candidate_urls(cand_d, w):
-                add_candidate(cand_d, w, u)
-
-    candidates_queue.sort(key=lambda item: (item[1], item[0], 0 if "www.mercatoelettrico.org" in item[2] else 1))
+    # Costruisci l'elenco dei lunedì recenti da controllare (ultime 3 settimane + settimana nuova)
+    # Ogni lunedì `mon_d` pubblica il report della settimana ISO precedente `(mon_d - 7 giorni).isocalendar()`
+    recent_mondays: list[tuple[date, int, int]] = []
+    for back in range(25, -1, -1):
+        d_cand = today - timedelta(days=back)
+        if d_cand.weekday() == 0:  # Lunedì di pubblicazione
+            ref_thu = d_cand - timedelta(days=4)  # Giovedì della settimana rendicontata (standard ISO-8601)
+            iso_y, iso_w, _ = ref_thu.isocalendar()
+            recent_mondays.append((d_cand, iso_y, iso_w))
 
     cur_ym = today.strftime("%Y-%m")
     m_targets = [add_months(cur_ym, 1), add_months(cur_ym, 2), add_months(cur_ym, 3)]
@@ -521,104 +631,31 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
     q_code = f"BL-Q-{qy:04d}-{q_num:02d}"
     mc_code = f"BL-M-{cur_ym}"
 
-    found_new = False
-    notes: list[str] = []
-    tried_count = 0
-    processed_weeks: set[tuple[int, str]] = set()
+    prev_prices: dict[str, float] = {}
+    if not forward_corrupted:
+        for p in prod_list:
+            code = p.get("code") or (f"BL-M-{p['m']}" if p.get("m") else "")
+            if code and isinstance(p.get("v"), (int, float)):
+                prev_prices[code] = float(p["v"])
 
-    def parse_mte_row_prices(txt: str) -> dict[str, float]:
-        """Estrae il Prezzo di controllo (€/MWh) riga per riga dalla tabella MTE Baseload."""
-        prices: dict[str, float] = {}
-        lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in txt.splitlines() if ln.strip()]
-        code_re = re.compile(r"\b(BL-(?:M-\d{4}-\d{2}|Q-\d{4}-\d{2}|Y-\d{4}))\b", re.IGNORECASE)
-        num_re = re.compile(r"(?<!\d)(\d{1,3}(?:[.,]\d{2}))(?!\d)")
-
-        for i, ln in enumerate(lines):
-            m = code_re.search(ln)
-            if not m:
-                continue
-            code = m.group(1).upper()
-            if code in prices:
-                continue
-            combined = ln[m.end():]
-            if i + 1 < len(lines) and not code_re.search(lines[i + 1]):
-                combined += " " + lines[i + 1]
-            combined_no_pct = re.sub(r"\d+[.,]\d+\s*%", " ", combined)
-            candidates_v: list[float] = []
-            for tok in re.findall(r"(?<!\d)\d{1,4}(?:[.,]\d{1,3})?(?!\d)", combined_no_pct):
-                if re.fullmatch(r"\d{1,3}\.\d{3}", tok):
-                    continue
-                if not re.fullmatch(r"\d{1,3},\d{2}", tok) and not re.fullmatch(r"\d{1,3}\.\d{2}", tok):
-                    continue
-                val = parse_it_num(tok)
-                if val is not None and 30.0 <= val <= 500.0:
-                    candidates_v.append(val)
-            if candidates_v:
-                prices[code] = candidates_v[0]
-
-        # Fallback per tabelle MTE in cui pypdf separa i codici BL-* dai prezzi di controllo
-        target_codes = [f"BL-M-{m_ym}" for m_ym in m_targets] + [q_code, mc_code]
-        missing_codes = [c for c in target_codes if c not in prices]
-        if missing_codes:
-            flat_txt = re.sub(r"\s+", " ", txt)
-            mte_anchor = re.search(r"\bMTE\b|Prezzo\s+di\s+controllo|BL-M-\d{4}-\d{2}", flat_txt, re.IGNORECASE)
-            if mte_anchor:
-                win = flat_txt[max(0, mte_anchor.start() - 150): mte_anchor.end() + 4500]
-                win_no_pct = re.sub(r"\d+[.,]\d+\s*%", " ", win)
-                nums_win: list[float] = []
-                for tok in re.findall(r"(?<!\d)\d{1,4}(?:[.,]\d{1,3})?(?!\d)", win_no_pct):
-                    if re.fullmatch(r"\d{1,3}\.\d{3}", tok):
-                        continue
-                    if not re.fullmatch(r"\d{1,3},\d{2}", tok) and not re.fullmatch(r"\d{1,3}\.\d{2}", tok):
-                        continue
-                    val = parse_it_num(tok)
-                    if val is not None and 30.0 <= val <= 500.0:
-                        nums_win.append(val)
-                present_in_win = [c for c in target_codes if re.search(re.escape(c), win, re.IGNORECASE)]
-                if present_in_win and len(nums_win) >= len(present_in_win):
-                    # Allinea i codici mancanti usando una sequenza contigua plausibile
-                    for idx_c, c in enumerate(present_in_win):
-                        if c not in prices and idx_c < len(nums_win):
-                            prices[c] = nums_win[idx_c]
-        return prices
-
-    for pub_date, w, used_url in candidates_queue:
-        has_bad_prices = any(
-            isinstance(p, dict)
-            and isinstance(p.get("v"), (int, float))
-            and not (30.0 <= float(p["v"]) <= 500.0)
-            for p in (fw.get("prodotti") or [])
-        )
-        has_bad_wk = any(
-            isinstance(x, dict)
-            and x.get("w") == w
-            and isinstance(x.get("v"), (int, float))
-            and not (30.0 <= float(x["v"]) <= 500.0)
-            for x in (raw.get("settimane_gme") or [])
-        )
-        repair_cur = (w == cur_week and (has_bad_prices or has_bad_wk))
-        if w < cur_week:
-            continue
-        if w == cur_week and old_pub and pub_date.isoformat() <= old_pub and not repair_cur:
-            continue
-        wk_key = (w, pub_date.isoformat())
-        if wk_key in processed_weeks:
+    updated_any = False
+    for pub_mon, rep_year, w in recent_mondays:
+        # Salta settimane precedenti a cur_week, A MENO CHE forward_corrupted sia True
+        # (in quel caso rilegge anche cur_week - 1 per popolare i veri prezzi 'prev' dal PDF ufficiale precedente!)
+        is_newer = (old_pub == "") or (pub_mon.isoformat() > old_pub)
+        is_repair_window = forward_corrupted and (pub_mon >= today - timedelta(days=16))
+        if not is_newer and not is_repair_window:
             continue
 
-        tried_count += 1
-        pdf_bytes = http_get(used_url, timeout=10)
-        if not (pdf_bytes and pdf_bytes.startswith(b"%PDF")):
+        found = _fetch_official_weekly_report(w, pub_mon)
+        if not found:
             continue
-
-        txt = pdf_text(pdf_bytes)
-        if not txt:
-            continue
-
-        extracted = _extract_mte_prices_pdfplumber(pdf_bytes)
+        actual_pub_d, used_url, pdf_bytes = found
+        pun_week, extracted, trades = parse_gme_weekly_pdf(pdf_bytes)
         if not extracted:
-            extracted = parse_mte_row_prices(txt)
-        new_prodotti = []
+            continue
 
+        new_prodotti = []
         for m_ym in m_targets:
             code = f"BL-M-{m_ym}"
             if code in extracted:
@@ -632,7 +669,6 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
                     "v": val,
                     "prev": prev_prices.get(code, val),
                 })
-
         if q_code in extracted:
             val = extracted[q_code]
             new_prodotti.append({
@@ -644,28 +680,24 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
                 "prev": prev_prices.get(q_code, val),
             })
 
-        mc_val = extracted.get(mc_code)
-
         if not new_prodotti:
-            sample_lines = [
-                ln for ln in (re.sub(r"[ \t]+", " ", x).strip() for x in txt.splitlines())
-                if ln and ("BL-" in ln or "2027-" in ln or "Prezzo di controllo" in ln)
-            ][:8]
-            print(f"[weekly-skip] w={w} len={len(txt)} url={used_url} extracted_keys={list(extracted.keys())}")
-            print(f"[weekly-sample] {' || '.join(sample_lines)[:450]!r}")
             continue
 
-        processed_weeks.add(wk_key)
-
-        if old_url and old_url != used_url:
+        old_gme_sett = raw.get("fonti", {}).get("gme_settimanale", {})
+        if old_gme_sett.get("url") and old_gme_sett.get("url") != used_url:
             raw.setdefault("fonti", {})["gme_settimanale_prev"] = {
-                "nome": old_nome,
-                "url": old_url,
+                "nome": old_gme_sett.get("nome", ""),
+                "url": old_gme_sett["url"],
                 "tipo": "ufficiale",
             }
+
         fw["settimana"] = w
-        fw["pubblicato"] = pub_date.isoformat()
+        fw["pubblicato"] = actual_pub_d.isoformat()
+        if trades is not None:
+            fw["scambi"] = trades
         fw["prodotti"] = new_prodotti
+
+        mc_val = extracted.get(mc_code)
         if mc_val is not None:
             fw["mese_corrente"] = {
                 "m": cur_ym,
@@ -675,56 +707,48 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             }
         raw["forward"] = fw
 
-        wk_list = raw.setdefault("settimane_gme", [])
-        if isinstance(wk_list, list):
-            mon_end_s = (pub_date - timedelta(days=pub_date.weekday() + 1)).isoformat()
-            mon_start_s = (pub_date - timedelta(days=pub_date.weekday() + 7)).isoformat()
-            bl_cur = mc_val if mc_val is not None else new_prodotti[0]["v"]
-            if 30.0 <= bl_cur <= 500.0:
-                entry = {"w": w, "dal": mon_start_s, "al": mon_end_s, "v": bl_cur}
-                wk_list = [x for x in wk_list if not (isinstance(x, dict) and x.get("w") == w)]
-                wk_list.append(entry)
-                wk_list.sort(key=lambda x: x.get("w", 0))
-                raw["settimane_gme"] = wk_list
-
-        mon_end = pub_date - timedelta(days=pub_date.weekday() + 1)
+        mon_end = pub_mon - timedelta(days=1)
         mon_start = mon_end - timedelta(days=6)
+        if pun_week is not None:
+            wk_cur = [x for x in (raw.get("settimane_gme") or []) if isinstance(x, dict) and x.get("w") != w]
+            wk_cur.append({
+                "w": w,
+                "dal": mon_start.isoformat(),
+                "al": mon_end.isoformat(),
+                "v": pun_week,
+            })
+            wk_cur.sort(key=lambda x: x.get("w", 0))
+            raw["settimane_gme"] = wk_cur
+
         span = f"{mon_start.day} {MESI_SHORT[mon_start.month - 1]}–{mon_end.day} {MESI_SHORT[mon_end.month - 1]}"
         raw.setdefault("fonti", {})["gme_settimanale"] = {
-            "nome": f"GME · Report settimanale MGP/MTE n. {w}/{pub_date.year} ({span})",
+            "nome": f"GME · Report settimanale MGP/MTE n. {w}/{rep_year} ({span})",
             "url": used_url,
             "tipo": "ufficiale",
         }
-        old_url = used_url
-        old_nome = raw["fonti"]["gme_settimanale"]["nome"]
+
         prev_prices = {p["code"]: p["v"] for p in new_prodotti}
+        old_pub = actual_pub_d.isoformat()
         cur_week = w
-        old_pub = pub_date.isoformat()
-        found_new = True
-        notes.append(f"Aggiornato report settimanale n. {w} ({pub_date.isoformat()}, {len(new_prodotti)} prodotti)")
+        updated_any = True
+        notes.append(f"Letto PDF GME sett. n. {w}/{rep_year} ({actual_pub_d.isoformat()}, PUN={pun_week}, {len(new_prodotti)} prodotti MTE)")
 
-    if not found_new:
-        msg = (
-            f"Nessun nuovo PDF settimanale trovato (mantenuto n. {cur_week}, "
-            f"pubblicato {old_pub or 'n.d.'}; URL tentati: {tried_count})."
-        )
-        print(f"[weekly] {msg}")
-        return False, msg
+    # Stato del controllo: ok=True sia se ha appena aggiornato, sia se il report corrente della settimana è già allineato e sano
+    latest_expected_monday = today - timedelta(days=today.weekday())
+    already_up_to_date = (
+        not forward_corrupted
+        and bool(old_pub)
+        and date.fromisoformat(old_pub) >= latest_expected_monday - timedelta(days=7 if today.weekday() == 0 else 0)
+    )
 
-    bad_after = [
-        p.get("code")
-        for p in (raw.get("forward", {}).get("prodotti") or [])
-        if isinstance(p, dict)
-        and isinstance(p.get("v"), (int, float))
-        and not (30.0 <= float(p["v"]) <= 500.0)
-    ]
-    summary = "; ".join(notes)
-    if bad_after:
-        msg = f"{summary} (ATTENZIONE: valori fuori scala su {', '.join(str(x) for x in bad_after)})"
-        print(f"[weekly] {msg}")
-        return False, msg
-    print(f"[weekly] {summary}")
-    return True, summary
+    if updated_any:
+        return True, "; ".join(notes)
+    if already_up_to_date:
+        msg = f"Report settimanale GME n. {cur_week} ({old_pub}) già aggiornato e verificato."
+        if notes:
+            msg = "; ".join(notes) + "; " + msg
+        return True, msg
+    return False, f"Nessun nuovo PDF settimanale pubblicato per il lunedì corrente (ultimo valido: n. {cur_week} del {old_pub or 'n.d.'})."
 
 
 # ---------------- 4. METEO REGIONALE + MILANO LIVE (OPEN-METEO) ----------------
@@ -770,13 +794,12 @@ def update_temperatures(raw: dict, today: date, now_iso: str) -> tuple[bool, str
     reg_block = raw.get("temp", {}).get("regioni") or {}
     reg_ids = [rid for rid in STATIONS.keys() if rid in reg_block]
     coords = [STATIONS[rid] for rid in reg_ids]
-
     fc_list = fetch_open_meteo_batch(
         coords,
         {
             "current": "temperature_2m",
             "daily": "temperature_2m_min,temperature_2m_max",
-            "past_days": 31,
+            "past_days": 35,
             "forecast_days": 14,
         },
     )
@@ -792,14 +815,13 @@ def update_temperatures(raw: dict, today: date, now_iso: str) -> tuple[bool, str
     next_m_ym = add_months(today.strftime("%Y-%m"), 1)
     nmy, nmm = map(int, next_m_ym.split("-"))
     ly_next_end = date(nmy - 1, nmm, calendar.monthrange(nmy - 1, nmm)[1])
-
     arc_list = fetch_open_meteo_archive_batch(coords, ly_start, ly_next_end)
 
     temp_obj = raw.setdefault("temp", {})
     temp_obj["dal"] = today.isoformat()
     temp_obj["dal_ly"] = ly_today.isoformat()
-
     cur_ym = today.strftime("%Y-%m")
+    prev_ym = add_months(cur_ym, -1)
     tm_obj = raw.setdefault("temp_mese", {})
     month_changed = tm_obj.get("mese") != cur_ym
     tm_obj["mese"] = cur_ym
@@ -808,7 +830,7 @@ def update_temperatures(raw: dict, today: date, now_iso: str) -> tuple[bool, str
 
     tp_stazioni: dict[str, list[list[float]]] = {}
     prox_y25: dict[str, list[list[float]]] = raw.get("temp_prox", {}).get("y25", {}) if not month_changed else {}
-
+    t_mesi_staz = raw.setdefault("temp_mesi", {}).setdefault("stazioni", {})
     milano_live: float | None = None
 
     for idx, rid in enumerate(reg_ids):
@@ -822,7 +844,6 @@ def update_temperatures(raw: dict, today: date, now_iso: str) -> tuple[bool, str
             for t, mn, mx in zip(times, tmins, tmaxs)
             if mn is not None and mx is not None
         }
-
         if rid == "lombardy":
             cur_t = (item.get("current") or {}).get("temperature_2m")
             if isinstance(cur_t, (int, float)):
@@ -834,6 +855,16 @@ def update_temperatures(raw: dict, today: date, now_iso: str) -> tuple[bool, str
                     temp_obj["max_oggi_c"] = round(td_pair[1])
                 temp_obj["fonte_meteo"] = "Open-Meteo"
                 temp_obj["aggiornato_meteo"] = now_iso
+
+        # Aggiorna automaticamente anche lo storico mensile (temp_mesi) per il mese appena concluso se mancante
+        if rid in t_mesi_staz and prev_ym not in t_mesi_staz[rid]:
+            nd_prev = days_in_month(prev_ym)
+            p_pairs = [by_date[f"{prev_ym}-{d_i:02d}"] for d_i in range(1, nd_prev + 1) if f"{prev_ym}-{d_i:02d}" in by_date]
+            if len(p_pairs) == nd_prev:
+                avg_min = round(sum(p[0] for p in p_pairs) / nd_prev, 1)
+                avg_max = round(sum(p[1] for p in p_pairs) / nd_prev, 1)
+                avg_med = round((avg_min + avg_max) / 2.0, 1)
+                t_mesi_staz[rid][prev_ym] = [avg_min, avg_max, avg_med]
 
         fc7: list[list[int]] = []
         for k in range(7):
@@ -883,7 +914,8 @@ def update_temperatures(raw: dict, today: date, now_iso: str) -> tuple[bool, str
                 if len(ly7) == 7:
                     reg_block[rid]["ly"] = ly7
 
-            if rid in tm_regs and (month_changed or not tm_regs[rid].get("y25")):
+            # Allinea in modo omogeneo (stessa fonte Open-Meteo Archive) anche l'anno precedente del mese corrente
+            if rid in tm_regs:
                 ly_cur_ym = f"{today.year - 1:04d}-{today.month:02d}"
                 nd_ly = days_in_month(ly_cur_ym)
                 y25_month = [
@@ -894,7 +926,6 @@ def update_temperatures(raw: dict, today: date, now_iso: str) -> tuple[bool, str
                 if len(y25_month) == nd_ly:
                     tm_regs[rid]["y25"] = y25_month
 
-            if rid in tm_regs:
                 ly_next_ym = f"{nmy - 1:04d}-{nmm:02d}"
                 nd_nly = days_in_month(ly_next_ym)
                 y25_next = [
@@ -912,7 +943,6 @@ def update_temperatures(raw: dict, today: date, now_iso: str) -> tuple[bool, str
             "fonte": f"Open-Meteo, previsione 8-14 giorni sulle stazioni regionali, aggiornamento del {today.isoformat()}",
             "stazioni": tp_stazioni,
         }
-
     if prox_y25:
         raw["temp_prox"] = {"mese": next_m_ym, "y25": prox_y25}
 
@@ -958,7 +988,6 @@ def update_news(raw: dict, today: date) -> tuple[bool, str]:
             root = ET.fromstring(xml_bytes)
         except ET.ParseError:
             continue
-
         for item in root.findall(".//item"):
             title = clean_html(item.findtext("title") or "")
             desc = clean_html(item.findtext("description") or "")
@@ -971,7 +1000,6 @@ def update_news(raw: dict, today: date) -> tuple[bool, str]:
                 continue
             if not STRONG_ENERGY_KW.search(f"{title} {desc}"):
                 continue
-
             item_date = today.isoformat()
             m_dt = re.search(r"(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})", pub)
             if m_dt:
@@ -988,7 +1016,6 @@ def update_news(raw: dict, today: date) -> tuple[bool, str]:
                         item_date = d_parsed.isoformat()
                     except ValueError:
                         pass
-
             if len(desc) > 280:
                 desc = desc[:277].rsplit(" ", 1)[0] + "..."
             seen_urls.add(link)
@@ -1004,10 +1031,8 @@ def update_news(raw: dict, today: date) -> tuple[bool, str]:
     if collected:
         collected.sort(key=lambda x: x["data"], reverse=True)
         old_news = [n for n in (raw.get("news") or []) if isinstance(n, dict) and n.get("url") not in seen_urls]
-        merged = (collected + old_news)[:4]
-        raw["news"] = merged
+        raw["news"] = (collected + old_news)[:4]
         return True, f"Aggiornati {len(collected)} articoli recenti su energia/gas."
-
     return True, "Nessuna nuova notizia rilevante nei feed RSS; mantenute le ultime disponibili."
 
 
@@ -1016,7 +1041,6 @@ def check_outlook_staleness(raw: dict, today: date, avvisi: list[str]) -> tuple[
     outlook = raw.get("outlook") or {}
     msgs: list[str] = []
     stale = False
-
     c3s = outlook.get("c3s") or {}
     emesso = str(c3s.get("emesso") or "")
     if emesso:
@@ -1028,7 +1052,6 @@ def check_outlook_staleness(raw: dict, today: date, avvisi: list[str]) -> tuple[
                 msgs.append(f"Copernicus C3S fermo al {emesso[:10]} ({age} gg fa)")
         except ValueError:
             pass
-
     ilm = outlook.get("ilmeteo") or {}
     letto = str(ilm.get("letto") or "")
     if letto:
@@ -1040,7 +1063,6 @@ def check_outlook_staleness(raw: dict, today: date, avvisi: list[str]) -> tuple[
                 msgs.append(f"ECMWF/ilMeteo stagionale letto il {letto[:10]} ({age_lt} gg fa)")
         except ValueError:
             pass
-
     if stale:
         msg = "Outlook stagionale datato: " + "; ".join(msgs) + ". Verifica manuale consigliata."
         avvisi.append(msg)
@@ -1053,7 +1075,6 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
     weeks = meteo_am.get("settimane") or []
     if not isinstance(weeks, list) or not weeks:
         return False, "meteo_am assente o vuoto; mantenuto dato esistente."
-
     valid_future = False
     latest_al = ""
     for w in weeks:
@@ -1067,7 +1088,6 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
                     valid_future = True
             except ValueError:
                 pass
-
     html_bytes = http_get("https://www.meteoam.it/it/previsioni-mensili", timeout=12)
     fetched_ok = False
     if html_bytes:
@@ -1075,12 +1095,10 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
         txt = re.sub(r"\s+", " ", unescape(txt))
         if "settiman" in txt.lower() or "anomalia" in txt.lower():
             fetched_ok = True
-
     if not valid_future:
         msg = f"Aeronautica Militare (meteo_am): finestre scadute (ultima al {latest_al or 'n.d.'}); aggiornamento manuale consigliato."
         avvisi.append(msg)
         return False, msg
-
     nota = f"Finestre AM valide (fino al {latest_al})" + ("; pagina AM raggiungibile." if fetched_ok else "; mantenuto testo verificato.")
     return True, nota
 
@@ -1095,12 +1113,10 @@ def main() -> None:
     now = datetime.now(ZoneInfo("Europe/Rome"))
     today = now.date()
     now_iso = now.isoformat(timespec="seconds")
-
     raw["oggi"] = today.isoformat()
     raw["aggiornato"] = now_iso
 
     esiti: list[dict] = []
-
     ok_pun, nota_pun = update_gme_daily(raw, today)
     esiti.append({"c": "PUN giornaliero e domani (GME)", "ok": ok_pun, "nota": nota_pun})
 
