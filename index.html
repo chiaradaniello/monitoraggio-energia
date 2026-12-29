@@ -1498,7 +1498,7 @@ function drawTM(X){
     el('text',{x:cx,y:yb+29,'text-anchor':'middle',class:'xl',style:'font-size:10px'},svg,o.fc?'prev. '+o.fc.from+'–'+o.fc.to:o.m.slice(0,4));
     if(o.fc)dbar(cx,o.fc.d);
     const lines=[['consumi','','font-size:10px;opacity:.85'],[o.ce.short,'olk '+(o.ce.vs?'flat':(o.ce.v[1]>0.0005?'up':o.ce.v[1]<-0.0005?'down':'flat')),'font-size:13px'],['stima','','font-size:9.5px;opacity:.75']];
-    const y0=o.fc?yb-34:T+14;
+    const y0=o.fc?(Math.min(y(o.fc.m26),y(o.fc.m25))>(T+yb)/2?T+14:yb-36):T+14;
     if(o.an)el('text',{x:cx,y:T-5,'text-anchor':'middle',class:'olk '+dir((o.an.lo+o.an.hi)/2),style:'font-size:11px'},svg,anLab(o.an)+' °C');
     lines.forEach((ln,j)=>el('text',{x:cx,y:y0+(j===0?0:j===1?16:30),'text-anchor':'middle',class:ln[1],style:ln[2]},svg,ln[0]));});
   const hl=el('rect',{x:0,y:T-24,width:slot,height:z+30-(T-24),class:'hl','fill-opacity':0},svg);
