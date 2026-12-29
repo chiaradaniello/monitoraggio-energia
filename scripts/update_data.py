@@ -382,6 +382,7 @@ def _discover_weekly_pdf_urls() -> list[tuple[date, int, str]]:
     discovered.sort(key=lambda x: (x[1], x[0]))
     return discovered
 
+
 def _weekly_candidate_urls(pub_d: date, w: int) -> list[str]:
     ds = pub_d.strftime("%Y%m%d")
     yy = pub_d.strftime("%y")
@@ -415,10 +416,12 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             if code:
                 prev_prices[code] = float(p["v"])
 
+    discovered = _discover_weekly_pdf_urls()
+
     # 1) Prova prima i link scoperti direttamente dalla pagina indice GME
     candidates_queue: list[tuple[date, int, str]] = [
         (pub_d, w, u)
-        for pub_d, w, u in _discover_weekly_pdf_urls()
+        for pub_d, w, u in discovered
         if (w > cur_week) or (w == cur_week and pub_d.isoformat() > old_pub)
     ]
 
@@ -435,6 +438,14 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
                 if u not in seen_urls:
                     seen_urls.add(u)
                     candidates_queue.append((cand_d, w, u))
+
+    test_u = "https://www.mercatoelettrico.org/Portals/0/Documents/it-IT/20261221MGPreportsettimanale51.pdf"
+    b51 = http_get(test_u, timeout=15)
+    print(
+        f"[weekly-dbg] cur_week={cur_week} old_pub={old_pub} discovered={len(discovered)} "
+        f"queue={len(candidates_queue)} b51={len(b51) if b51 else 0} "
+        f"is_pdf={bool(b51 and b51.startswith(b'%PDF'))}"
+    )
 
     found_new = False
     notes: list[str] = []
@@ -468,6 +479,7 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             nums = [parse_it_num(x) for x in re.findall(r"\d{1,4}[.,]\d{2}", m.group(1))]
             nums = [n for n in nums if n is not None and 10.0 <= n <= 2000.0]
             return nums[-1] if nums else None
+
         new_prodotti = []
         for m_ym in (m1, m2, m3):
             code = f"BL-M-{m_ym}"
@@ -825,7 +837,6 @@ def update_news(raw: dict, today: date) -> tuple[bool, str]:
     return True, "Nessuna nuova notizia rilevante nei feed RSS; mantenute le ultime disponibili."
 
 
-
 # ---------------- 6. OUTLOOK STALENESS CHECK & METEO AM ----------------
 def check_outlook_staleness(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, str]:
     outlook = raw.get("outlook") or {}
@@ -869,7 +880,6 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
     if not isinstance(weeks, list) or not weeks:
         return False, "meteo_am assente o vuoto; mantenuto dato esistente."
 
-    # Verifica che almeno una finestra copra la settimana corrente o futura
     valid_future = False
     latest_al = ""
     for w in weeks:
@@ -884,7 +894,6 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
             except ValueError:
                 pass
 
-    # Tentativo leggero di fetch testuale da meteoam.it (non bloccante)
     html_bytes = http_get("https://www.meteoam.it/it/previsioni-mensili", timeout=12)
     fetched_ok = False
     if html_bytes:
@@ -900,6 +909,7 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
 
     nota = f"Finestre AM valide (fino al {latest_al})" + ("; pagina AM raggiungibile." if fetched_ok else "; mantenuto testo verificato.")
     return True, nota
+
 
 # ---------------- MAIN ----------------
 def main() -> None:
