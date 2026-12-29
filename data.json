@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-29T12:17:57+01:00",
+  "aggiornato": "2026-12-29T12:30:47+01:00",
   "oggi": "2026-12-29",
   "mensile": [
     {
@@ -904,8 +904,8 @@
     }
   ],
   "forward": {
-    "settimana": 50,
-    "pubblicato": "2026-12-14",
+    "settimana": 52,
+    "pubblicato": "2026-12-28",
     "scambi": 0,
     "mese_corrente": {
       "m": "2026-12",
@@ -919,15 +919,15 @@
         "k": "M",
         "m": "2027-01",
         "code": "BL-M-2027-01",
-        "v": 99.9,
-        "prev": 99.9
+        "v": 867.0,
+        "prev": 60.0
       },
       {
         "p": "Febbraio 2027",
         "k": "M",
         "m": "2027-02",
         "code": "BL-M-2027-02",
-        "v": 100.0,
+        "v": 982.0,
         "prev": 100.0
       },
       {
@@ -935,8 +935,8 @@
         "k": "M",
         "m": "2027-03",
         "code": "BL-M-2027-03",
-        "v": 65.7,
-        "prev": 65.7
+        "v": 946.0,
+        "prev": 66.9
       },
       {
         "p": "Q2 2027",
@@ -1070,8 +1070,8 @@
       "tipo": "ufficiale"
     },
     "gme_settimanale": {
-      "nome": "GME · Report settimanale MGP/MTE n. 50/2026 (7 dic–13 dic)",
-      "url": "https://gme.mercatoelettrico.org/Portals/0/Documents/it-IT/20261214MGPreportsettimanale50.pdf",
+      "nome": "GME · Report settimanale MGP/MTE n. 52/2026 (21 dic–27 dic)",
+      "url": "https://www.mercatoelettrico.org/Portals/0/Documents/it-IT/20261228MGPreportsettimanale52.pdf",
       "tipo": "ufficiale"
     },
     "gme_fasce": {
@@ -1098,8 +1098,8 @@
       "tipo": "aggregatore"
     },
     "gme_settimanale_prev": {
-      "nome": "GME · Report settimanale MGP/MTE n. 49/2026 (30 nov–6 dic)",
-      "url": "https://www.mercatoelettrico.org/Portals/0/Documents/it-IT/20261207MGPreportsettimanale49.pdf",
+      "nome": "GME · Report settimanale MGP/MTE n. 51/2026 (14 dic–20 dic)",
+      "url": "https://www.mercatoelettrico.org/Portals/0/Documents/it-IT/20261221MGPreportsettimanale51.pdf",
       "tipo": "ufficiale"
     }
   },
@@ -2454,11 +2454,11 @@
         "ok": true
       }
     },
-    "attuale_c": 6.9,
+    "attuale_c": 7.3,
     "max_oggi_c": 9,
     "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-29T12:17:57+01:00"
+    "aggiornato_meteo": "2026-12-29T12:30:47+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6248,7 +6248,7 @@
     "Outlook stagionale datato: Copernicus C3S fermo al 2026-11-10 (49 gg fa); ECMWF/ilMeteo stagionale letto il 2026-11-11 (48 gg fa). Verifica manuale consigliata."
   ],
   "controlli": {
-    "data": "2026-12-29T12:17:57+01:00",
+    "data": "2026-12-29T12:30:47+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -6263,12 +6263,12 @@
       {
         "c": "Mercato a termine (report settimanale GME)",
         "ok": true,
-        "nota": "Aggiornato report settimanale n. 52 (2026-12-28, 4 prodotti); Aggiornato report settimanale n. 52 (2026-12-28, 4 prodotti); Aggiornato report settimanale n. 51 (2026-12-21, 4 prodotti); Aggiornato report settimanale n. 51 (2026-12-21, 4 prodotti); Aggiornato report settimanale n. 50 (2026-12-14, 4 prodotti); Aggiornato report settimanale n. 50 (2026-12-14, 4 prodotti)"
+        "nota": "Aggiornato report settimanale n. 51 (2026-12-21, 4 prodotti); Aggiornato report settimanale n. 52 (2026-12-28, 4 prodotti)"
       },
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 6.9 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 7.3 °C."
       },
       {
         "c": "Notizie energia (RSS)",
@@ -6292,7 +6292,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-29T12:17:57+01:00",
+  "aggiornato_completo": "2026-12-29T12:30:47+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
