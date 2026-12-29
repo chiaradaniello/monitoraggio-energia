@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-29T16:02:39+01:00",
+  "aggiornato": "2026-12-29T16:18:53+01:00",
   "oggi": "2026-12-29",
   "mensile": [
     {
@@ -2454,11 +2454,11 @@
         "ok": true
       }
     },
-    "attuale_c": 8.5,
+    "attuale_c": 8.2,
     "max_oggi_c": 9,
     "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-29T16:02:39+01:00"
+    "aggiornato_meteo": "2026-12-29T16:18:53+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6244,11 +6244,9 @@
       "nota": "ipotesi: nessuna previsione meteo affidabile"
     }
   },
-  "avvisi": [
-    "Outlook stagionale datato: Copernicus C3S fermo al 2026-11-10 (49 gg fa); ECMWF/ilMeteo stagionale letto il 2026-11-11 (48 gg fa). Verifica manuale consigliata."
-  ],
+  "avvisi": [],
   "controlli": {
-    "data": "2026-12-29T16:02:39+01:00",
+    "data": "2026-12-29T16:18:53+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -6258,17 +6256,17 @@
       {
         "c": "Sintesi mensile e fasce GME",
         "ok": true,
-        "nota": "Sintesi 2026-11=248.85; Zone 2026-11 aggiornate"
+        "nota": "Dati mensili già allineati fino a 2026-11."
       },
       {
         "c": "Mercato a termine (report settimanale GME)",
         "ok": true,
-        "nota": "Ripristinati PUN settimanali da PDF GME per sett. [50, 51, 52]; Letto PDF GME sett. n. 50/2026 (2026-12-14, PUN=235.79, 4 prodotti MTE); Letto PDF GME sett. n. 51/2026 (2026-12-21, PUN=213.68, 4 prodotti MTE); Letto PDF GME sett. n. 52/2026 (2026-12-28, PUN=179.39, 4 prodotti MTE)"
+        "nota": "Report settimanale GME n. 52 (2026-12-28) già aggiornato e verificato."
       },
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 8.5 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 8.2 °C."
       },
       {
         "c": "Notizie energia (RSS)",
@@ -6287,12 +6285,12 @@
       },
       {
         "c": "Freschezza outlook stagionale (C3S/ECMWF)",
-        "ok": false,
-        "nota": "Outlook stagionale datato: Copernicus C3S fermo al 2026-11-10 (49 gg fa); ECMWF/ilMeteo stagionale letto il 2026-11-11 (48 gg fa). Verifica manuale consigliata."
+        "ok": true,
+        "nota": "Copernicus C3S aggiornato al bollettino del 2026-12-10; ECMWF/ilMeteo stagionale aggiornato (dicembre 2026); Copernicus C3S valido (2026-12-10, 19 gg fa); trimestri ECMWF/ilMeteo validi fino a 2027-06 (agg. dicembre 2026)."
       }
     ]
   },
-  "aggiornato_completo": "2026-12-29T16:02:39+01:00",
+  "aggiornato_completo": "2026-12-29T16:18:53+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
@@ -8276,36 +8274,25 @@
   },
   "outlook": {
     "c3s": {
-      "emesso": "2026-11-10",
+      "emesso": "2026-12-10",
       "periodo": [
-        "2026-12",
         "2027-01",
-        "2027-02"
+        "2027-02",
+        "2027-03"
       ],
-      "etichetta": "inverno",
+      "etichetta": "tardo inverno",
       "temp": "sopra",
-      "testo": "Alta probabilita' di temperature sopra la media nell'inverno (dicembre-febbraio) nel sud-ovest del continente; anche nel resto d'Europa l'esito piu' probabile e' sopra media, con maggiore incertezza nelle regioni nord-orientali.",
+      "testo": "Bollettino C3S del 10 dicembre 2026 (tardo inverno, gennaio-marzo): indicazione prevalente di temperature sopra la media climatologica sul settore sud-europeo e mediterraneo. Estratto ufficiale: \"The specific pattern in this forecast has the same implications for temperature and precipitation in the previous forecast. That is, for southwestern parts of the continent temperatures show high probability of above-average seasonal values...\"",
       "url": "https://climate.copernicus.eu/seasonal-forecasts"
     },
     "ilmeteo": {
-      "aggiornamento": "novembre 2026",
-      "mese_agg": "2026-11",
-      "letto": "2026-11-11",
-      "prossimo": "entro l'11 dicembre",
+      "aggiornamento": "dicembre 2026",
+      "mese_agg": "2026-12",
+      "letto": "2026-12-29",
+      "prossimo": "entro l'11 gennaio",
       "url": "https://www.ilmeteo.it/portale/meteo-stagionali",
       "modello": "ECMWF",
       "trimestri": [
-        {
-          "mesi": [
-            "2026-12",
-            "2027-01",
-            "2027-02"
-          ],
-          "lo": 2,
-          "hi": 3,
-          "q": "fino a",
-          "testo": "anomalia positiva diffusa su tutte le regioni italiane, con estensione simile sul resto del continente"
-        },
         {
           "mesi": [
             "2027-01",
@@ -8314,8 +8301,8 @@
           ],
           "lo": 2,
           "hi": 3,
-          "q": "circa",
-          "testo": "l'anomalia positiva persiste su tutte le regioni, mentre sul resto d'Europa la situazione resta quella del mese precedente"
+          "q": "fino a",
+          "testo": "sull'Italia è prevista un'anomalia diffusa positiva fino a +2/+3°C su tutte le regioni."
         },
         {
           "mesi": [
@@ -8325,8 +8312,8 @@
           ],
           "lo": 2,
           "hi": 3,
-          "q": "",
-          "testo": "anomalia positiva diffusa sull'Italia, con cambiamenti limitati sul resto del continente"
+          "q": "circa",
+          "testo": "l'Italia continuerà ad essere interessata da un'anomalia diffusa positiva di circa +2-+3°C su tutte le regioni."
         },
         {
           "mesi": [
@@ -8337,7 +8324,18 @@
           "lo": 2,
           "hi": 3,
           "q": "",
-          "testo": "l'anomalia positiva non si attenua sull'Italia, mentre cala su Europa orientale, Balcani e Grecia"
+          "testo": "sull'Italia insisterà una diffusa anomalia positiva di +2/+3°C, si riduce ulteriormente l'anomalia positiva sugli Stati orientali europei."
+        },
+        {
+          "mesi": [
+            "2027-04",
+            "2027-05",
+            "2027-06"
+          ],
+          "lo": 2,
+          "hi": 3,
+          "q": "",
+          "testo": "sull'Italia diminuirà l'anomalia di +2-+3°C riducendosi a +1°C."
         }
       ]
     }
