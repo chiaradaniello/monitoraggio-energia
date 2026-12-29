@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-29T11:51:42+01:00",
+  "aggiornato": "2026-12-29T12:07:36+01:00",
   "oggi": "2026-12-29",
   "mensile": [
     {
@@ -1028,16 +1028,16 @@
     {
       "data": "2026-12-29",
       "fonte": "QualEnergia",
-      "titolo": "Fer T, il testo: come funzioneranno le aste per il calore rinnovabile",
-      "testo": "A dividere in due le aste per il calore rinnovabile sarà la temperatura. Una gara per chi produce fino a 400 °C compresi, l’altra per chi supera questa soglia. È quanto prevede il testo del Fer T che QualEnergia.it ha potuto visionare (pdf in basso), dopo che il Mase ne ha...",
-      "url": "https://www.qualenergia.it/pro/articoli-pro/fer-t-testo-come-funzioneranno-aste-per-calore-rinnovabile/"
+      "titolo": "Tariffa Cer, cambia l’invio delle richieste di accesso",
+      "testo": "Cambiano le tempistiche con cui sarà possibile inviare richiesta di accesso alla tariffa incentivante per comunità energetiche rinnovabili (Cer) e configurazioni di autoconsumo per la condivisione dell’energia rinnovabile. È del 23 dicembre, infatti, la firma da parte del...",
+      "url": "https://www.qualenergia.it/pro/articoli-pro/tariffa-cer-cambia-invio-richieste-accesso/"
     },
     {
       "data": "2026-12-29",
       "fonte": "QualEnergia",
-      "titolo": "INFODATA ENERGIA",
-      "testo": "SOMMARIO Rinnovabili elettriche: dati giornalieri, settimanali, mensili Prezzo unico nazionale (PUN) ed esteri Prezzi petrolio e gas Prezzi CO2 e certificati bianchi Potenza rinnovabile elettrica Mercato fotovoltaico ed eolico globale Consumi gas naturale Italia Dati...",
-      "url": "https://www.qualenergia.it/pro/documenti/quota-rinnovabili-4-9-21-31-pun-5-9-21-e-mwh-11309-petrolio-wti-b-6929-co2-3-9-21-e-ton-6133/"
+      "titolo": "Fer T, il testo: come funzioneranno le aste per il calore rinnovabile",
+      "testo": "A dividere in due le aste per il calore rinnovabile sarà la temperatura. Una gara per chi produce fino a 400 °C compresi, l’altra per chi supera questa soglia. È quanto prevede il testo del Fer T che QualEnergia.it ha potuto visionare (pdf in basso), dopo che il Mase ne ha...",
+      "url": "https://www.qualenergia.it/pro/articoli-pro/fer-t-testo-come-funzioneranno-aste-per-calore-rinnovabile/"
     }
   ],
   "fonti": {
@@ -2329,7 +2329,7 @@
           ],
           [
             10,
-            15
+            16
           ],
           [
             10,
@@ -2396,7 +2396,7 @@
           ],
           [
             9,
-            16
+            15
           ],
           [
             9,
@@ -2436,11 +2436,11 @@
         "ok": true
       }
     },
-    "attuale_c": 6.1,
+    "attuale_c": 6.5,
     "max_oggi_c": 9,
     "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-29T11:51:42+01:00"
+    "aggiornato_meteo": "2026-12-29T12:07:36+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6230,7 +6230,7 @@
     "Outlook stagionale datato: Copernicus C3S fermo al 2026-11-10 (49 gg fa); ECMWF/ilMeteo stagionale letto il 2026-11-11 (48 gg fa). Verifica manuale consigliata."
   ],
   "controlli": {
-    "data": "2026-12-29T11:51:42+01:00",
+    "data": "2026-12-29T12:07:36+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -6250,12 +6250,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 6.1 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 6.5 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 23 articoli recenti su energia/gas."
+        "nota": "Aggiornati 24 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -6274,7 +6274,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-29T11:51:42+01:00",
+  "aggiornato_completo": "2026-12-29T12:07:36+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
