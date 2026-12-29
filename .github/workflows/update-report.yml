@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
 
       - name: Installa dipendenze (lettura PDF GME)
-        run: pip install pypdf
+        run: pip install pypdf pdfplumber
 
       - name: Esegui aggiornamento completo data.json
         run: python scripts/update_data.py
