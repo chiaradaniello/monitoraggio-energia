@@ -456,7 +456,6 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             for u in _weekly_candidate_urls(cand_d, w):
                 add_candidate(cand_d, w, u)
 
-    # Ordina in modo crescente per (settimana, data) così l'ultimo aggiornamento che resta è la settimana più recente
     candidates_queue.sort(key=lambda item: (item[1], item[0], 0 if "www.mercatoelettrico.org" in item[2] else 1))
 
     cur_ym = today.strftime("%Y-%m")
@@ -471,8 +470,37 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
     found_new = False
     notes: list[str] = []
     tried_count = 0
-    logged_skip_sample = False
     processed_weeks: set[tuple[int, str]] = set()
+
+    def parse_mte_row_prices(txt: str) -> dict[str, float]:
+        """Estrae il Prezzo di controllo (€/MWh) riga per riga dalla tabella MTE Baseload."""
+        prices: dict[str, float] = {}
+        lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in txt.splitlines() if ln.strip()]
+        code_re = re.compile(r"\b(BL-(?:M-\d{4}-\d{2}|Q-\d{4}-\d{2}|Y-\d{4}))\b", re.IGNORECASE)
+
+        for i, ln in enumerate(lines):
+            m = code_re.search(ln)
+            if not m:
+                continue
+            code = m.group(1).upper()
+            if code in prices:
+                continue
+            combined = ln[m.end():]
+            if i + 1 < len(lines) and not code_re.search(lines[i + 1]):
+                combined += " " + lines[i + 1]
+            combined_no_pct = re.sub(r"\d+[.,]\d+\s*%", " ", combined)
+            candidates_v: list[float] = []
+            for tok in re.findall(r"(?<!\d)\d{1,4}(?:[.,]\d{1,3})?(?!\d)", combined_no_pct):
+                if re.fullmatch(r"\d{1,3}\.\d{3}", tok):
+                    continue
+                if not re.fullmatch(r"\d{1,3},\d{2}", tok) and not re.fullmatch(r"\d{1,3}\.\d{2}", tok):
+                    continue
+                val = parse_it_num(tok)
+                if val is not None and 30.0 <= val <= 500.0:
+                    candidates_v.append(val)
+            if candidates_v:
+                prices[code] = candidates_v[0]
+        return prices
 
     for pub_date, w, used_url in candidates_queue:
         if w < cur_week:
@@ -492,69 +520,8 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         if not txt:
             continue
 
-        norm_txt = re.sub(r"[ \t]+", " ", txt)
-
-        def find_mte_price(code: str) -> float | None:
-            for pat in (
-                re.escape(code) + r"([^\n]{0,220})",
-                re.escape(code) + r"(.{0,420})",
-            ):
-                m = re.search(pat, norm_txt, re.IGNORECASE | re.DOTALL)
-                if not m:
-                    continue
-                nums = [parse_it_num(x) for x in re.findall(r"(?<!\d)\d{1,4}[.,]\d{2}(?!\d)", m.group(1))]
-                nums = [n for n in nums if n is not None and 10.0 <= n <= 2000.0]
-                if nums:
-                    return nums[-1]
-            return None
-
-        def extract_table_fallback(codes_order: list[str]) -> dict[str, float]:
-            """Fallback per tabelle GME in cui i codici BL-* compaiono in blocco e i valori sono in una sezione/colonna vicina."""
-            found: dict[str, float] = {}
-            matches = list(re.finditer(r"BL-M-\d{4}-\d{2}", norm_txt))
-            if not matches:
-                return found
-
-            for anchor in matches:
-                window = norm_txt[max(0, anchor.start() - 200): anchor.end() + 3500]
-                raw_nums = re.findall(r"[+-]?\d[\d\s.,]*", window)
-                parsed = [parse_it_num(x) for x in raw_nums]
-                valid_nums = [n for n in parsed if n is not None and 10.0 <= n <= 2000.0]
-                present_codes = [c for c in codes_order if re.search(re.escape(c), window, re.IGNORECASE)]
-                if present_codes and len(valid_nums) >= len(present_codes):
-                    tail = valid_nums[-len(present_codes):]
-                    for c, v in zip(present_codes, tail):
-                        found[c] = v
-                    return found
-
-            last_a = matches[-1]
-            ctx = re.sub(r"\s+", " ", norm_txt[max(0, last_a.start() - 120): last_a.end() + 450])
-            print(f"[weekly-fb-raw] matches={len(matches)} ctx={ctx[:320]!r}")
-            return found
-
+        extracted = parse_mte_row_prices(txt)
         new_prodotti = []
-        extracted: dict[str, float] = {}
-
-        for m_ym in m_targets:
-            code = f"BL-M-{m_ym}"
-            val = find_mte_price(code)
-            if val is not None:
-                extracted[code] = val
-
-        q_val = find_mte_price(q_code)
-        if q_val is not None:
-            extracted[q_code] = q_val
-
-        mc_val = find_mte_price(mc_code)
-
-        if not extracted:
-            order = [f"BL-M-{m_ym}" for m_ym in m_targets] + [
-                f"BL-Q-{qy:04d}-01",
-                f"BL-Q-{qy:04d}-02",
-                f"BL-Q-{qy:04d}-03",
-                f"BL-Q-{qy:04d}-04",
-            ]
-            extracted = extract_table_fallback(order)
 
         for m_ym in m_targets:
             code = f"BL-M-{m_ym}"
@@ -581,16 +548,10 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
                 "prev": prev_prices.get(q_code, val),
             })
 
+        mc_val = extracted.get(mc_code)
+
         if not new_prodotti:
             print(f"[weekly-skip] PDF valido ma 0 prodotti estratti: {used_url}")
-            if not logged_skip_sample:
-                logged_skip_sample = True
-                snippet = " | ".join(
-                    line.strip()
-                    for line in txt.splitlines()
-                    if any(k in line for k in ("BL-M-", "BL-Q-", "2027-01", "2027-02"))
-                )[:350]
-                print(f"[weekly-sample] {snippet!r}")
             continue
 
         processed_weeks.add(wk_key)
@@ -618,7 +579,7 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             mon_end_s = (pub_date - timedelta(days=pub_date.weekday() + 1)).isoformat()
             mon_start_s = (pub_date - timedelta(days=pub_date.weekday() + 7)).isoformat()
             bl_cur = mc_val if mc_val is not None else new_prodotti[0]["v"]
-            if 20.0 <= bl_cur <= 600.0:
+            if 30.0 <= bl_cur <= 500.0:
                 entry = {"w": w, "dal": mon_start_s, "al": mon_end_s, "v": bl_cur}
                 wk_list = [x for x in wk_list if not (isinstance(x, dict) and x.get("w") == w)]
                 wk_list.append(entry)
