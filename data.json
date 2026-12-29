@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-29T12:58:24+01:00",
+  "aggiornato": "2026-12-29T14:21:01+01:00",
   "oggi": "2026-12-29",
   "mensile": [
     {
@@ -443,10 +443,10 @@
     }
   ],
   "domani": {
-    "d": "2026-12-29",
-    "v": 187.64,
-    "peak": 187.64,
-    "offpeak": 187.64
+    "d": "2026-12-30",
+    "v": 190.18,
+    "peak": 190.18,
+    "offpeak": 190.18
   },
   "giornaliero_ly": [
     {
@@ -1032,6 +1032,20 @@
     {
       "data": "2026-12-29",
       "fonte": "ANSA",
+      "titolo": "Borsa: l'Europa resiste, future Usa in rosso, Milano +0,05%",
+      "testo": "Rallenta il greggio e inverte la rotta il gas. Lo spread sale a 106,8 punti",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/29/borsa-leuropa-resiste-future-usa-in-rosso-milano-005_5639efb2-b5d1-46a0-916c-52ae68347364.html"
+    },
+    {
+      "data": "2026-12-29",
+      "fonte": "ANSA",
+      "titolo": "Il gas inverte la rotta e scende sotto i 65 euro sul Ttf di Amsterdam",
+      "testo": "I contratti future sul mese di gennaio cedono il 3,85% a 64,18 euro",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/29/il-gas-inverte-la-rotta-e-scende-sotto-i-65-euro-sul-ttf-di-amsterdam_4c79a65c-16c1-40f3-a78c-1086293349d7.html"
+    },
+    {
+      "data": "2026-12-29",
+      "fonte": "ANSA",
       "titolo": "Borsa: Europa in cauto rialzo, future Usa in rosso, Milano +0,2%",
       "testo": "Accelera il greggio, rallenta il gas. Spread a 106 punti, salgono i rendimenti",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/29/borsa-europa-in-cauto-rialzo-future-usa-in-rosso-milano-02_f7f1f29a-c952-43b7-805a-24d20d6e6600.html"
@@ -1042,20 +1056,6 @@
       "titolo": "Il gas sale sopra quota 68 euro sulla Piazza Ttf di Amsterdam",
       "testo": "Dell'attacco a Cuba i future su gennaio balzano del 7,5%",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/29/il-gas-sale-sopra-quota-68-euro-sulla-piazza-ttf-di-amsterdam_0880c875-70b5-44bd-a150-0a71089715ca.html"
-    },
-    {
-      "data": "2026-12-29",
-      "fonte": "QualEnergia",
-      "titolo": "Tariffa Cer, cambia l’invio delle richieste di accesso",
-      "testo": "Cambiano le tempistiche con cui sarà possibile inviare richiesta di accesso alla tariffa incentivante per comunità energetiche rinnovabili (Cer) e configurazioni di autoconsumo per la condivisione dell’energia rinnovabile. È del 23 dicembre, infatti, la firma da parte del...",
-      "url": "https://www.qualenergia.it/pro/articoli-pro/tariffa-cer-cambia-invio-richieste-accesso/"
-    },
-    {
-      "data": "2026-12-29",
-      "fonte": "QualEnergia",
-      "titolo": "Tope italiano, le prime regole per i rimborsi alle centrali a gas",
-      "testo": "L’Arera ha pubblicato il 28 dicembre tre delibere relative al decreto legge Bollette bis n. 207 del 13 novembre 2026, il cui disegno di legge per la conversione è stato approvato definitivamente alla Camera il 23 dicembre dopo il precedente ok del Senato. Il dl Bollette bis,...",
-      "url": "https://www.qualenergia.it/pro/articoli-pro/tope-italiano-arera-fissa-regole-rimborsi-centrali-gas/"
     }
   ],
   "fonti": {
@@ -1116,10 +1116,10 @@
         "fc": [
           [
             1,
-            13
+            14
           ],
           [
-            0,
+            1,
             7
           ],
           [
@@ -1188,7 +1188,7 @@
           ],
           [
             0,
-            6
+            7
           ],
           [
             1,
@@ -1388,12 +1388,12 @@
             7
           ],
           [
-            0,
+            -1,
             5
           ],
           [
             2,
-            5
+            6
           ],
           [
             2,
@@ -1595,7 +1595,7 @@
           ],
           [
             2,
-            12
+            14
           ],
           [
             0,
@@ -2454,11 +2454,11 @@
         "ok": true
       }
     },
-    "attuale_c": 8.0,
+    "attuale_c": 8.5,
     "max_oggi_c": 9,
     "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-29T12:58:24+01:00"
+    "aggiornato_meteo": "2026-12-29T14:21:01+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6248,12 +6248,12 @@
     "Outlook stagionale datato: Copernicus C3S fermo al 2026-11-10 (49 gg fa); ECMWF/ilMeteo stagionale letto il 2026-11-11 (48 gg fa). Verifica manuale consigliata."
   ],
   "controlli": {
-    "data": "2026-12-29T12:58:24+01:00",
+    "data": "2026-12-29T14:21:01+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
         "ok": true,
-        "nota": "Giorni aggiunti: 0 (nessuno nuovo) (report di domani 2026-12-30 non ancora pubblicato)."
+        "nota": "Giorni aggiunti: 0 (nessuno nuovo), domani 2026-12-30=190.18."
       },
       {
         "c": "Sintesi mensile e fasce GME",
@@ -6268,12 +6268,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 8.0 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 8.5 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 23 articoli recenti su energia/gas."
+        "nota": "Aggiornati 26 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -6283,7 +6283,7 @@
       {
         "c": "Tendenza 4 settimane (Aeronautica Militare)",
         "ok": true,
-        "nota": "Finestre AM valide (fino al 2027-01-03); mantenuto testo verificato."
+        "nota": "Finestre AM valide (fino al 2027-01-03); pagina AM raggiungibile."
       },
       {
         "c": "Freschezza outlook stagionale (C3S/ECMWF)",
@@ -6292,7 +6292,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-29T12:58:24+01:00",
+  "aggiornato_completo": "2026-12-29T14:21:01+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
