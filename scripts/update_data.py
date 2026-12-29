@@ -502,6 +502,10 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             anchor = re.search(r"BL-M-\d{4}-\d{2}", norm_txt)
             if not anchor:
                 return found
+                print(
+    f"[weekly-fb] anchor={bool(anchor)} codes={present_codes} "
+    f"valid_nums_cnt={len(valid_nums)} sample_nums={valid_nums[:12]} tail={valid_nums[-8:]}"
+)
             window = norm_txt[max(0, anchor.start() - 200): anchor.end() + 2600]
             nums = [
                 parse_it_num(x)
