@@ -1018,8 +1018,29 @@ def update_news(raw: dict, today: date) -> tuple[bool, str]:
     return True, "Nessuna nuova notizia rilevante nei feed RSS; mantenute le ultime disponibili."
 
 
-# ---------------- 6. AERONAUTICA MILITARE (4 SETTIMANE) & OUTLOOK ----------------
+# ---------------- 6. AERONAUTICA MILITARE (4 SETTIMANE) & OUTLOOK STAGIONALE ----------------
 METEO_AM_URL = "https://www.meteoam.it/it/previsioni-mensili"
+C3S_OUTLOOK_URL = "https://climate.copernicus.eu/seasonal-forecasts"
+ILMETEO_OUTLOOK_URL = "https://www.ilmeteo.it/portale/meteo-stagionali"
+
+EN_MONTHS_MAP = {
+    "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6,
+    "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12,
+}
+SEASON_LABELS_IT = {
+    12: "inverno",
+    1: "tardo inverno",
+    2: "inizio primavera",
+    3: "primavera",
+    4: "tarda primavera",
+    5: "inizio estate",
+    6: "estate",
+    7: "tarda estate",
+    8: "inizio autunno",
+    9: "autunno",
+    10: "tardo autunno",
+    11: "inizio inverno",
+}
 
 
 def _classify_am_temp(paragraph: str) -> str:
@@ -1189,10 +1210,10 @@ def _ws_recv_text(sock: socket.socket) -> str:
                 return b"".join(chunks).decode("utf-8", errors="replace")
 
 
-def _fetch_am_via_headless_chrome(url: str, timeout_s: int = 18) -> str:
+def _fetch_rendered_text_via_chrome(url: str, ready_fn=None, timeout_s: int = 18) -> str:
     """
-    Renderizza la SPA React di meteoam.it usando Google Chrome / Chromium preinstallato
-    sui runner GitHub Actions (ubuntu-latest) tramite Chrome DevTools Protocol (zero dipendenze extra).
+    Renderizza una pagina web usando Google Chrome / Chromium preinstallato
+    sui runner GitHub Actions (ubuntu-latest) tramite Chrome DevTools Protocol.
     """
     chrome_bin = None
     for cand in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge"):
@@ -1284,7 +1305,9 @@ def _fetch_am_via_headless_chrome(url: str, timeout_s: int = 18) -> str:
                                     best_txt = val
                                 break
                         msg_id += 1
-                        if len(parse_meteo_am_weeks(best_txt)) >= 3:
+                        if ready_fn and ready_fn(best_txt):
+                            return best_txt
+                        if not ready_fn and len(best_txt) > 800:
                             return best_txt
                         time.sleep(0.9)
                     if best_txt:
@@ -1301,7 +1324,6 @@ def _fetch_am_via_headless_chrome(url: str, timeout_s: int = 18) -> str:
             except Exception:
                 pass
 
-    # Sub-fallback CLI diretto con virtual-time-budget
     try:
         res = subprocess.run(
             [
@@ -1349,45 +1371,15 @@ def fetch_meteo_am_weeks() -> list[dict]:
     except Exception:
         pass
 
-    rendered_txt = _fetch_am_via_headless_chrome(METEO_AM_URL)
+    rendered_txt = _fetch_rendered_text_via_chrome(
+        METEO_AM_URL,
+        ready_fn=lambda t: len(parse_meteo_am_weeks(t)) >= 3,
+    )
     if rendered_txt:
         wks = parse_meteo_am_weeks(rendered_txt)
         if len(wks) >= 3:
             return wks
     return []
-
-
-def check_outlook_staleness(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, str]:
-    outlook = raw.get("outlook") or {}
-    msgs: list[str] = []
-    stale = False
-    c3s = outlook.get("c3s") or {}
-    emesso = str(c3s.get("emesso") or "")
-    if emesso:
-        try:
-            d_em = date.fromisoformat(emesso[:10])
-            age = (today - d_em).days
-            if age > 35:
-                stale = True
-                msgs.append(f"Copernicus C3S fermo al {emesso[:10]} ({age} gg fa)")
-        except ValueError:
-            pass
-    ilm = outlook.get("ilmeteo") or {}
-    letto = str(ilm.get("letto") or "")
-    if letto:
-        try:
-            d_lt = date.fromisoformat(letto[:10])
-            age_lt = (today - d_lt).days
-            if age_lt > 35:
-                stale = True
-                msgs.append(f"ECMWF/ilMeteo stagionale letto il {letto[:10]} ({age_lt} gg fa)")
-        except ValueError:
-            pass
-    if stale:
-        msg = "Outlook stagionale datato: " + "; ".join(msgs) + ". Verifica manuale consigliata."
-        avvisi.append(msg)
-        return False, msg
-    return True, "Outlook stagionale entro la soglia dei 35 giorni."
 
 
 def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, str]:
@@ -1430,6 +1422,331 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
     return True, f"Finestre AM valide (fino al {latest_al}); mantenuto ultimo bollettino verificato."
 
 
+def parse_c3s_outlook(raw_text: str) -> dict | None:
+    """
+    Estrae l'ultimo bollettino mensile ufficiale da Copernicus C3S (climate.copernicus.eu/seasonal-forecasts):
+    data di emissione (es. '10 December 2026'), trimestre di riferimento, direzione termica sud-Europa e sintesi.
+    """
+    if not raw_text:
+        return None
+    txt = re.sub(r"\s+", " ", unescape(raw_text))
+    m_sec = re.search(
+        r"Highlights\s+of\s+the\s+latest\s+seasonal\s+forecasts\s+(.+?)\s+About\s+the\s+seasonal\s+forecasts",
+        txt,
+        re.IGNORECASE,
+    )
+    sub = m_sec.group(1) if m_sec else txt
+    en_m_alt = "|".join(EN_MONTHS_MAP.keys())
+    m_date = re.search(rf"\b(\d{{1,2}})\s+({en_m_alt})\s+(\d{{4}})\b", sub, re.IGNORECASE)
+    if not m_date:
+        return None
+    day_n = int(m_date.group(1))
+    mon_n = EN_MONTHS_MAP[m_date.group(2).lower()]
+    yr_n = int(m_date.group(3))
+    try:
+        emesso_d = date(yr_n, mon_n, day_n)
+    except ValueError:
+        return None
+
+    body = sub[m_date.end():]
+    body = re.sub(r"(?:seasonal\s+forecast\s+chart\s*)+", " ", body, flags=re.IGNORECASE)
+    body = re.sub(r"\s+", " ", body).strip()
+    if len(body) < 40:
+        return None
+
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", body) if s.strip()]
+    eu_idx = [
+        i for i, s in enumerate(sents)
+        if re.search(r"\b(Europe|European|continent|Mediterranean|southwestern|southern)\b", s, re.IGNORECASE)
+        and not re.search(r"\b(equatorial\s+Pacific|Niño3|Nino3)\b", s, re.IGNORECASE)
+    ]
+    eu_sents = (
+        [s for s in sents[eu_idx[0]:] if not re.search(r"\b(equatorial\s+Pacific|Niño3|Nino3)\b", s, re.IGNORECASE)]
+        if eu_idx else sents
+    )
+    temp_sents = [
+        s for s in eu_sents
+        if re.search(r"temperatur|above-average|above average|below-average|below average|warmer|colder|mild", s, re.IGNORECASE)
+    ]
+    south_sents = [
+        s for s in temp_sents
+        if re.search(
+            r"southwestern|southern|south-west|south-east|Mediterranean|across\s+Europe|most\s+of\s+Europe|all\s+of\s+Europe",
+            s,
+            re.IGNORECASE,
+        )
+    ]
+    eval_txt = " ".join(south_sents if south_sents else temp_sents).lower()
+
+    above_hits = len(re.findall(
+        r"above[-\s]average|warmer[-\s]than[-\s]average|higher[-\s]than[-\s]average|mild\s+conditions|positive\s+anomal|likely\s+to\s+be\s+warm",
+        eval_txt,
+    ))
+    below_hits = len(re.findall(
+        r"below[-\s]average|colder[-\s]than[-\s]average|lower[-\s]than[-\s]average|cold\s+conditions|negative\s+anomal|likely\s+to\s+be\s+cold",
+        eval_txt,
+    ))
+    if above_hits > below_hits:
+        temp_dir = "sopra"
+    elif below_hits > above_hits:
+        temp_dir = "sotto"
+    else:
+        temp_dir = "media"
+
+    emesso_ym = f"{yr_n:04d}-{mon_n:02d}"
+    periodo = [add_months(emesso_ym, 1), add_months(emesso_ym, 2), add_months(emesso_ym, 3)]
+    first_m = int(periodo[0].split("-")[1])
+    last_m = int(periodo[2].split("-")[1])
+    etichetta = SEASON_LABELS_IT[first_m]
+    span_it = f"{MESI_IT[first_m - 1].lower()}-{MESI_IT[last_m - 1].lower()}"
+
+    dir_it = {
+        "sopra": "temperature sopra la media climatologica",
+        "sotto": "temperature sotto la media climatologica",
+        "media": "temperature prossime alla media climatologica",
+    }[temp_dir]
+
+    excerpt = " ".join(temp_sents[:2] if temp_sents else eu_sents[:2]).strip()
+    if len(excerpt) > 250:
+        excerpt = excerpt[:247].rsplit(" ", 1)[0] + "..."
+
+    testo_it = (
+        f"Bollettino C3S del {day_n} {MESI_IT[mon_n - 1].lower()} {yr_n} ({etichetta}, {span_it}): "
+        f"indicazione prevalente di {dir_it} sul settore sud-europeo e mediterraneo. "
+        f'Estratto ufficiale: "{excerpt}"'
+    )
+
+    return {
+        "emesso": emesso_d.isoformat(),
+        "periodo": periodo,
+        "etichetta": etichetta,
+        "temp": temp_dir,
+        "testo": testo_it,
+        "url": C3S_OUTLOOK_URL,
+    }
+
+
+def parse_ilmeteo_stagionali(raw_text: str, today: date) -> dict | None:
+    """
+    Estrae, se presenti nella pagina ilMeteo '/portale/meteo-stagionali', i trimestri ECMWF con anomalie in °C.
+    Non inventa alcun valore: aggiorna solo se individua esplicitamente almeno 2 trimestri futuri con gradi °C.
+    """
+    if not raw_text:
+        return None
+    txt = re.sub(r"\s+", " ", unescape(raw_text))
+    mesi_names = [m.lower() for m in MESI_IT]
+    mesi_alt = "|".join(mesi_names)
+
+    tri_re = re.compile(
+        rf"\b({mesi_alt})\s*(?:[-–/,e\s]+\s*({mesi_alt})\s*)?[-–/,e\s]+\s*({mesi_alt})(?:\s+(20\d{{2}}))?\b",
+        re.IGNORECASE,
+    )
+    found_sections: list[tuple[list[str], int, int]] = []
+    cur_ym = today.strftime("%Y-%m")
+
+    for m in tri_re.finditer(txt):
+        m1_n = MESI_IT_MAP[m.group(1).lower()]
+        m3_n = MESI_IT_MAP[m.group(3).lower()]
+        expected_m2 = (m1_n % 12) + 1
+        expected_m3 = ((m1_n + 1) % 12) + 1
+        if m3_n != expected_m3:
+            continue
+        if m.group(2) and MESI_IT_MAP[m.group(2).lower()] != expected_m2:
+            continue
+
+        if m.group(4):
+            end_y = int(m.group(4))
+            start_y = end_y - 1 if m1_n > m3_n else end_y
+        else:
+            start_y = today.year
+            cand_ym = f"{start_y:04d}-{m1_n:02d}"
+            if cand_ym < add_months(cur_ym, -1):
+                start_y += 1
+        first_ym = f"{start_y:04d}-{m1_n:02d}"
+        if first_ym < cur_ym or first_ym > add_months(cur_ym, 6):
+            continue
+        tri_months = [first_ym, add_months(first_ym, 1), add_months(first_ym, 2)]
+        found_sections.append((tri_months, m.start(), m.end()))
+
+    if len(found_sections) < 2:
+        return None
+
+    dedup_secs: list[tuple[list[str], int, int]] = []
+    seen_tri: set[tuple[str, ...]] = set()
+    for tri_m, st_i, en_i in found_sections:
+        key = tuple(tri_m)
+        if key not in seen_tri:
+            seen_tri.add(key)
+            dedup_secs.append((tri_m, st_i, en_i))
+
+    anom_range_re = re.compile(
+        r"(?:(fino\s+a|circa|oltre)\s+)?([+-]?\d(?:[.,]\d)?)\s*(?:/|÷|a|e|-|–)\s*([+-]?\d(?:[.,]\d)?)\s*°\s*C?",
+        re.IGNORECASE,
+    )
+    anom_single_re = re.compile(
+        r"(?:(fino\s+a|circa|oltre)\s+)?([+-]\d(?:[.,]\d)?)\s*°\s*C",
+        re.IGNORECASE,
+    )
+
+    trimestri: list[dict] = []
+    for idx, (tri_m, _, en_i) in enumerate(dedup_secs):
+        next_st = dedup_secs[idx + 1][1] if idx + 1 < len(dedup_secs) else min(len(txt), en_i + 900)
+        seg = txt[en_i:min(next_st, en_i + 900)].strip(" .:-–—")
+        if len(seg) < 20:
+            continue
+        lo_v: float | None = None
+        hi_v: float | None = None
+        qual = ""
+        mr = anom_range_re.search(seg)
+        if mr:
+            qual = re.sub(r"\s+", " ", (mr.group(1) or "")).lower().strip()
+            v1 = float(mr.group(2).replace(",", "."))
+            v2 = float(mr.group(3).replace(",", "."))
+            if mr.group(2).startswith("+") and v2 > 0 and not mr.group(3).startswith("-"):
+                v2 = abs(v2)
+            if mr.group(2).startswith("-") and v2 > 0 and not mr.group(3).startswith("+"):
+                v2 = -abs(v2)
+            lo_v, hi_v = min(v1, v2), max(v1, v2)
+        else:
+            ms = anom_single_re.search(seg)
+            if ms:
+                qual = re.sub(r"\s+", " ", (ms.group(1) or "")).lower().strip()
+                v1 = float(ms.group(2).replace(",", "."))
+                lo_v = hi_v = v1
+
+        if lo_v is None or hi_v is None or not (-6.0 <= lo_v <= 6.0 and -6.0 <= hi_v <= 6.0):
+            continue
+
+        lo_clean = int(lo_v) if lo_v.is_integer() else round(lo_v, 1)
+        hi_clean = int(hi_v) if hi_v.is_integer() else round(hi_v, 1)
+        sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", seg) if len(s.strip()) > 15]
+        desc = sents[0] if sents else seg[:180]
+        if len(desc) > 200:
+            desc = desc[:197].rsplit(" ", 1)[0] + "..."
+        trimestri.append({
+            "mesi": tri_m,
+            "lo": lo_clean,
+            "hi": hi_clean,
+            "q": qual if qual in ("fino a", "circa", "oltre") else "",
+            "testo": desc,
+        })
+
+    if len(trimestri) < 2:
+        return None
+
+    agg_ym = add_months(trimestri[0]["mesi"][0], -1)
+    if agg_ym > cur_ym:
+        agg_ym = cur_ym
+    ay, am = map(int, agg_ym.split("-"))
+    next_ym = add_months(agg_ym, 1)
+    _, nm_i = map(int, next_ym.split("-"))
+    return {
+        "aggiornamento": f"{MESI_IT[am - 1].lower()} {ay}",
+        "mese_agg": agg_ym,
+        "letto": today.isoformat(),
+        "prossimo": f"entro l'11 {MESI_IT[nm_i - 1].lower()}",
+        "url": ILMETEO_OUTLOOK_URL,
+        "modello": "ECMWF",
+        "trimestri": trimestri[:4],
+    }
+
+
+def update_outlook_and_check(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, str]:
+    """
+    Aggiorna automaticamente:
+    1) Copernicus C3S da https://climate.copernicus.eu/seasonal-forecasts (fonte ufficiale europea ECMWF)
+    2) ilMeteo stagionali ECMWF da https://www.ilmeteo.it/portale/meteo-stagionali (se raggiungibile e aggiornato)
+    Poi verifica la freschezza complessiva dell'outlook stagionale.
+    """
+    outlook = raw.setdefault("outlook", {})
+    notes: list[str] = []
+
+    # 1. Aggiornamento ufficiale Copernicus C3S
+    c3s_bytes = http_get(C3S_OUTLOOK_URL, timeout=18)
+    c3s_txt = clean_html(c3s_bytes.decode("utf-8", errors="ignore")) if c3s_bytes else ""
+    parsed_c3s = parse_c3s_outlook(c3s_txt)
+    if not parsed_c3s:
+        rendered_c3s = _fetch_rendered_text_via_chrome(
+            C3S_OUTLOOK_URL,
+            ready_fn=lambda t: parse_c3s_outlook(t) is not None,
+        )
+        parsed_c3s = parse_c3s_outlook(rendered_c3s)
+
+    old_c3s = outlook.get("c3s") or {}
+    if parsed_c3s and parsed_c3s.get("emesso", "") >= str(old_c3s.get("emesso") or ""):
+        changed = parsed_c3s.get("emesso") != old_c3s.get("emesso")
+        outlook["c3s"] = parsed_c3s
+        if changed:
+            notes.append(f"Copernicus C3S aggiornato al bollettino del {parsed_c3s['emesso']}")
+
+    # 2. Tentativo di aggiornamento ilMeteo stagionali ECMWF
+    ilm_bytes = http_get(ILMETEO_OUTLOOK_URL, timeout=15)
+    ilm_txt = clean_html(ilm_bytes.decode("utf-8", errors="ignore")) if ilm_bytes else ""
+    parsed_ilm = parse_ilmeteo_stagionali(ilm_txt, today)
+    if not parsed_ilm:
+        rendered_ilm = _fetch_rendered_text_via_chrome(
+            ILMETEO_OUTLOOK_URL,
+            ready_fn=lambda t: parse_ilmeteo_stagionali(t, today) is not None,
+            timeout_s=15,
+        )
+        parsed_ilm = parse_ilmeteo_stagionali(rendered_ilm, today)
+
+    old_ilm = outlook.get("ilmeteo") or {}
+    if parsed_ilm and parsed_ilm.get("mese_agg", "") >= str(old_ilm.get("mese_agg") or ""):
+        first_old = ((old_ilm.get("trimestri") or [{}])[0].get("mesi") or [""])[0]
+        first_new = parsed_ilm["trimestri"][0]["mesi"][0]
+        if first_new >= first_old:
+            outlook["ilmeteo"] = parsed_ilm
+            notes.append(f"ECMWF/ilMeteo stagionale aggiornato ({parsed_ilm['aggiornamento']})")
+
+    # 3. Verifica freschezza: la fonte primaria ufficiale è Copernicus C3S (pubblicata il 10 di ogni mese)
+    c3s_cur = outlook.get("c3s") or {}
+    emesso = str(c3s_cur.get("emesso") or "")
+    c3s_age: int | None = None
+    if emesso:
+        try:
+            c3s_age = (today - date.fromisoformat(emesso[:10])).days
+        except ValueError:
+            pass
+
+    ilm_cur = outlook.get("ilmeteo") or {}
+    cur_ym = today.strftime("%Y-%m")
+    needed_months = {add_months(cur_ym, 1), add_months(cur_ym, 2), add_months(cur_ym, 3)}
+    covered_months = {
+        m
+        for tri in (ilm_cur.get("trimestri") or [])
+        if isinstance(tri, dict)
+        for m in (tri.get("mesi") or [])
+    }
+    ilm_covers_horizon = needed_months.issubset(covered_months)
+
+    # C3S esce il giorno 10 di ogni mese -> ciclo fisiologico fino a 31-32 gg (+ margine festivi = 42 gg)
+    c3s_fresh = c3s_age is not None and c3s_age <= 42
+
+    if not c3s_fresh:
+        msg = (
+            f"Outlook stagionale datato: Copernicus C3S fermo al {emesso or 'n.d.'}"
+            + (f" ({c3s_age} gg fa)." if c3s_age is not None else ".")
+        )
+        avvisi.append(msg)
+        return False, msg
+
+    if not ilm_covers_horizon:
+        msg = (
+            f"Copernicus C3S aggiornato ({emesso}), ma i trimestri ECMWF/ilMeteo "
+            f"non coprono tutti i prossimi 3 mesi ({sorted(needed_months)})."
+        )
+        avvisi.append(msg)
+        return False, msg
+
+    ilm_note = (
+        f"trimestri ECMWF/ilMeteo validi fino a {max(covered_months)} (agg. {ilm_cur.get('aggiornamento', 'n.d.')})"
+        if covered_months else "nessun trimestre ilMeteo"
+    )
+    prefix = ("; ".join(notes) + "; ") if notes else ""
+    return True, f"{prefix}Copernicus C3S valido ({emesso}, {c3s_age} gg fa); {ilm_note}."
+
+
 # ---------------- MAIN ----------------
 def main() -> None:
     raw = json.loads(DATA_PATH.read_text(encoding="utf-8"))
@@ -1468,7 +1785,7 @@ def main() -> None:
     ok_am, nota_am = update_meteo_am(raw, today, avvisi)
     esiti.append({"c": "Tendenza 4 settimane (Aeronautica Militare)", "ok": ok_am, "nota": nota_am})
 
-    ok_out, nota_out = check_outlook_staleness(raw, today, avvisi)
+    ok_out, nota_out = update_outlook_and_check(raw, today, avvisi)
     esiti.append({"c": "Freschezza outlook stagionale (C3S/ECMWF)", "ok": ok_out, "nota": nota_out})
 
     raw["avvisi"] = avvisi
