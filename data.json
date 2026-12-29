@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-29T09:40:10+01:00",
+  "aggiornato": "2026-12-29T09:56:47+01:00",
   "oggi": "2026-12-29",
   "mensile": [
     {
@@ -2436,11 +2436,11 @@
         "ok": true
       }
     },
-    "attuale_c": 1.8,
+    "attuale_c": 2.0,
     "max_oggi_c": 7,
     "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-29T09:40:10+01:00"
+    "aggiornato_meteo": "2026-12-29T09:56:47+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6230,7 +6230,7 @@
     "Outlook stagionale datato: Copernicus C3S fermo al 2026-11-10 (49 gg fa); ECMWF/ilMeteo stagionale letto il 2026-11-11 (48 gg fa). Verifica manuale consigliata."
   ],
   "controlli": {
-    "data": "2026-12-29T09:40:10+01:00",
+    "data": "2026-12-29T09:56:47+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -6250,12 +6250,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 1.8 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 2.0 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 23 articoli recenti su energia/gas."
+        "nota": "Aggiornati 22 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -6274,7 +6274,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-29T09:40:10+01:00",
+  "aggiornato_completo": "2026-12-29T09:56:47+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
