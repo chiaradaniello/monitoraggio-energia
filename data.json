@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-29T14:35:56+01:00",
+  "aggiornato": "2026-12-29T14:47:21+01:00",
   "oggi": "2026-12-29",
   "mensile": [
     {
@@ -1119,7 +1119,7 @@
             14
           ],
           [
-            1,
+            0,
             7
           ],
           [
@@ -1187,7 +1187,7 @@
             7
           ],
           [
-            0,
+            1,
             7
           ],
           [
@@ -1321,7 +1321,7 @@
             9
           ],
           [
-            4,
+            5,
             6
           ],
           [
@@ -1385,7 +1385,7 @@
         "fc": [
           [
             -1,
-            7
+            6
           ],
           [
             -1,
@@ -1453,7 +1453,7 @@
         "fc": [
           [
             2,
-            8
+            9
           ],
           [
             5,
@@ -1587,7 +1587,7 @@
         "fc": [
           [
             0,
-            7
+            6
           ],
           [
             4,
@@ -2454,11 +2454,11 @@
         "ok": true
       }
     },
-    "attuale_c": 8.6,
+    "attuale_c": 8.5,
     "max_oggi_c": 9,
     "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-29T14:35:56+01:00"
+    "aggiornato_meteo": "2026-12-29T14:47:21+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6248,7 +6248,7 @@
     "Outlook stagionale datato: Copernicus C3S fermo al 2026-11-10 (49 gg fa); ECMWF/ilMeteo stagionale letto il 2026-11-11 (48 gg fa). Verifica manuale consigliata."
   ],
   "controlli": {
-    "data": "2026-12-29T14:35:56+01:00",
+    "data": "2026-12-29T14:47:21+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -6268,12 +6268,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 8.6 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 8.5 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 26 articoli recenti su energia/gas."
+        "nota": "Aggiornati 24 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -6292,7 +6292,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-29T14:35:56+01:00",
+  "aggiornato_completo": "2026-12-29T14:47:21+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
