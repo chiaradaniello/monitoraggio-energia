@@ -6,18 +6,27 @@ Script automatico di aggiornamento completo per data.json (GitHub Actions):
 3. Report settimanale MGP/MTE GME (mercato a termine forward + settimane_gme, con auto-riparazione da PDF ufficiali)
 4. Temperature regionali (previsioni 1-7 gg, 8-14 gg, storico mese corrente e anno precedente) + Milano live via Open-Meteo
 5. Ultime notizie energia dai feed RSS ANSA / QualEnergia
+6. Tendenza 4 settimane Aeronautica Militare (meteoam.it, con rendering JS headless Chrome/Playwright) + controllo freschezza outlook
 """
 from __future__ import annotations
+
+import base64
 import calendar
 import io
 import json
+import os
 import re
+import shutil
+import socket
+import struct
+import subprocess
+import time
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
 from html import unescape
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -32,13 +41,14 @@ except ImportError:
     pdfplumber = None  # type: ignore[assignment]
 
 DATA_PATH = Path("data.json")
-UA = "Mozilla/5.0 (compatible; MonitoraggioEnergiaBot/2.2; +https://github.com)"
+UA = "Mozilla/5.0 (compatible; MonitoraggioEnergiaBot/2.3; +https://github.com)"
 
 MESI_IT = [
     "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
     "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre",
 ]
 MESI_SHORT = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
+MESI_IT_MAP = {m.lower(): i + 1 for i, m in enumerate(MESI_IT)}
 
 REQUIRED_KEYS = {
     "aggiornato", "oggi", "mensile", "giornaliero", "domani", "forward",
@@ -150,11 +160,9 @@ def parse_gme_daily_pdf(text: str) -> dict[str, float] | None:
     flat = re.sub(r"\s+", " ", text)
     num_re = r"(\d{1,4},\d{2})"
 
-    # Caso 1: layout standard o riga diretta "Baseload <num>"
     m_base = re.search(r"Baseload[^\d]{0,40}" + num_re, flat, re.IGNORECASE)
     base = parse_it_num(m_base.group(1)) if m_base else None
 
-    # Caso 2: layout Spotfire GME (blocco numeri dopo "PUN Index GME" seguito dalle etichette Baseload / Picco / Fuori Picco)
     m_spot = re.search(
         r"PUN\s+Index\s+GME\s+"
         r"(\d{1,4},\d{2})(?:\s+[+-]?\d{1,4},\d{2}\s+[+-]?\d+,\d+%)?\s+"
@@ -179,7 +187,7 @@ def parse_gme_daily_pdf(text: str) -> dict[str, float] | None:
         return None
 
     out = {"v": base}
-    m_peak = re.search(r"(?:Picco|Peak\s*(?:load)?)(?<!Fuori\sPicco)[^\d]{0,40}" + num_re, flat, re.IGNORECASE)
+    m_peak = re.search(r"(?<!Fuori\s)(?:Picco|Peak\s*(?:load)?)[^\d]{0,40}" + num_re, flat, re.IGNORECASE)
     m_off = re.search(r"(?:Fuori\s*Picco|Off[-\s]*Peak(?:\s*load)?)[^\d]{0,40}" + num_re, flat, re.IGNORECASE)
     if m_peak:
         pv = parse_it_num(m_peak.group(1))
@@ -276,14 +284,12 @@ def _extract_monthly_zones(txt: str) -> list[float] | None:
         return None
     sec = z_sec.group(1)
 
-    # Layout Spotfire: 7 coppie "<prezzo> <var%>" subito dopo "Prezzo zonale"
     pairs = re.findall(r"(\d{1,4},\d{2})\s+[+-]?\d+,\d+%", sec)
     if len(pairs) >= 7:
         vals = [parse_it_num(x) for x in pairs[:7]]
         if all(v is not None and 10.0 <= v <= 2000.0 for v in vals):
             return [float(v) for v in vals if v is not None]
 
-    # Layout classico: riga Baseload seguita da 7 valori (con o senza % intercalate)
     z_bl = re.search(r"Baseload((?:\s+\d{1,4},\d{2}(?:\s+[+-]?\d+,\d+%)?){7})", sec, re.IGNORECASE)
     if z_bl:
         raw_nums = re.findall(r"(\d{1,4},\d{2})(?!\s*%)", z_bl.group(1))
@@ -324,7 +330,6 @@ def update_gme_monthly(raw: dict, today: date) -> tuple[bool, str, list[str]]:
         if pdf_bytes:
             txt = pdf_text(pdf_bytes)
             flat = re.sub(r"\s+", " ", txt)
-            # Cerca prima PUN Index GME / Baseload mensile
             m_bl = re.search(r"Baseload[^\d]{0,40}(\d{1,4},\d{2})", flat, re.IGNORECASE)
             if not m_bl:
                 m_bl = re.search(r"PUN\s+Index\s+GME\s+(\d{1,4},\d{2})", flat, re.IGNORECASE)
@@ -415,7 +420,6 @@ def parse_gme_weekly_pdf(pdf_bytes: bytes) -> tuple[float | None, dict[str, floa
     if not pages:
         return None, {}, None
 
-    # 1. Pagina 1: PUN Index GME Baseload settimanale
     pun_week: float | None = None
     p1_flat = re.sub(r"\s+", " ", pages[0])
     m_pun = re.search(
@@ -428,7 +432,6 @@ def parse_gme_weekly_pdf(pdf_bytes: bytes) -> tuple[float | None, dict[str, floa
         if v_p is not None and 10.0 <= v_p <= 1500.0:
             pun_week = v_p
 
-    # 2. Pagina MTE (quella che contiene l'intestazione 'Prezzo di controllo' e i codici 'BL-')
     code_re = re.compile(r"\b((?:BL|PL)-(?:M-\d{4}-\d{2}|Q-\d{4}-\d{2}|Y-\d{4}))\b")
     mte_prices: dict[str, float] = {}
     total_trades: int | None = None
@@ -438,8 +441,6 @@ def parse_gme_weekly_pdf(pdf_bytes: bytes) -> tuple[float | None, dict[str, floa
             continue
         flat = re.sub(r"\s+", " ", page_raw)
 
-        # In Spotfire (pag. 4) la struttura è:
-        # "MTE <blocco righe numeriche> Prezzo min (€/MWh) ... Prezzo di controllo (€/MWh) ... Baseload BL-... Peakload PL-... MPEG ..."
         m_mte = re.search(r"\bMTE\b", flat)
         m_hdr = re.search(r"Prezzo\s+min\s*\(€/MWh\)", flat, re.IGNORECASE)
         m_end = re.search(r"\bMPEG\b", flat)
@@ -448,9 +449,6 @@ def parse_gme_weekly_pdf(pdf_bytes: bytes) -> tuple[float | None, dict[str, floa
             lbl_block = flat[m_hdr.end(): m_end.start() if (m_end and m_end.start() > m_hdr.end()) else len(flat)]
             codes = code_re.findall(lbl_block)
 
-            # In ogni riga MTE, il Prezzo di controllo (€/MWh) è l'importo decimale xx,xx
-            # immediatamente seguito da Prezzo di controllo (var) in % (es. "227,16 0,0%" o "245,50 -2,1%")
-            # seguito dall'intero "Negoziazioni" (es. "0" o "3").
             row_matches = list(
                 re.finditer(r"(\d{1,4},\d{2})\s+[+-]?\d+,\d+%\s+(\d+)\b", num_block)
             )
@@ -464,7 +462,6 @@ def parse_gme_weekly_pdf(pdf_bytes: bytes) -> tuple[float | None, dict[str, floa
                 total_trades = trades_sum
                 break
 
-            # Fallback senza cattura negoziazioni se il formato spazi cambia
             ctrl_vals = [
                 parse_it_num(m.group(1))
                 for m in re.finditer(r"(\d{1,4},\d{2})\s+[+-]?\d+,\d+%", num_block)
@@ -476,7 +473,6 @@ def parse_gme_weekly_pdf(pdf_bytes: bytes) -> tuple[float | None, dict[str, floa
                         mte_prices[code.upper()] = val
                 break
 
-    # 3. Fallback geometrico con pdfplumber (coord Y delle righe) se il layout testuale dovesse cambiare
     if not mte_prices and pdfplumber:
         try:
             with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
@@ -485,7 +481,6 @@ def parse_gme_weekly_pdf(pdf_bytes: bytes) -> tuple[float | None, dict[str, floa
                     if "BL-" not in ptxt or "controllo" not in ptxt.lower():
                         continue
                     words = page.extract_words() or []
-                    # Trova la X della colonna "controllo" (prima occorrenza = Prezzo di controllo €/MWh)
                     ctrl_w = [w for w in words if w["text"].lower() == "controllo"]
                     code_words = [w for w in words if code_re.fullmatch(w["text"])]
                     if not ctrl_w or not code_words:
@@ -528,7 +523,6 @@ def _weekly_candidate_urls(pub_d: date, w: int) -> list[str]:
 
 
 def _fetch_official_weekly_report(w: int, approx_monday: date) -> tuple[date, str, bytes] | None:
-    """Cerca il PDF ufficiale della settimana `w` intorno al lunedì di pubblicazione (lunedì..giovedì)."""
     search_days = [approx_monday + timedelta(days=offset) for offset in (0, 1, 2, -1, 3)]
     for cand_d in search_days:
         for u in _weekly_candidate_urls(cand_d, w):
@@ -539,7 +533,6 @@ def _fetch_official_weekly_report(w: int, approx_monday: date) -> tuple[date, st
 
 
 def _week_needs_repair(wk_entry: dict, daily_by_d: dict[str, float]) -> bool:
-    """Verifica se una voce in settimane_gme ha un valore fuori scala o incoerente coi PUN giornalieri GME."""
     v = wk_entry.get("v")
     if not isinstance(v, (int, float)) or not (30.0 <= float(v) <= 500.0):
         return True
@@ -552,7 +545,6 @@ def _week_needs_repair(wk_entry: dict, daily_by_d: dict[str, float]) -> bool:
                 for i in range((d1 - d0).days + 1)
                 if (d0 + timedelta(days=i)).isoformat() in daily_by_d
             ]
-            # Il PUN settimanale GME deve coincidere entro pochi €/MWh con la media dei giorni della settimana
             if len(vals) >= 5 and abs(float(v) - (sum(vals) / len(vals))) > 25.0:
                 return True
         except ValueError:
@@ -575,7 +567,6 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         if isinstance(x, dict) and "d" in x and isinstance(x.get("v"), (int, float))
     }
 
-    # A) Auto-riparazione da PDF ufficiali GME di eventuali settimane in settimane_gme con dati corrotti
     wk_list: list[dict] = [x for x in (raw.get("settimane_gme") or []) if isinstance(x, dict)]
     repaired_wks: list[int] = []
     for entry in wk_list:
@@ -599,7 +590,6 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         raw["settimane_gme"] = wk_list
         notes.append(f"Ripristinati PUN settimanali da PDF GME per sett. {repaired_wks}")
 
-    # B) Verifica se i prodotti forward attuali sono corrotti o se i 'prev' sono corrotti
     prod_list = fw.get("prodotti") or []
     forward_corrupted = (not prod_list) or any(
         not isinstance(p, dict)
@@ -607,18 +597,15 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         or not (25.0 <= float(p["v"]) <= 500.0)
         or not isinstance(p.get("prev"), (int, float))
         or not (25.0 <= float(p["prev"]) <= 500.0)
-        # Se tutti i prodotti hanno scarti > 300% dalla settimana precedente è sintomo di estrazione GWh
         or (float(p["prev"]) > 0 and abs(float(p["v"]) / float(p["prev"]) - 1.0) > 2.0)
         for p in prod_list
     )
 
-    # Costruisci l'elenco dei lunedì recenti da controllare (ultime 3 settimane + settimana nuova)
-    # Ogni lunedì `mon_d` pubblica il report della settimana ISO precedente `(mon_d - 7 giorni).isocalendar()`
     recent_mondays: list[tuple[date, int, int]] = []
     for back in range(25, -1, -1):
         d_cand = today - timedelta(days=back)
-        if d_cand.weekday() == 0:  # Lunedì di pubblicazione
-            ref_thu = d_cand - timedelta(days=4)  # Giovedì della settimana rendicontata (standard ISO-8601)
+        if d_cand.weekday() == 0:
+            ref_thu = d_cand - timedelta(days=4)
             iso_y, iso_w, _ = ref_thu.isocalendar()
             recent_mondays.append((d_cand, iso_y, iso_w))
 
@@ -640,8 +627,6 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
 
     updated_any = False
     for pub_mon, rep_year, w in recent_mondays:
-        # Salta settimane precedenti a cur_week, A MENO CHE forward_corrupted sia True
-        # (in quel caso rilegge anche cur_week - 1 per popolare i veri prezzi 'prev' dal PDF ufficiale precedente!)
         is_newer = (old_pub == "") or (pub_mon.isoformat() > old_pub)
         is_repair_window = forward_corrupted and (pub_mon >= today - timedelta(days=16))
         if not is_newer and not is_repair_window:
@@ -733,7 +718,6 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         updated_any = True
         notes.append(f"Letto PDF GME sett. n. {w}/{rep_year} ({actual_pub_d.isoformat()}, PUN={pun_week}, {len(new_prodotti)} prodotti MTE)")
 
-    # Stato del controllo: ok=True sia se ha appena aggiornato, sia se il report corrente della settimana è già allineato e sano
     latest_expected_monday = today - timedelta(days=today.weekday())
     already_up_to_date = (
         not forward_corrupted
@@ -856,7 +840,6 @@ def update_temperatures(raw: dict, today: date, now_iso: str) -> tuple[bool, str
                 temp_obj["fonte_meteo"] = "Open-Meteo"
                 temp_obj["aggiornato_meteo"] = now_iso
 
-        # Aggiorna automaticamente anche lo storico mensile (temp_mesi) per il mese appena concluso se mancante
         if rid in t_mesi_staz and prev_ym not in t_mesi_staz[rid]:
             nd_prev = days_in_month(prev_ym)
             p_pairs = [by_date[f"{prev_ym}-{d_i:02d}"] for d_i in range(1, nd_prev + 1) if f"{prev_ym}-{d_i:02d}" in by_date]
@@ -914,7 +897,6 @@ def update_temperatures(raw: dict, today: date, now_iso: str) -> tuple[bool, str
                 if len(ly7) == 7:
                     reg_block[rid]["ly"] = ly7
 
-            # Allinea in modo omogeneo (stessa fonte Open-Meteo Archive) anche l'anno precedente del mese corrente
             if rid in tm_regs:
                 ly_cur_ym = f"{today.year - 1:04d}-{today.month:02d}"
                 nd_ly = days_in_month(ly_cur_ym)
@@ -1036,7 +1018,345 @@ def update_news(raw: dict, today: date) -> tuple[bool, str]:
     return True, "Nessuna nuova notizia rilevante nei feed RSS; mantenute le ultime disponibili."
 
 
-# ---------------- 6. OUTLOOK STALENESS CHECK & METEO AM ----------------
+# ---------------- 6. AERONAUTICA MILITARE (4 SETTIMANE) & OUTLOOK ----------------
+METEO_AM_URL = "https://www.meteoam.it/it/previsioni-mensili"
+
+
+def _classify_am_temp(paragraph: str) -> str:
+    """Classifica il segnale termico ('sopra', 'sotto', 'media') isolando la frase sulle temperature."""
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?;])\s+", paragraph) if s.strip()]
+    therm_sents = [s for s in sentences if re.search(r"termic|temperatur", s, re.IGNORECASE)]
+    target = " ".join(therm_sents) if therm_sents else (sentences[-1] if sentences else paragraph)
+    main_clause = re.split(
+        r"\b(?:eccezion\s+fatta|ad\s+eccezione|fatta\s+eccezione|salvo|tranne)\b",
+        target,
+        flags=re.IGNORECASE,
+    )[0]
+    t_low = main_clause.lower()
+    sopra_hits = len(
+        re.findall(
+            r"al di sopra|sopra (?:la|le|della|delle) medi|sopra la norma|anomalia positiva|segnale positivo|valori superiori|più cald|piu' cald",
+            t_low,
+        )
+    )
+    sotto_hits = len(
+        re.findall(
+            r"al di sotto|sotto (?:la|le|della|delle) medi|sotto la norma|anomalia negativa|segnale negativo|valori inferiori|più fredd|piu' fredd",
+            t_low,
+        )
+    )
+    if sopra_hits > sotto_hits:
+        return "sopra"
+    if sotto_hits > sopra_hits:
+        return "sotto"
+    return "media"
+
+
+def _summarize_am_text(paragraph: str) -> str:
+    """Compatta il paragrafo settimanale AM preservando per intero l'indicazione termica."""
+    clean = re.sub(r"\s+", " ", paragraph).strip()
+    clean = re.split(
+        r"\s*\.\s+Articoli\s+recenti|\bArticoli\s+recenti\b|\bIn\s+primo\s+piano\b|\bOsservazioni\s+e\s+Previsioni\b",
+        clean,
+        flags=re.IGNORECASE,
+    )[0].strip()
+    if len(clean) <= 360:
+        return clean
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", clean) if s.strip()]
+    therm = [s for s in sentences if re.search(r"termic|temperatur", s, re.IGNORECASE)]
+    if therm and sentences:
+        first_s = sentences[0]
+        therm_s = " ".join(therm)
+        if first_s not in therm:
+            combo = f"{first_s} {therm_s}"
+            if len(combo) <= 380:
+                return combo
+        return therm_s if len(therm_s) <= 380 else (therm_s[:377].rsplit(" ", 1)[0] + "...")
+    return clean[:357].rsplit(" ", 1)[0] + "..."
+
+
+def parse_meteo_am_weeks(raw_text: str) -> list[dict]:
+    """Estrae le 4 finestre settimanali ufficiali dal testo renderizzato di meteoam.it/it/previsioni-mensili."""
+    if not raw_text:
+        return []
+    txt = re.sub(r"\s+", " ", unescape(raw_text))
+    m_start = re.search(r"Uno\s+sguardo\s+alle\s+prossime\s+settimane", txt, re.IGNORECASE)
+    if m_start:
+        sub = txt[m_start.end():]
+        m_per = re.search(
+            r"Periodo\s*:\s*\d{1,2}\s+[A-Za-zàìùéè]+(?:\s+\d{4})?\s*[-–—]\s*\d{1,2}\s+[A-Za-zàìùéè]+\s+\d{4}",
+            sub,
+            re.IGNORECASE,
+        )
+        if m_per:
+            sub = sub[m_per.end():]
+    else:
+        sub = txt
+
+    sub = re.split(
+        r"\bArticoli\s+recenti\b|\bIn\s+primo\s+piano\b|\bOsservazioni\s+e\s+Previsioni\b",
+        sub,
+        flags=re.IGNORECASE,
+    )[0]
+
+    mesi_alt = "|".join(MESI_IT_MAP.keys())
+    hdr_re = re.compile(
+        rf"(?<!Periodo:\s)(?<!Periodo:)\b(\d{{1,2}})(?:\s+({mesi_alt})(?:\s+(\d{{4}}))?)?\s*[-–—]\s*(\d{{1,2}})\s+({mesi_alt})\s+(\d{{4}})\b",
+        re.IGNORECASE,
+    )
+    matches = list(hdr_re.finditer(sub))
+    weeks: list[dict] = []
+    for idx, m in enumerate(matches):
+        d1_s, m1_s, y1_s, d2_s, m2_s, y2_s = m.groups()
+        m2 = MESI_IT_MAP[m2_s.lower()]
+        y2 = int(y2_s)
+        m1 = MESI_IT_MAP[m1_s.lower()] if m1_s else m2
+        y1 = int(y1_s) if y1_s else (y2 - 1 if m1 > m2 else y2)
+        try:
+            d_from = date(y1, m1, int(d1_s))
+            d_to = date(y2, m2, int(d2_s))
+        except ValueError:
+            continue
+        if not (4 <= (d_to - d_from).days <= 9):
+            continue
+        body_start = m.end()
+        body_end = matches[idx + 1].start() if idx + 1 < len(matches) else len(sub)
+        body = sub[body_start:body_end].strip(" .:-–—")
+        if len(body) < 30:
+            continue
+        weeks.append({
+            "dal": d_from.isoformat(),
+            "al": d_to.isoformat(),
+            "temp": _classify_am_temp(body),
+            "testo": _summarize_am_text(body),
+        })
+    return weeks[:4]
+
+
+def _ws_recv_exact(sock: socket.socket, n: int) -> bytes:
+    buf = bytearray()
+    while len(buf) < n:
+        chunk = sock.recv(n - len(buf))
+        if not chunk:
+            raise ConnectionError("WebSocket EOF")
+        buf.extend(chunk)
+    return bytes(buf)
+
+
+def _ws_send_text(sock: socket.socket, text: str) -> None:
+    payload = text.encode("utf-8")
+    mask_key = os.urandom(4)
+    header = bytearray([0x81])
+    n = len(payload)
+    if n < 126:
+        header.append(0x80 | n)
+    elif n < 65536:
+        header.append(0x80 | 126)
+        header.extend(struct.pack("!H", n))
+    else:
+        header.append(0x80 | 127)
+        header.extend(struct.pack("!Q", n))
+    header.extend(mask_key)
+    masked = bytes(b ^ mask_key[i % 4] for i, b in enumerate(payload))
+    sock.sendall(bytes(header) + masked)
+
+
+def _ws_recv_text(sock: socket.socket) -> str:
+    chunks: list[bytes] = []
+    while True:
+        b1, b2 = _ws_recv_exact(sock, 2)
+        fin = bool(b1 & 0x80)
+        opcode = b1 & 0x0F
+        masked = bool(b2 & 0x80)
+        length = b2 & 0x7F
+        if length == 126:
+            length = struct.unpack("!H", _ws_recv_exact(sock, 2))[0]
+        elif length == 127:
+            length = struct.unpack("!Q", _ws_recv_exact(sock, 8))[0]
+        mask_key = _ws_recv_exact(sock, 4) if masked else b""
+        data = _ws_recv_exact(sock, length) if length else b""
+        if masked:
+            data = bytes(b ^ mask_key[i % 4] for i, b in enumerate(data))
+        if opcode == 0x8:
+            raise ConnectionError("WebSocket closed")
+        if opcode == 0x9:
+            pong = bytearray([0x8A, 0x80 | min(len(data), 125)]) + os.urandom(4)
+            sock.sendall(bytes(pong))
+            continue
+        if opcode in (0x0, 0x1):
+            chunks.append(data)
+            if fin:
+                return b"".join(chunks).decode("utf-8", errors="replace")
+
+
+def _fetch_am_via_headless_chrome(url: str, timeout_s: int = 18) -> str:
+    """
+    Renderizza la SPA React di meteoam.it usando Google Chrome / Chromium preinstallato
+    sui runner GitHub Actions (ubuntu-latest) tramite Chrome DevTools Protocol (zero dipendenze extra).
+    """
+    chrome_bin = None
+    for cand in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge"):
+        found = shutil.which(cand)
+        if found:
+            chrome_bin = found
+            break
+    if not chrome_bin:
+        return ""
+
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s_port:
+        s_port.bind(("127.0.0.1", 0))
+        port = s_port.getsockname()[1]
+
+    proc = subprocess.Popen(
+        [
+            chrome_bin,
+            "--headless=new",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--disable-dev-shm-usage",
+            "--disable-extensions",
+            "--remote-allow-origins=*",
+            f"--remote-debugging-port={port}",
+            url,
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    try:
+        ws_url = ""
+        deadline = time.monotonic() + timeout_s
+        while time.monotonic() < deadline:
+            raw_targets = http_get(f"http://127.0.0.1:{port}/json", timeout=2)
+            if raw_targets:
+                try:
+                    targets = json.loads(raw_targets.decode("utf-8"))
+                    for t in targets:
+                        if t.get("type") == "page" and t.get("webSocketDebuggerUrl"):
+                            ws_url = t["webSocketDebuggerUrl"]
+                            break
+                except Exception:
+                    pass
+            if ws_url:
+                break
+            time.sleep(0.4)
+
+        if ws_url:
+            parsed = urlparse(ws_url)
+            host = parsed.hostname or "127.0.0.1"
+            ws_port = parsed.port or port
+            path = parsed.path or "/"
+            with socket.create_connection((host, ws_port), timeout=5) as sock:
+                key = base64.b64encode(os.urandom(16)).decode("ascii")
+                handshake = (
+                    f"GET {path} HTTP/1.1\r\n"
+                    f"Host: {host}:{ws_port}\r\n"
+                    "Upgrade: websocket\r\n"
+                    "Connection: Upgrade\r\n"
+                    f"Sec-WebSocket-Key: {key}\r\n"
+                    "Sec-WebSocket-Version: 13\r\n\r\n"
+                )
+                sock.sendall(handshake.encode("ascii"))
+                resp_hdr = b""
+                while b"\r\n\r\n" not in resp_hdr:
+                    chunk = sock.recv(1024)
+                    if not chunk:
+                        break
+                    resp_hdr += chunk
+                if b"101" in resp_hdr.splitlines()[0]:
+                    msg_id = 1
+                    best_txt = ""
+                    while time.monotonic() < deadline:
+                        cmd = json.dumps({
+                            "id": msg_id,
+                            "method": "Runtime.evaluate",
+                            "params": {
+                                "expression": "document.body ? document.body.innerText : ''",
+                                "returnByValue": True,
+                            },
+                        })
+                        _ws_send_text(sock, cmd)
+                        while True:
+                            raw_msg = _ws_recv_text(sock)
+                            obj = json.loads(raw_msg)
+                            if obj.get("id") == msg_id:
+                                val = obj.get("result", {}).get("result", {}).get("value") or ""
+                                if isinstance(val, str) and len(val) > len(best_txt):
+                                    best_txt = val
+                                break
+                        msg_id += 1
+                        if len(parse_meteo_am_weeks(best_txt)) >= 3:
+                            return best_txt
+                        time.sleep(0.9)
+                    if best_txt:
+                        return best_txt
+    except Exception:
+        pass
+    finally:
+        try:
+            proc.terminate()
+            proc.wait(timeout=3)
+        except Exception:
+            try:
+                proc.kill()
+            except Exception:
+                pass
+
+    # Sub-fallback CLI diretto con virtual-time-budget
+    try:
+        res = subprocess.run(
+            [
+                chrome_bin,
+                "--headless=new",
+                "--no-sandbox",
+                "--disable-gpu",
+                "--disable-dev-shm-usage",
+                "--virtual-time-budget=12000",
+                "--dump-dom",
+                url,
+            ],
+            capture_output=True,
+            timeout=20,
+        )
+        if res.stdout:
+            return clean_html(res.stdout.decode("utf-8", errors="ignore"))
+    except Exception:
+        pass
+    return ""
+
+
+def fetch_meteo_am_weeks() -> list[dict]:
+    """Prova nell'ordine: 1) HTTP statico, 2) Playwright (se presente), 3) Chrome headless preinstallato."""
+    html_bytes = http_get(METEO_AM_URL, timeout=12)
+    if html_bytes:
+        static_txt = clean_html(html_bytes.decode("utf-8", errors="ignore"))
+        wks = parse_meteo_am_weeks(static_txt)
+        if len(wks) >= 3:
+            return wks
+
+    try:
+        from playwright.sync_api import sync_playwright  # type: ignore[import-not-found]
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            try:
+                page = browser.new_page(user_agent=UA)
+                page.goto(METEO_AM_URL, wait_until="networkidle", timeout=20000)
+                body_txt = page.inner_text("body")
+                wks = parse_meteo_am_weeks(body_txt)
+                if len(wks) >= 3:
+                    return wks
+            finally:
+                browser.close()
+    except Exception:
+        pass
+
+    rendered_txt = _fetch_am_via_headless_chrome(METEO_AM_URL)
+    if rendered_txt:
+        wks = parse_meteo_am_weeks(rendered_txt)
+        if len(wks) >= 3:
+            return wks
+    return []
+
+
 def check_outlook_staleness(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, str]:
     outlook = raw.get("outlook") or {}
     msgs: list[str] = []
@@ -1071,15 +1391,26 @@ def check_outlook_staleness(raw: dict, today: date, avvisi: list[str]) -> tuple[
 
 
 def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, str]:
-    meteo_am = raw.get("meteo_am") or {}
-    weeks = meteo_am.get("settimane") or []
-    if not isinstance(weeks, list) or not weeks:
-        return False, "meteo_am assente o vuoto; mantenuto dato esistente."
+    meteo_am = raw.setdefault("meteo_am", {})
+    old_weeks = [w for w in (meteo_am.get("settimane") or []) if isinstance(w, dict)]
+
+    scraped_weeks = fetch_meteo_am_weeks()
+    auto_updated = False
+    if len(scraped_weeks) >= 3:
+        old_last = max((str(w.get("al") or "") for w in old_weeks), default="")
+        new_last = max((str(w.get("al") or "") for w in scraped_weeks), default="")
+        if new_last >= old_last:
+            meteo_am["settimane"] = scraped_weeks
+            old_weeks = scraped_weeks
+            auto_updated = True
+
+    if not old_weeks:
+        return False, "meteo_am assente o vuoto e lettura automatica non riuscita."
+
     valid_future = False
     latest_al = ""
-    for w in weeks:
-        if not isinstance(w, dict):
-            continue
+    first_dal = str(old_weeks[0].get("dal") or "")
+    for w in old_weeks:
         al_s = str(w.get("al") or "")
         if al_s:
             latest_al = max(latest_al, al_s)
@@ -1088,19 +1419,15 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
                     valid_future = True
             except ValueError:
                 pass
-    html_bytes = http_get("https://www.meteoam.it/it/previsioni-mensili", timeout=12)
-    fetched_ok = False
-    if html_bytes:
-        txt = re.sub(r"<[^>]+>", " ", html_bytes.decode("utf-8", errors="ignore"))
-        txt = re.sub(r"\s+", " ", unescape(txt))
-        if "settiman" in txt.lower() or "anomalia" in txt.lower():
-            fetched_ok = True
+
     if not valid_future:
-        msg = f"Aeronautica Militare (meteo_am): finestre scadute (ultima al {latest_al or 'n.d.'}); aggiornamento manuale consigliato."
+        msg = f"Aeronautica Militare (meteo_am): finestre scadute (ultima al {latest_al or 'n.d.'}); aggiornamento automatico non disponibile."
         avvisi.append(msg)
         return False, msg
-    nota = f"Finestre AM valide (fino al {latest_al})" + ("; pagina AM raggiungibile." if fetched_ok else "; mantenuto testo verificato.")
-    return True, nota
+
+    if auto_updated:
+        return True, f"Aggiornate automaticamente {len(old_weeks)} settimane AM ({first_dal} .. {latest_al}) da meteoam.it."
+    return True, f"Finestre AM valide (fino al {latest_al}); mantenuto ultimo bollettino verificato."
 
 
 # ---------------- MAIN ----------------
