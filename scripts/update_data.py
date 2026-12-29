@@ -415,70 +415,85 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             if code:
                 prev_prices[code] = float(p["v"])
 
-    # 1) Prova prima i link scoperti direttamente dalla pagina indice GME
-    candidates_queue: list[tuple[date, int, str]] = [
-        (pub_d, w, u)
-        for pub_d, w, u in _discover_weekly_pdf_urls()
-        if (w > cur_week) or (w == cur_week and pub_d.isoformat() > old_pub)
-    ]
-
-    # 2) Fallback prioritario sulle settimane recenti (partendo dai lunedì più probabili)
     _, iso_w, _ = today.isocalendar()
-    priority_weeks = sorted({iso_w, max(1, iso_w - 1), cur_week + 1, cur_week + 2, cur_week + 3, cur_week}, reverse=True)
-    seen_urls = {u for _, _, u in candidates_queue}
-    priority_queue: list[tuple[date, int, str]] = []
-    fallback_queue: list[tuple[date, int, str]] = []
+    candidates_queue: list[tuple[date, int, str]] = []
+    seen_urls: set[str] = set()
 
-    for w in priority_weeks:
-        for back in range(0, 28):
-            cand_d = today - timedelta(days=back)
-            if cand_d.isoformat() == old_pub and w == cur_week:
-                continue
+    def add_candidate(pub_d: date, w: int, u: str) -> None:
+        if u in seen_urls:
+            return
+        if w < cur_week:
+            return
+        if w == cur_week and old_pub and pub_d.isoformat() <= old_pub:
+            return
+        seen_urls.add(u)
+        candidates_queue.append((pub_d, w, u))
+
+    # 1) Link scoperti dall'indice GME
+    for pub_d, w, u in _discover_weekly_pdf_urls():
+        add_candidate(pub_d, w, u)
+
+    # 2) Priorità assoluta: lunedì delle ultime 4 settimane per le settimane successive a cur_week
+    target_weeks = sorted(
+        {w for w in (iso_w, max(1, iso_w - 1), cur_week + 1, cur_week + 2, cur_week + 3) if w > cur_week},
+        reverse=True,
+    )
+    for back in range(0, 28):
+        cand_d = today - timedelta(days=back)
+        if cand_d.weekday() != 0:
+            continue
+        for w in target_weeks:
             for u in _weekly_candidate_urls(cand_d, w):
-                if u not in seen_urls:
-                    seen_urls.add(u)
-                    entry = (cand_d, w, u)
-                    if cand_d.weekday() == 0 and w in (iso_w, max(1, iso_w - 1), cur_week + 1, cur_week + 2):
-                        priority_queue.append(entry)
-                    else:
-                        fallback_queue.append(entry)
+                add_candidate(cand_d, w, u)
 
-    candidates_queue = priority_queue + fallback_queue
+    # 3) Fallback compatto su altri giorni solo per le 2 settimane più recenti
+    for back in range(0, 10):
+        cand_d = today - timedelta(days=back)
+        if cand_d.weekday() == 0:
+            continue
+        for w in target_weeks[:2]:
+            for u in _weekly_candidate_urls(cand_d, w):
+                add_candidate(cand_d, w, u)
+
+    cur_ym = today.strftime("%Y-%m")
+    m_targets = [add_months(cur_ym, 1), add_months(cur_ym, 2), add_months(cur_ym, 3)]
+    q_start = add_months(cur_ym, 4)
+    qy, qm = map(int, q_start.split("-"))
+    q_num = (qm - 1) // 3 + 1
+    q_months = [f"{qy:04d}-{(q_num - 1) * 3 + i:02d}" for i in (1, 2, 3)]
+    q_code = f"BL-Q-{qy:04d}-{q_num:02d}"
+    mc_code = f"BL-M-{cur_ym}"
 
     found_new = False
     notes: list[str] = []
     tried_count = 0
 
     for pub_date, w, used_url in candidates_queue:
-        if w < cur_week:
-            continue
-        if w == cur_week and pub_date.isoformat() <= old_pub:
-            continue
         tried_count += 1
-        pdf_bytes = http_get(used_url, timeout=12)
+        pdf_bytes = http_get(used_url, timeout=10)
         if not (pdf_bytes and pdf_bytes.startswith(b"%PDF")):
             continue
 
         txt = pdf_text(pdf_bytes)
-        cur_ym = today.strftime("%Y-%m")
-        m1 = add_months(cur_ym, 1)
-        m2 = add_months(cur_ym, 2)
-        m3 = add_months(cur_ym, 3)
-        q_start = add_months(cur_ym, 4)
-        qy, qm = map(int, q_start.split("-"))
-        q_num = (qm - 1) // 3 + 1
-        q_months = [f"{qy:04d}-{(q_num - 1) * 3 + i:02d}" for i in (1, 2, 3)]
-        q_code = f"BL-Q-{qy:04d}-{q_num:02d}"
+        if not txt:
+            continue
 
         def find_mte_price(code: str) -> float | None:
-            m = re.search(re.escape(code) + r"([^\n]{0,160})", txt, re.IGNORECASE)
-            if not m:
-                return None
-            nums = [parse_it_num(x) for x in re.findall(r"\d{1,4}[.,]\d{2}", m.group(1))]
-            nums = [n for n in nums if n is not None and 10.0 <= n <= 2000.0]
-            return nums[-1] if nums else None
+            for pat in (
+                re.escape(code) + r"([^\n]{0,160})",
+                re.escape(code) + r"(.{0,260})",
+            ):
+                m = re.search(pat, txt, re.IGNORECASE | re.DOTALL)
+                if not m:
+                    continue
+                nums = [parse_it_num(x) for x in re.findall(r"\b\d{1,4}[.,]\d{2}\b", m.group(1))]
+                nums = [n for n in nums if n is not None and 10.0 <= n <= 2000.0]
+                if nums:
+                    return nums[-1]
+            return None
+
         new_prodotti = []
-        for m_ym in (m1, m2, m3):
+        for m_ym in m_targets:
             code = f"BL-M-{m_ym}"
             val = find_mte_price(code)
             if val is not None:
@@ -503,50 +518,52 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
                 "prev": prev_prices.get(q_code, q_val),
             })
 
-        mc_code = f"BL-M-{cur_ym}"
         mc_val = find_mte_price(mc_code)
 
-        if len(new_prodotti) >= 1:
-            if old_url and old_url != used_url:
-                raw.setdefault("fonti", {})["gme_settimanale_prev"] = {
-                    "nome": old_nome,
-                    "url": old_url,
-                    "tipo": "ufficiale",
-                }
-            fw["settimana"] = w
-            fw["pubblicato"] = pub_date.isoformat()
-            fw["prodotti"] = new_prodotti
-            if mc_val is not None:
-                fw["mese_corrente"] = {
-                    "m": cur_ym,
-                    "v": mc_val,
-                    "code": mc_code,
-                    "settimana": w,
-                }
-            raw["forward"] = fw
-            wk_list = raw.get("settimane_gme")
-            if isinstance(wk_list, list):
-                mon_end_s = (pub_date - timedelta(days=pub_date.weekday() + 1)).isoformat()
-                mon_start_s = (pub_date - timedelta(days=pub_date.weekday() + 7)).isoformat()
-                bl_cur = find_mte_price(f"BL-{pub_date.isoformat()}")
-                if bl_cur is None:
-                    bl_cur = mc_val if mc_val is not None else (new_prodotti[0]["v"] if new_prodotti else None)
-                if bl_cur is not None and not any(isinstance(x, dict) and x.get("w") == w for x in wk_list):
-                    wk_list.append({"w": w, "dal": mon_start_s, "al": mon_end_s, "v": bl_cur})
-                    wk_list.sort(key=lambda x: x.get("w", 0))
-            mon_end = pub_date - timedelta(days=pub_date.weekday() + 1)
-            mon_start = mon_end - timedelta(days=6)
-            span = f"{mon_start.day} {MESI_SHORT[mon_start.month - 1]}–{mon_end.day} {MESI_SHORT[mon_end.month - 1]}"
-            raw.setdefault("fonti", {})["gme_settimanale"] = {
-                "nome": f"GME · Report settimanale MGP/MTE n. {w}/{pub_date.year} ({span})",
-                "url": used_url,
+        if not new_prodotti:
+            print(f"[weekly-skip] PDF valido ma 0 prodotti estratti: {used_url}")
+            continue
+
+        if old_url and old_url != used_url:
+            raw.setdefault("fonti", {})["gme_settimanale_prev"] = {
+                "nome": old_nome,
+                "url": old_url,
                 "tipo": "ufficiale",
             }
-            prev_prices = {p["code"]: p["v"] for p in new_prodotti}
-            cur_week = w
-            old_pub = pub_date.isoformat()
-            found_new = True
-            notes.append(f"Aggiornato report settimanale n. {w} ({pub_date.isoformat()}, {len(new_prodotti)} prodotti)")
+        fw["settimana"] = w
+        fw["pubblicato"] = pub_date.isoformat()
+        fw["prodotti"] = new_prodotti
+        if mc_val is not None:
+            fw["mese_corrente"] = {
+                "m": cur_ym,
+                "v": mc_val,
+                "code": mc_code,
+                "settimana": w,
+            }
+        raw["forward"] = fw
+
+        wk_list = raw.get("settimane_gme")
+        if isinstance(wk_list, list):
+            mon_end_s = (pub_date - timedelta(days=pub_date.weekday() + 1)).isoformat()
+            mon_start_s = (pub_date - timedelta(days=pub_date.weekday() + 7)).isoformat()
+            bl_cur = mc_val if mc_val is not None else new_prodotti[0]["v"]
+            if not any(isinstance(x, dict) and x.get("w") == w for x in wk_list):
+                wk_list.append({"w": w, "dal": mon_start_s, "al": mon_end_s, "v": bl_cur})
+                wk_list.sort(key=lambda x: x.get("w", 0))
+
+        mon_end = pub_date - timedelta(days=pub_date.weekday() + 1)
+        mon_start = mon_end - timedelta(days=6)
+        span = f"{mon_start.day} {MESI_SHORT[mon_start.month - 1]}–{mon_end.day} {MESI_SHORT[mon_end.month - 1]}"
+        raw.setdefault("fonti", {})["gme_settimanale"] = {
+            "nome": f"GME · Report settimanale MGP/MTE n. {w}/{pub_date.year} ({span})",
+            "url": used_url,
+            "tipo": "ufficiale",
+        }
+        prev_prices = {p["code"]: p["v"] for p in new_prodotti}
+        cur_week = w
+        old_pub = pub_date.isoformat()
+        found_new = True
+        notes.append(f"Aggiornato report settimanale n. {w} ({pub_date.isoformat()}, {len(new_prodotti)} prodotti)")
 
     if not found_new:
         msg = (
@@ -558,8 +575,6 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
 
     print(f"[weekly] {'; '.join(notes)}")
     return True, "; ".join(notes)
-
-
 # ---------------- 4. METEO REGIONALE + MILANO LIVE (OPEN-METEO) ----------------
 def fetch_open_meteo_batch(coords: list[tuple[float, float]], params: dict) -> list[dict] | None:
     lats = ",".join(f"{lat:.4f}" for lat, _ in coords)
@@ -980,4 +995,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
