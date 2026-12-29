@@ -382,7 +382,6 @@ def _discover_weekly_pdf_urls() -> list[tuple[date, int, str]]:
     discovered.sort(key=lambda x: (x[1], x[0]))
     return discovered
 
-
 def _weekly_candidate_urls(pub_d: date, w: int) -> list[str]:
     ds = pub_d.strftime("%Y%m%d")
     yy = pub_d.strftime("%y")
@@ -416,20 +415,21 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             if code:
                 prev_prices[code] = float(p["v"])
 
-    discovered = _discover_weekly_pdf_urls()
-
     # 1) Prova prima i link scoperti direttamente dalla pagina indice GME
     candidates_queue: list[tuple[date, int, str]] = [
         (pub_d, w, u)
-        for pub_d, w, u in discovered
+        for pub_d, w, u in _discover_weekly_pdf_urls()
         if (w > cur_week) or (w == cur_week and pub_d.isoformat() > old_pub)
     ]
 
-    # 2) Fallback deterministico sulle date/settimane attese
+    # 2) Fallback prioritario sulle settimane recenti (partendo dai lunedì più probabili)
     _, iso_w, _ = today.isocalendar()
-    candidate_weeks = sorted({w for w in range(max(1, cur_week), cur_week + 5)} | {max(1, iso_w - 1), iso_w})
+    priority_weeks = sorted({iso_w, max(1, iso_w - 1), cur_week + 1, cur_week + 2, cur_week + 3, cur_week}, reverse=True)
     seen_urls = {u for _, _, u in candidates_queue}
-    for w in candidate_weeks:
+    priority_queue: list[tuple[date, int, str]] = []
+    fallback_queue: list[tuple[date, int, str]] = []
+
+    for w in priority_weeks:
         for back in range(0, 28):
             cand_d = today - timedelta(days=back)
             if cand_d.isoformat() == old_pub and w == cur_week:
@@ -437,28 +437,13 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             for u in _weekly_candidate_urls(cand_d, w):
                 if u not in seen_urls:
                     seen_urls.add(u)
-                    candidates_queue.append((cand_d, w, u))
+                    entry = (cand_d, w, u)
+                    if cand_d.weekday() == 0 and w in (iso_w, max(1, iso_w - 1), cur_week + 1, cur_week + 2):
+                        priority_queue.append(entry)
+                    else:
+                        fallback_queue.append(entry)
 
-    test_u = "https://www.mercatoelettrico.org/Portals/0/Documents/it-IT/20261221MGPreportsettimanale51.pdf"
-    b51 = http_get(test_u, timeout=15)
-    print(
-        f"[weekly-dbg] cur_week={cur_week} old_pub={old_pub} discovered={len(discovered)} "
-        f"queue={len(candidates_queue)} b51={len(b51) if b51 else 0} "
-        f"is_pdf={bool(b51 and b51.startswith(b'%PDF'))}"
-    )
-
-    if b51 and b51.startswith(b"%PDF") and PdfReader:
-        try:
-            r51 = PdfReader(io.BytesIO(b51))
-            t51 = "\n".join((p.extract_text() or "") for p in r51.pages)
-            bl_codes = sorted(set(re.findall(r"\bBL-[A-Z0-9-]+\b", t51)))
-            sample = " | ".join(line.strip() for line in t51.splitlines() if "BL-" in line)[:400]
-            print(
-                f"[weekly-pdf51] pages={len(r51.pages)} chars={len(t51)} "
-                f"bl_codes={bl_codes[:20]} sample={sample!r}"
-            )
-        except Exception as exc:
-            print(f"[weekly-pdf51] err={exc!r}")
+    candidates_queue = priority_queue + fallback_queue
 
     found_new = False
     notes: list[str] = []
@@ -492,7 +477,6 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             nums = [parse_it_num(x) for x in re.findall(r"\d{1,4}[.,]\d{2}", m.group(1))]
             nums = [n for n in nums if n is not None and 10.0 <= n <= 2000.0]
             return nums[-1] if nums else None
-
         new_prodotti = []
         for m_ym in (m1, m2, m3):
             code = f"BL-M-{m_ym}"
@@ -540,6 +524,16 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
                     "settimana": w,
                 }
             raw["forward"] = fw
+            wk_list = raw.get("settimane_gme")
+            if isinstance(wk_list, list):
+                mon_end_s = (pub_date - timedelta(days=pub_date.weekday() + 1)).isoformat()
+                mon_start_s = (pub_date - timedelta(days=pub_date.weekday() + 7)).isoformat()
+                bl_cur = find_mte_price(f"BL-{pub_date.isoformat()}")
+                if bl_cur is None:
+                    bl_cur = mc_val if mc_val is not None else (new_prodotti[0]["v"] if new_prodotti else None)
+                if bl_cur is not None and not any(isinstance(x, dict) and x.get("w") == w for x in wk_list):
+                    wk_list.append({"w": w, "dal": mon_start_s, "al": mon_end_s, "v": bl_cur})
+                    wk_list.sort(key=lambda x: x.get("w", 0))
             mon_end = pub_date - timedelta(days=pub_date.weekday() + 1)
             mon_start = mon_end - timedelta(days=6)
             span = f"{mon_start.day} {MESI_SHORT[mon_start.month - 1]}–{mon_end.day} {MESI_SHORT[mon_end.month - 1]}"
@@ -850,6 +844,7 @@ def update_news(raw: dict, today: date) -> tuple[bool, str]:
     return True, "Nessuna nuova notizia rilevante nei feed RSS; mantenute le ultime disponibili."
 
 
+
 # ---------------- 6. OUTLOOK STALENESS CHECK & METEO AM ----------------
 def check_outlook_staleness(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, str]:
     outlook = raw.get("outlook") or {}
@@ -893,6 +888,7 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
     if not isinstance(weeks, list) or not weeks:
         return False, "meteo_am assente o vuoto; mantenuto dato esistente."
 
+    # Verifica che almeno una finestra copra la settimana corrente o futura
     valid_future = False
     latest_al = ""
     for w in weeks:
@@ -907,6 +903,7 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
             except ValueError:
                 pass
 
+    # Tentativo leggero di fetch testuale da meteoam.it (non bloccante)
     html_bytes = http_get("https://www.meteoam.it/it/previsioni-mensili", timeout=12)
     fetched_ok = False
     if html_bytes:
@@ -922,7 +919,6 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
 
     nota = f"Finestre AM valide (fino al {latest_al})" + ("; pagina AM raggiungibile." if fetched_ok else "; mantenuto testo verificato.")
     return True, nota
-
 
 # ---------------- MAIN ----------------
 def main() -> None:
