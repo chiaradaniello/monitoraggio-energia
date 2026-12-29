@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-29T16:18:53+01:00",
+  "aggiornato": "2026-12-29T16:36:16+01:00",
   "oggi": "2026-12-29",
   "mensile": [
     {
@@ -2454,11 +2454,11 @@
         "ok": true
       }
     },
-    "attuale_c": 8.2,
+    "attuale_c": 7.8,
     "max_oggi_c": 9,
     "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-29T16:18:53+01:00"
+    "aggiornato_meteo": "2026-12-29T16:36:16+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6246,7 +6246,7 @@
   },
   "avvisi": [],
   "controlli": {
-    "data": "2026-12-29T16:18:53+01:00",
+    "data": "2026-12-29T16:36:16+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -6266,7 +6266,7 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 8.2 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 7.8 °C."
       },
       {
         "c": "Notizie energia (RSS)",
@@ -6286,11 +6286,11 @@
       {
         "c": "Freschezza outlook stagionale (C3S/ECMWF)",
         "ok": true,
-        "nota": "Copernicus C3S aggiornato al bollettino del 2026-12-10; ECMWF/ilMeteo stagionale aggiornato (dicembre 2026); Copernicus C3S valido (2026-12-10, 19 gg fa); trimestri ECMWF/ilMeteo validi fino a 2027-06 (agg. dicembre 2026)."
+        "nota": "ECMWF/ilMeteo stagionale aggiornato (dicembre 2026); Copernicus C3S valido (2026-12-10, 19 gg fa); trimestri ECMWF/ilMeteo validi fino a 2027-06 (agg. dicembre 2026)."
       }
     ]
   },
-  "aggiornato_completo": "2026-12-29T16:18:53+01:00",
+  "aggiornato_completo": "2026-12-29T16:36:16+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
