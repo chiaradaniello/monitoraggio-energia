@@ -382,7 +382,6 @@ def _discover_weekly_pdf_urls() -> list[tuple[date, int, str]]:
     discovered.sort(key=lambda x: (x[1], x[0]))
     return discovered
 
-
 def _weekly_candidate_urls(pub_d: date, w: int) -> list[str]:
     ds = pub_d.strftime("%Y%m%d")
     yy = pub_d.strftime("%y")
@@ -480,12 +479,15 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         if not txt:
             continue
 
+        # Normalizza spazi multipli per gestire tabelle PDF con colonne separate
+        norm_txt = re.sub(r"[ \t]+", " ", txt)
+
         def find_mte_price(code: str) -> float | None:
             for pat in (
                 re.escape(code) + r"([^\n]{0,220})",
-                re.escape(code) + r"(.{0,400})",
+                re.escape(code) + r"(.{0,420})",
             ):
-                m = re.search(pat, txt, re.IGNORECASE | re.DOTALL)
+                m = re.search(pat, norm_txt, re.IGNORECASE | re.DOTALL)
                 if not m:
                     continue
                 nums = [parse_it_num(x) for x in re.findall(r"(?<!\d)\d{1,4}[.,]\d{2}(?!\d)", m.group(1))]
@@ -494,11 +496,54 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
                     return nums[-1]
             return None
 
+        def extract_table_fallback(codes_order: list[str]) -> dict[str, float]:
+            """Fallback per tabelle GME in cui i codici BL-* compaiono in blocco e i valori sono in una sezione/colonna vicina."""
+            found: dict[str, float] = {}
+            anchor = re.search(r"BL-M-\d{4}-\d{2}", norm_txt)
+            if not anchor:
+                return found
+            window = norm_txt[max(0, anchor.start() - 200): anchor.end() + 2600]
+            nums = [
+                parse_it_num(x)
+                for x in re.findall(r"(?<!\d)\d{1,4}[.,]\d{2}(?!\d)", window)
+            ]
+            valid_nums = [n for n in nums if n is not None and 10.0 <= n <= 2000.0]
+            present_codes = [c for c in codes_order if re.search(re.escape(c), window, re.IGNORECASE)]
+            if present_codes and len(valid_nums) >= len(present_codes):
+                # Prende l'ultima sequenza di lunghezza pari a present_codes (tipicamente prezzo medio/settlement)
+                tail = valid_nums[-len(present_codes):]
+                for c, v in zip(present_codes, tail):
+                    found[c] = v
+            return found
+
         new_prodotti = []
+        extracted: dict[str, float] = {}
+
         for m_ym in m_targets:
             code = f"BL-M-{m_ym}"
             val = find_mte_price(code)
             if val is not None:
+                extracted[code] = val
+
+        q_val = find_mte_price(q_code)
+        if q_val is not None:
+            extracted[q_code] = q_val
+
+        mc_val = find_mte_price(mc_code)
+
+        if not extracted:
+            order = [f"BL-M-{m_ym}" for m_ym in m_targets] + [
+                f"BL-Q-{qy:04d}-01",
+                f"BL-Q-{qy:04d}-02",
+                f"BL-Q-{qy:04d}-03",
+                f"BL-Q-{qy:04d}-04",
+            ]
+            extracted = extract_table_fallback(order)
+
+        for m_ym in m_targets:
+            code = f"BL-M-{m_ym}"
+            if code in extracted:
+                val = extracted[code]
                 yy, mm = map(int, m_ym.split("-"))
                 new_prodotti.append({
                     "p": f"{MESI_IT[mm - 1]} {yy}",
@@ -509,18 +554,16 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
                     "prev": prev_prices.get(code, val),
                 })
 
-        q_val = find_mte_price(q_code)
-        if q_val is not None:
+        if q_code in extracted:
+            val = extracted[q_code]
             new_prodotti.append({
                 "p": f"Q{q_num} {qy}",
                 "k": "Q",
                 "mesi": q_months,
                 "code": q_code,
-                "v": q_val,
-                "prev": prev_prices.get(q_code, q_val),
+                "v": val,
+                "prev": prev_prices.get(q_code, val),
             })
-
-        mc_val = find_mte_price(mc_code)
 
         if not new_prodotti:
             print(f"[weekly-skip] PDF valido ma 0 prodotti estratti: {used_url}")
@@ -585,8 +628,6 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
 
     print(f"[weekly] {'; '.join(notes)}")
     return True, "; ".join(notes)
-
-
 # ---------------- 4. METEO REGIONALE + MILANO LIVE (OPEN-METEO) ----------------
 def fetch_open_meteo_batch(coords: list[tuple[float, float]], params: dict) -> list[dict] | None:
     lats = ",".join(f"{lat:.4f}" for lat, _ in coords)
