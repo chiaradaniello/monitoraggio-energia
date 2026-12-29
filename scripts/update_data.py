@@ -28,6 +28,11 @@ try:
 except ImportError:
     PdfReader = None  # type: ignore[assignment]
 
+try:
+    import pdfplumber
+except ImportError:
+    pdfplumber = None  # type: ignore[assignment]
+
 DATA_PATH = Path("data.json")
 UA = "Mozilla/5.0 (compatible; MonitoraggioEnergiaBot/2.1; +https://github.com)"
 
@@ -344,6 +349,41 @@ def update_gme_monthly(raw: dict, today: date) -> tuple[bool, str, list[str]]:
 
 # ---------------- 3. GME SETTIMANALE (FORWARD MTE) ----------------
 
+def _extract_mte_prices_pdfplumber(pdf_bytes: bytes) -> dict[str, float]:
+    """Estrae i Prezzi di controllo (€/MWh) dalla tabella MTE usando pdfplumber se disponibile."""
+    if not pdfplumber or not pdf_bytes:
+        return {}
+    prices: dict[str, float] = {}
+    code_re = re.compile(r"\b(BL-(?:M-\d{4}-\d{2}|Q-\d{4}-\d{2}|Y-\d{4}))\b", re.IGNORECASE)
+    try:
+        with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+            for page in pdf.pages:
+                tables = page.extract_tables() or []
+                for tbl in tables:
+                    for row in tbl:
+                        if not row:
+                            continue
+                        cells = [re.sub(r"\s+", " ", (c or "")).strip() for c in row]
+                        row_txt = " ".join(cells)
+                        m = code_re.search(row_txt)
+                        if not m:
+                            continue
+                        code = m.group(1).upper()
+                        if code in prices:
+                            continue
+                        for c in cells:
+                            if "%" in c:
+                                continue
+                            if re.fullmatch(r"\d{1,3}(?:,\d{2})", c) or re.fullmatch(r"\d{1,3}(?:\.\d{2})", c):
+                                val = parse_it_num(c)
+                                if val is not None and 30.0 <= val <= 500.0:
+                                    prices[code] = val
+                                    break
+    except Exception:
+        return {}
+    return prices
+
+
 REPORTS_INDEX_URLS = [
     "https://www.mercatoelettrico.org/it-it/Home/Esiti/Elettricita/MGP/Statistiche/Rapporti",
     "https://www.mercatoelettrico.org/Home/Esiti/Elettricita/MGP/Statistiche/Rapporti",
@@ -574,7 +614,9 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         if not txt:
             continue
 
-        extracted = parse_mte_row_prices(txt)
+        extracted = _extract_mte_prices_pdfplumber(pdf_bytes)
+        if not extracted:
+            extracted = parse_mte_row_prices(txt)
         new_prodotti = []
 
         for m_ym in m_targets:
@@ -669,8 +711,20 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         print(f"[weekly] {msg}")
         return False, msg
 
-    print(f"[weekly] {'; '.join(notes)}")
-    return True, "; ".join(notes)
+    bad_after = [
+        p.get("code")
+        for p in (raw.get("forward", {}).get("prodotti") or [])
+        if isinstance(p, dict)
+        and isinstance(p.get("v"), (int, float))
+        and not (30.0 <= float(p["v"]) <= 500.0)
+    ]
+    summary = "; ".join(notes)
+    if bad_after:
+        msg = f"{summary} (ATTENZIONE: valori fuori scala su {', '.join(str(x) for x in bad_after)})"
+        print(f"[weekly] {msg}")
+        return False, msg
+    print(f"[weekly] {summary}")
+    return True, summary
 
 
 # ---------------- 4. METEO REGIONALE + MILANO LIVE (OPEN-METEO) ----------------
