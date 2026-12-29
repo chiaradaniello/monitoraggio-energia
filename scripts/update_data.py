@@ -382,7 +382,6 @@ def _discover_weekly_pdf_urls() -> list[tuple[date, int, str]]:
     discovered.sort(key=lambda x: (x[1], x[0]))
     return discovered
 
-
 def _weekly_candidate_urls(pub_d: date, w: int) -> list[str]:
     ds = pub_d.strftime("%Y%m%d")
     yy = pub_d.strftime("%y")
@@ -423,9 +422,23 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
     def add_candidate(pub_d: date, w: int, u: str) -> None:
         if u in seen_urls:
             return
+        has_bad_prices = any(
+            isinstance(p, dict)
+            and isinstance(p.get("v"), (int, float))
+            and not (30.0 <= float(p["v"]) <= 500.0)
+            for p in (fw.get("prodotti") or [])
+        )
+        has_bad_wk = any(
+            isinstance(x, dict)
+            and x.get("w") == w
+            and isinstance(x.get("v"), (int, float))
+            and not (30.0 <= float(x["v"]) <= 500.0)
+            for x in (raw.get("settimane_gme") or [])
+        )
+        repair_cur = (w == cur_week and (has_bad_prices or has_bad_wk))
         if w < cur_week:
             return
-        if w == cur_week and old_pub and pub_d.isoformat() <= old_pub:
+        if w == cur_week and old_pub and pub_d.isoformat() <= old_pub and not repair_cur:
             return
         seen_urls.add(u)
         candidates_queue.append((pub_d, w, u))
@@ -477,6 +490,7 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         prices: dict[str, float] = {}
         lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in txt.splitlines() if ln.strip()]
         code_re = re.compile(r"\b(BL-(?:M-\d{4}-\d{2}|Q-\d{4}-\d{2}|Y-\d{4}))\b", re.IGNORECASE)
+        num_re = re.compile(r"(?<!\d)(\d{1,3}(?:[.,]\d{2}))(?!\d)")
 
         for i, ln in enumerate(lines):
             m = code_re.search(ln)
@@ -503,9 +517,23 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         return prices
 
     for pub_date, w, used_url in candidates_queue:
+        has_bad_prices = any(
+            isinstance(p, dict)
+            and isinstance(p.get("v"), (int, float))
+            and not (30.0 <= float(p["v"]) <= 500.0)
+            for p in (fw.get("prodotti") or [])
+        )
+        has_bad_wk = any(
+            isinstance(x, dict)
+            and x.get("w") == w
+            and isinstance(x.get("v"), (int, float))
+            and not (30.0 <= float(x["v"]) <= 500.0)
+            for x in (raw.get("settimane_gme") or [])
+        )
+        repair_cur = (w == cur_week and (has_bad_prices or has_bad_wk))
         if w < cur_week:
             continue
-        if w == cur_week and old_pub and pub_date.isoformat() <= old_pub:
+        if w == cur_week and old_pub and pub_date.isoformat() <= old_pub and not repair_cur:
             continue
         wk_key = (w, pub_date.isoformat())
         if wk_key in processed_weeks:
@@ -612,8 +640,6 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
 
     print(f"[weekly] {'; '.join(notes)}")
     return True, "; ".join(notes)
-
-
 # ---------------- 4. METEO REGIONALE + MILANO LIVE (OPEN-METEO) ----------------
 def fetch_open_meteo_batch(coords: list[tuple[float, float]], params: dict) -> list[dict] | None:
     lats = ",".join(f"{lat:.4f}" for lat, _ in coords)
@@ -898,6 +924,7 @@ def update_news(raw: dict, today: date) -> tuple[bool, str]:
     return True, "Nessuna nuova notizia rilevante nei feed RSS; mantenute le ultime disponibili."
 
 
+
 # ---------------- 6. OUTLOOK STALENESS CHECK & METEO AM ----------------
 def check_outlook_staleness(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, str]:
     outlook = raw.get("outlook") or {}
@@ -941,6 +968,7 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
     if not isinstance(weeks, list) or not weeks:
         return False, "meteo_am assente o vuoto; mantenuto dato esistente."
 
+    # Verifica che almeno una finestra copra la settimana corrente o futura
     valid_future = False
     latest_al = ""
     for w in weeks:
@@ -955,6 +983,7 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
             except ValueError:
                 pass
 
+    # Tentativo leggero di fetch testuale da meteoam.it (non bloccante)
     html_bytes = http_get("https://www.meteoam.it/it/previsioni-mensili", timeout=12)
     fetched_ok = False
     if html_bytes:
@@ -970,7 +999,6 @@ def update_meteo_am(raw: dict, today: date, avvisi: list[str]) -> tuple[bool, st
 
     nota = f"Finestre AM valide (fino al {latest_al})" + ("; pagina AM raggiungibile." if fetched_ok else "; mantenuto testo verificato.")
     return True, nota
-
 
 # ---------------- MAIN ----------------
 def main() -> None:
