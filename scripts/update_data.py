@@ -456,6 +456,9 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             for u in _weekly_candidate_urls(cand_d, w):
                 add_candidate(cand_d, w, u)
 
+    # Ordina in modo crescente per (settimana, data) così l'ultimo aggiornamento che resta è la settimana più recente
+    candidates_queue.sort(key=lambda item: (item[1], item[0], 0 if "www.mercatoelettrico.org" in item[2] else 1))
+
     cur_ym = today.strftime("%Y-%m")
     m_targets = [add_months(cur_ym, 1), add_months(cur_ym, 2), add_months(cur_ym, 3)]
     q_start = add_months(cur_ym, 4)
@@ -469,8 +472,17 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
     notes: list[str] = []
     tried_count = 0
     logged_skip_sample = False
+    processed_weeks: set[tuple[int, str]] = set()
 
     for pub_date, w, used_url in candidates_queue:
+        if w < cur_week:
+            continue
+        if w == cur_week and old_pub and pub_date.isoformat() <= old_pub:
+            continue
+        wk_key = (w, pub_date.isoformat())
+        if wk_key in processed_weeks:
+            continue
+
         tried_count += 1
         pdf_bytes = http_get(used_url, timeout=10)
         if not (pdf_bytes and pdf_bytes.startswith(b"%PDF")):
@@ -480,7 +492,6 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         if not txt:
             continue
 
-        # Normalizza spazi multipli per gestire tabelle PDF con colonne separate
         norm_txt = re.sub(r"[ \t]+", " ", txt)
 
         def find_mte_price(code: str) -> float | None:
@@ -582,6 +593,8 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
                 print(f"[weekly-sample] {snippet!r}")
             continue
 
+        processed_weeks.add(wk_key)
+
         if old_url and old_url != used_url:
             raw.setdefault("fonti", {})["gme_settimanale_prev"] = {
                 "nome": old_nome,
@@ -600,14 +613,17 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             }
         raw["forward"] = fw
 
-        wk_list = raw.get("settimane_gme")
+        wk_list = raw.setdefault("settimane_gme", [])
         if isinstance(wk_list, list):
             mon_end_s = (pub_date - timedelta(days=pub_date.weekday() + 1)).isoformat()
             mon_start_s = (pub_date - timedelta(days=pub_date.weekday() + 7)).isoformat()
             bl_cur = mc_val if mc_val is not None else new_prodotti[0]["v"]
-            if not any(isinstance(x, dict) and x.get("w") == w for x in wk_list):
-                wk_list.append({"w": w, "dal": mon_start_s, "al": mon_end_s, "v": bl_cur})
+            if 20.0 <= bl_cur <= 600.0:
+                entry = {"w": w, "dal": mon_start_s, "al": mon_end_s, "v": bl_cur}
+                wk_list = [x for x in wk_list if not (isinstance(x, dict) and x.get("w") == w)]
+                wk_list.append(entry)
                 wk_list.sort(key=lambda x: x.get("w", 0))
+                raw["settimane_gme"] = wk_list
 
         mon_end = pub_date - timedelta(days=pub_date.weekday() + 1)
         mon_start = mon_end - timedelta(days=6)
@@ -617,6 +633,8 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
             "url": used_url,
             "tipo": "ufficiale",
         }
+        old_url = used_url
+        old_nome = raw["fonti"]["gme_settimanale"]["nome"]
         prev_prices = {p["code"]: p["v"] for p in new_prodotti}
         cur_week = w
         old_pub = pub_date.isoformat()
