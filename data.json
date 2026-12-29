@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-29T11:04:42+01:00",
+  "aggiornato": "2026-12-29T11:32:49+01:00",
   "oggi": "2026-12-29",
   "mensile": [
     {
@@ -1028,16 +1028,16 @@
     {
       "data": "2026-12-29",
       "fonte": "QualEnergia",
-      "titolo": "INFODATA ENERGIA",
-      "testo": "SOMMARIO Rinnovabili elettriche: dati giornalieri, settimanali, mensili Prezzo unico nazionale (PUN) ed esteri Prezzi petrolio e gas Prezzi CO2 e certificati bianchi Potenza rinnovabile elettrica Mercato fotovoltaico ed eolico globale Consumi gas naturale Italia Dati...",
-      "url": "https://www.qualenergia.it/pro/documenti/quota-rinnovabili-4-9-21-31-pun-5-9-21-e-mwh-11309-petrolio-wti-b-6929-co2-3-9-21-e-ton-6133/"
+      "titolo": "Fer T, il testo: come funzioneranno le aste per il calore rinnovabile",
+      "testo": "A dividere in due le aste per il calore rinnovabile sarà la temperatura. Una gara per chi produce fino a 400 °C compresi, l’altra per chi supera questa soglia. È quanto prevede il testo del Fer T che QualEnergia.it ha potuto visionare (pdf in basso), dopo che il Mase ne ha...",
+      "url": "https://www.qualenergia.it/pro/articoli-pro/fer-t-testo-come-funzioneranno-aste-per-calore-rinnovabile/"
     },
     {
       "data": "2026-12-29",
       "fonte": "QualEnergia",
-      "titolo": "BANDI E APPALTI",
-      "testo": "Sommario BANDI E APPALTI DEL GIORNO I nuovi bandi e finanziamenti locali, regionali e nazionali e gare d’appalto per fornitura di beni e servizi su energia, edilizia, rinnovabili, efficienza energetica, mobilità sostenibile. Il giorno 23 dicembre pubblicati 4 bandi (Friuli,...",
-      "url": "https://www.qualenergia.it/pro/documenti/archivio-bandi/"
+      "titolo": "INFODATA ENERGIA",
+      "testo": "SOMMARIO Rinnovabili elettriche: dati giornalieri, settimanali, mensili Prezzo unico nazionale (PUN) ed esteri Prezzi petrolio e gas Prezzi CO2 e certificati bianchi Potenza rinnovabile elettrica Mercato fotovoltaico ed eolico globale Consumi gas naturale Italia Dati...",
+      "url": "https://www.qualenergia.it/pro/documenti/quota-rinnovabili-4-9-21-31-pun-5-9-21-e-mwh-11309-petrolio-wti-b-6929-co2-3-9-21-e-ton-6133/"
     }
   ],
   "fonti": {
@@ -1102,7 +1102,7 @@
           ],
           [
             0,
-            8
+            7
           ],
           [
             2,
@@ -1170,7 +1170,7 @@
           ],
           [
             0,
-            7
+            6
           ],
           [
             1,
@@ -1304,7 +1304,7 @@
           ],
           [
             4,
-            5
+            6
           ],
           [
             2,
@@ -1375,7 +1375,7 @@
           ],
           [
             2,
-            4
+            5
           ],
           [
             2,
@@ -1439,7 +1439,7 @@
           ],
           [
             5,
-            8
+            7
           ],
           [
             5,
@@ -1573,11 +1573,11 @@
           ],
           [
             4,
-            5
+            6
           ],
           [
             2,
-            9
+            12
           ],
           [
             0,
@@ -1643,7 +1643,7 @@
             11
           ],
           [
-            10,
+            9,
             15
           ],
           [
@@ -2436,11 +2436,11 @@
         "ok": true
       }
     },
-    "attuale_c": 4.4,
+    "attuale_c": 5.4,
     "max_oggi_c": 9,
     "min_oggi_c": 0,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-29T11:04:42+01:00"
+    "aggiornato_meteo": "2026-12-29T11:32:49+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6230,7 +6230,7 @@
     "Outlook stagionale datato: Copernicus C3S fermo al 2026-11-10 (49 gg fa); ECMWF/ilMeteo stagionale letto il 2026-11-11 (48 gg fa). Verifica manuale consigliata."
   ],
   "controlli": {
-    "data": "2026-12-29T11:04:42+01:00",
+    "data": "2026-12-29T11:32:49+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
@@ -6250,7 +6250,7 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 4.4 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 28); Milano attuale 5.4 °C."
       },
       {
         "c": "Notizie energia (RSS)",
@@ -6274,7 +6274,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-29T11:04:42+01:00",
+  "aggiornato_completo": "2026-12-29T11:32:49+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
