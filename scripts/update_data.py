@@ -447,6 +447,19 @@ def update_gme_weekly(raw: dict, today: date) -> tuple[bool, str]:
         f"is_pdf={bool(b51 and b51.startswith(b'%PDF'))}"
     )
 
+    if b51 and b51.startswith(b"%PDF") and PdfReader:
+        try:
+            r51 = PdfReader(io.BytesIO(b51))
+            t51 = "\n".join((p.extract_text() or "") for p in r51.pages)
+            bl_codes = sorted(set(re.findall(r"\bBL-[A-Z0-9-]+\b", t51)))
+            sample = " | ".join(line.strip() for line in t51.splitlines() if "BL-" in line)[:400]
+            print(
+                f"[weekly-pdf51] pages={len(r51.pages)} chars={len(t51)} "
+                f"bl_codes={bl_codes[:20]} sample={sample!r}"
+            )
+        except Exception as exc:
+            print(f"[weekly-pdf51] err={exc!r}")
+
     found_new = False
     notes: list[str] = []
     tried_count = 0
