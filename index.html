@@ -809,7 +809,7 @@ table.calc tr.key td b{font-weight:700}
         <p class="small muted">Ogni valore apre il report giornaliero GME di quel giorno: prima tabella "PUN Index GME", colonna Media, riga Baseload.</p>
         <div class="tbl-wrap"><table class="audit" id="reg-d"></table></div>
         <h3 id="reg-temp">Temperature: stazioni e pagine</h3>
-        <p class="small muted">Stessa stazione nei due anni. Archivio: tabella del mese; dove la tabella si ferma prima, i giorni sono letti dalle pagine giornaliere (numeri cliccabili). Le previsioni sono state lette il 24 settembre: la pagina si aggiorna ogni giorno.</p>
+        <p class="small muted">Stessa stazione nei due anni. Archivio: tabella del mese; dove la tabella si ferma prima, i giorni sono letti dalle pagine giornaliere (numeri cliccabili). Le previsioni si aggiornano automaticamente a ogni giro giornaliero.</p>
         <div class="tbl-wrap"><table class="audit" id="reg-t"></table></div>
         <h3 id="reg-tmm">Temperature mese per mese: stazioni e pagine</h3>
         <p class="small muted">Massima media del mese, ultimo anno / anno prima (°C). Ogni numero apre la pagina d'archivio ilMeteo del mese: riga "Medie e totali mensili", colonna T max. Settembre 2025 è la media della tabella giornaliera.</p>
@@ -889,7 +889,7 @@ const WHERE_M=m=>'sezione "Mercato del Giorno Prima – '+cap(mLong(m))+'", prim
 const WHERE_MTE=code=>'sezione "Mercati Elettrici – Altri Mercati", tabella MTE, riga '+code+', colonna "Prezzo di controllo (€/MWh)"';
 const WHERE_D='prima tabella "PUN Index GME", colonna Media, riga Baseload';
 const badge=t=>t==='ufficiale'?'<span class="sb uff">Ufficiale</span>':(t==='aggregatore'?'<span class="sb agg">Aggregatore</span>':'<span class="sb ela">Elaborazione</span>');
-const srcL=k=>{const s=S[k];return badge(s.tipo)+'<a href="'+s.url+'" target="_blank" rel="noopener">'+s.nome+'</a>';};
+const srcL=k=>{const s=S[k];if(!s)return '';return badge(s.tipo)+(s.url?'<a href="'+s.url+'" target="_blank" rel="noopener">'+s.nome+'</a>':'<span>'+s.nome+'</span>');};
 const rel=(k,t)=>'<span class="rel '+k+'">'+t+'</span>';
 
 /* price model */
@@ -1896,9 +1896,9 @@ document.getElementById('meth').innerHTML=METH.map(m=>'<li>'+m+'</li>').join('')
   document.getElementById('reg-t').innerHTML='<thead><tr><th>Regione</th><th>Stazione</th><th>'+cap(MLN)+' '+YC+' misurato</th><th>'+cap(MLN)+' '+YL+'</th><th>Previsione 7 giorni</th><th>Previsione 8–14 giorni</th></tr></thead><tbody>'+
     ORDER.map(id=>{const r=byR[id],c=TA[id];
       if(!r.ok||!c)return '<tr><td><b>'+r.n+'</b></td><td>'+r.st+'</td><td colspan="4" class="muted">escluso dal confronto: '+r.why+'</td></tr>';
-      const g=GD[id]||[],first=g.length?g[0]:null;
+      const g=(GD[id]||[]).map(x=>{if(typeof x==='number')return x;const ds=x&&typeof x==='object'?String(x.d||''):String(x||'');return ds.startsWith(MON+'-')?+ds.slice(8):(+ds||null);}).filter(n=>n>=1&&n<=31),first=g.length?Math.min(...g):null;
       const days=g.length?' · giorni '+g.map(d=>'<a href="'+IL+encodeURIComponent(c)+'/'+ym+'/'+mn+'/'+d+'" target="_blank" rel="noopener">'+d+'</a>').join(' '):'';
-      return '<tr><td><b>'+r.n+'</b></td><td>'+r.st+'</td><td><a href="'+IL+encodeURIComponent(c)+'/'+ym+'/'+mn+'" target="_blank" rel="noopener">archivio '+c+', '+MLN+' '+ym+' ↗</a>'+(first?' (tabella fino al '+(first-1)+')':'')+days+'</td><td><a href="'+IL+encodeURIComponent(c)+'/'+(+ym-1)+'/'+mn+'" target="_blank" rel="noopener">archivio '+c+', '+MLN+' '+(+ym-1)+' ↗</a></td><td><a href="https://www.ilmeteo.it/meteo/'+encodeURIComponent(r.fp)+'/15-giorni" target="_blank" rel="noopener">'+r.fp+', 15 giorni ↗</a></td><td><a href="https://www.ilmeteo.it/meteo/'+encodeURIComponent(r.fp)+'/lungo-termine" target="_blank" rel="noopener">'+r.fp+', lungo termine ↗</a></td></tr>';}).join('')+'</tbody>';
+      return '<tr><td><b>'+r.n+'</b></td><td>'+r.st+'</td><td><a href="'+IL+encodeURIComponent(c)+'/'+ym+'/'+mn+'" target="_blank" rel="noopener">archivio '+c+', '+MLN+' '+ym+' ↗</a>'+(first>1?' (tabella fino al '+(first-1)+')':'')+days+'</td><td><a href="'+IL+encodeURIComponent(c)+'/'+(+ym-1)+'/'+mn+'" target="_blank" rel="noopener">archivio '+c+', '+MLN+' '+(+ym-1)+' ↗</a></td><td><a href="https://www.ilmeteo.it/meteo/'+encodeURIComponent(r.fp)+'/15-giorni" target="_blank" rel="noopener">'+r.fp+', 15 giorni ↗</a></td><td><a href="https://www.ilmeteo.it/meteo/'+encodeURIComponent(r.fp)+'/lungo-termine" target="_blank" rel="noopener">'+r.fp+', lungo termine ↗</a></td></tr>';}).join('')+'</tbody>';
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#reg"]');if(a)document.getElementById('fonti').open=true;});
 })();
 
