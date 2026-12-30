@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-30T09:15:16+01:00",
+  "aggiornato": "2026-12-30T15:25:24+01:00",
   "oggi": "2026-12-30",
   "mensile": [
     {
@@ -443,10 +443,10 @@
     }
   ],
   "domani": {
-    "d": "2026-12-30",
-    "v": 190.18,
-    "peak": 195.74,
-    "offpeak": 184.63
+    "d": "2026-12-31",
+    "v": 168.21,
+    "peak": 174.09,
+    "offpeak": 162.32
   },
   "giornaliero_ly": [
     {
@@ -1037,30 +1037,30 @@
     {
       "data": "2026-12-30",
       "fonte": "ANSA",
-      "titolo": "Petrolio in calo, Wti a 78,01 dollari al barile, -1,17%",
-      "testo": "In ribasso anche il brent a 88,15 dollari",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/30/petrolio-in-calo-wti-a-7801-dollari-al-barile-117_979af3d4-7e7a-4a6b-abfe-295151a0eef9.html"
+      "titolo": "Cala la bolletta della luce, -7,6% nel primo trimestre 2027 per vulnerabili",
+      "testo": "'In calo i prezzi per l'acquisto delle materie prime energetiche'",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/30/cala-la-bolletta-della-luce-76-nel-primo-trimestre-2027-per-vulnerabili_9ffac15e-ea34-4ddd-832f-f0c16bee5e4c.html"
     },
     {
       "data": "2026-12-30",
       "fonte": "ANSA",
-      "titolo": "Il prezzo del gas viaggia in calo a 63 euro al megawattora",
-      "testo": "Ad Amsterdam i contratti Ttf cedono l'1,27 per cento",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/30/il-prezzo-del-gas-viaggia-in-calo-a-63-euro-al-megawattora_9c6d1c61-5792-4ffc-b2df-0970ef2f836b.html"
+      "titolo": "Borsa: l'Europa resta cauta in attesa di Wall Street, giù il petrolio",
+      "testo": "Focus sui verbali della Fed, in saliscendi il prezzo del gas",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/30/borsa-leuropa-resta-cauta-in-attesa-di-wall-street-giu-il-petrolio_f874b947-2970-404a-9946-2ef1c84b4184.html"
     },
     {
       "data": "2026-12-30",
-      "fonte": "QualEnergia",
-      "titolo": "INFODATA ENERGIA",
-      "testo": "SOMMARIO Rinnovabili elettriche: dati giornalieri, settimanali, mensili Prezzo unico nazionale (PUN) ed esteri Prezzi petrolio e gas Prezzi CO2 e certificati bianchi Potenza rinnovabile elettrica Mercato fotovoltaico ed eolico globale Consumi gas naturale Italia Dati...",
-      "url": "https://www.qualenergia.it/pro/documenti/quota-rinnovabili-4-9-21-31-pun-5-9-21-e-mwh-11309-petrolio-wti-b-6929-co2-3-9-21-e-ton-6133/"
+      "fonte": "ANSA",
+      "titolo": "Il petrolio cala ancora, il Wti è sotto i 77 dollari",
+      "testo": "Anche il Brent è in ribasso e viaggia a 87 dollari",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/30/il-petrolio-cala-ancora-il-wti-e-sotto-i-77-dollari_d759196e-27bf-4ed2-9058-bf37a1b649e3.html"
     },
     {
       "data": "2026-12-30",
-      "fonte": "QualEnergia",
-      "titolo": "BANDI E APPALTI",
-      "testo": "Sommario BANDI E APPALTI DEL GIORNO I nuovi bandi e finanziamenti locali, regionali e nazionali e gare d’appalto per fornitura di beni e servizi su energia, edilizia, rinnovabili, efficienza energetica, mobilità sostenibile. Il giorno 29 dicembre pubblicati 5 bandi (Prov....",
-      "url": "https://www.qualenergia.it/pro/documenti/archivio-bandi/"
+      "fonte": "ANSA",
+      "titolo": "Borsa: l'Europa si muove cauta, guarda a verbali Fed e a quadro geopolitico",
+      "testo": "Giù il petrolio, in recupero il gas, debole l'euro. Lo spread a 108 punti",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/30/borsa-leuropa-si-muove-cauta-guarda-a-verbali-fed-e-a-quadro-geopolitico_a61aae88-7db7-4726-aabc-e63149df72f8.html"
     }
   ],
   "fonti": {
@@ -1124,28 +1124,28 @@
             6
           ],
           [
-            1,
+            2,
             8
           ],
           [
             0,
-            2
+            3
           ],
           [
             2,
-            7
+            8
           ],
           [
-            -2,
+            -3,
             3
           ],
           [
             -4,
-            0
+            2
           ],
           [
-            -1,
-            6
+            0,
+            7
           ]
         ],
         "ly": [
@@ -1189,19 +1189,19 @@
         "fc": [
           [
             0,
-            7
-          ],
-          [
-            1,
-            7
-          ],
-          [
-            -1,
-            9
+            6
           ],
           [
             0,
             7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            -1,
+            6
           ],
           [
             -1,
@@ -1209,11 +1209,11 @@
           ],
           [
             -3,
-            5
+            7
           ],
           [
-            -3,
-            5
+            0,
+            7
           ]
         ],
         "ly": [
@@ -1255,15 +1255,15 @@
         "fp": "Genova",
         "fc": [
           [
-            13,
-            15
+            12,
+            14
           ],
           [
             7,
             14
           ],
           [
-            7,
+            5,
             13
           ],
           [
@@ -1271,16 +1271,16 @@
             13
           ],
           [
-            9,
-            12
+            8,
+            11
           ],
           [
             7,
             11
           ],
           [
-            6,
-            10
+            7,
+            11
           ]
         ],
         "ly": [
@@ -1323,31 +1323,31 @@
         "fc": [
           [
             4,
-            7
+            6
           ],
           [
-            2,
+            3,
             8
           ],
           [
             0,
-            8
+            7
           ],
           [
             1,
             6
           ],
           [
-            2,
-            9
+            4,
+            10
           ],
           [
-            -3,
+            -1,
+            11
+          ],
+          [
+            -1,
             6
-          ],
-          [
-            -4,
-            3
           ]
         ],
         "ly": [
@@ -1393,28 +1393,28 @@
             3
           ],
           [
-            1,
+            2,
             6
           ],
           [
-            0,
+            -1,
             6
           ],
           [
-            3,
-            6
+            2,
+            5
           ],
           [
-            0,
+            2,
             7
+          ],
+          [
+            -1,
+            6
           ],
           [
             -2,
             4
-          ],
-          [
-            -4,
-            3
           ]
         ],
         "ly": [
@@ -1458,30 +1458,30 @@
         "fc": [
           [
             5,
-            8
+            7
           ],
           [
             6,
             9
           ],
           [
-            4,
+            3,
+            8
+          ],
+          [
+            5,
             8
           ],
           [
             4,
-            7
+            8
           ],
           [
-            2,
-            7
+            0,
+            9
           ],
           [
-            -1,
-            7
-          ],
-          [
-            -3,
+            -2,
             4
           ]
         ],
@@ -1525,10 +1525,10 @@
         "fc": [
           [
             9,
-            11
+            10
           ],
           [
-            9,
+            10,
             13
           ],
           [
@@ -1536,19 +1536,19 @@
             11
           ],
           [
-            9,
+            8,
             13
           ],
           [
-            2,
+            5,
+            8
+          ],
+          [
+            1,
             9
           ],
           [
             0,
-            8
-          ],
-          [
-            -1,
             8
           ]
         ],
@@ -1592,14 +1592,14 @@
         "fc": [
           [
             2,
-            6
+            5
           ],
           [
-            4,
+            3,
             12
           ],
           [
-            1,
+            -1,
             14
           ],
           [
@@ -1607,16 +1607,16 @@
             13
           ],
           [
-            0,
-            5
+            1,
+            6
+          ],
+          [
+            -2,
+            9
           ],
           [
             -3,
-            7
-          ],
-          [
-            -5,
-            4
+            5
           ]
         ],
         "ly": [
@@ -1670,20 +1670,20 @@
             13
           ],
           [
-            9,
+            10,
             14
           ],
           [
-            1,
-            12
+            3,
+            11
           ],
           [
-            -2,
-            10
+            -1,
+            11
           ],
           [
-            -3,
-            7
+            -1,
+            5
           ]
         ],
         "ly": [
@@ -1737,20 +1737,20 @@
             14
           ],
           [
-            11,
-            15
+            13,
+            16
+          ],
+          [
+            7,
+            13
           ],
           [
             6,
-            14
-          ],
-          [
-            5,
             8
           ],
           [
-            4,
-            8
+            2,
+            10
           ]
         ],
         "ly": [
@@ -1800,24 +1800,24 @@
             14
           ],
           [
-            6,
+            5,
             12
           ],
           [
-            9,
+            10,
             12
           ],
           [
-            2,
-            12
+            4,
+            11
           ],
           [
             -3,
             8
           ],
           [
-            -5,
-            6
+            -4,
+            4
           ]
         ],
         "ly": [
@@ -1867,23 +1867,23 @@
             16
           ],
           [
-            8,
+            7,
             13
           ],
           [
-            10,
-            14
+            11,
+            13
           ],
           [
             4,
-            14
+            12
           ],
           [
-            1,
+            2,
             9
           ],
           [
-            0,
+            1,
             8
           ]
         ],
@@ -1935,23 +1935,23 @@
           ],
           [
             3,
+            8
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            1,
             9
           ],
           [
-            6,
-            10
+            -1,
+            2
           ],
           [
-            0,
-            10
-          ],
-          [
-            -3,
+            -4,
             3
-          ],
-          [
-            -3,
-            5
           ]
         ],
         "ly": [
@@ -1999,27 +1999,27 @@
           ],
           [
             8,
-            11
+            12
           ],
           [
             5,
-            11
+            10
           ],
           [
             6,
             10
           ],
           [
-            0,
-            10
+            1,
+            9
           ],
           [
-            -1,
+            0,
             1
           ],
           [
             -1,
-            5
+            4
           ]
         ],
         "ly": [
@@ -2074,20 +2074,20 @@
             15
           ],
           [
-            12,
+            11,
             15
           ],
           [
-            5,
-            15
+            6,
+            14
           ],
           [
-            0,
+            1,
             9
           ],
           [
-            0,
-            10
+            -1,
+            9
           ]
         ],
         "ly": [
@@ -2133,27 +2133,27 @@
             16
           ],
           [
-            6,
-            17
+            7,
+            18
           ],
           [
             9,
             17
           ],
           [
-            7,
-            17
+            8,
+            16
           ],
           [
             6,
-            16
+            15
           ],
           [
             6,
             8
           ],
           [
-            5,
+            4,
             9
           ]
         ],
@@ -2197,7 +2197,7 @@
         "fc": [
           [
             3,
-            12
+            11
           ],
           [
             3,
@@ -2205,19 +2205,19 @@
           ],
           [
             5,
-            10
+            9
           ],
           [
             5,
             9
           ],
           [
-            1,
-            10
+            2,
+            9
           ],
           [
             -1,
-            0
+            2
           ],
           [
             -1,
@@ -2269,14 +2269,14 @@
           ],
           [
             8,
-            17
+            18
           ],
           [
             12,
-            16
+            15
           ],
           [
-            12,
+            11,
             15
           ],
           [
@@ -2284,11 +2284,11 @@
             15
           ],
           [
-            6,
-            10
+            7,
+            11
           ],
           [
-            6,
+            4,
             10
           ]
         ],
@@ -2339,24 +2339,24 @@
             18
           ],
           [
-            10,
+            11,
+            15
+          ],
+          [
+            11,
             16
           ],
           [
-            10,
+            9,
             15
           ],
           [
-            10,
-            15
-          ],
-          [
-            10,
+            9,
             11
           ],
           [
-            10,
-            13
+            11,
+            14
           ]
         ],
         "ly": [
@@ -2407,23 +2407,23 @@
           ],
           [
             8,
-            15
+            16
           ],
           [
-            10,
+            11,
             16
           ],
           [
             8,
-            15
-          ],
-          [
-            2,
-            13
+            14
           ],
           [
             5,
             14
+          ],
+          [
+            6,
+            17
           ]
         ],
         "ly": [
@@ -2459,11 +2459,11 @@
         "ok": true
       }
     },
-    "attuale_c": 4.9,
-    "max_oggi_c": 7,
+    "attuale_c": 5.6,
+    "max_oggi_c": 6,
     "min_oggi_c": 4,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-30T09:15:16+01:00"
+    "aggiornato_meteo": "2026-12-30T15:25:24+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6311,12 +6311,12 @@
   },
   "avvisi": [],
   "controlli": {
-    "data": "2026-12-30T09:15:16+01:00",
+    "data": "2026-12-30T15:25:24+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
         "ok": true,
-        "nota": "Giorni aggiunti: 1 (2026-12-30=190.18) (report di domani 2026-12-31 non ancora pubblicato)."
+        "nota": "Giorni aggiunti: 0 (nessuno nuovo), domani 2026-12-31=168.21."
       },
       {
         "c": "Sintesi mensile e fasce GME",
@@ -6331,12 +6331,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 29); Milano attuale 4.9 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 29); Milano attuale 5.6 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 19 articoli recenti su energia/gas."
+        "nota": "Aggiornati 24 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -6346,7 +6346,7 @@
       {
         "c": "Tendenza 4 settimane (Aeronautica Militare)",
         "ok": true,
-        "nota": "Finestre AM valide (fino al 2027-01-24); mantenuto ultimo bollettino verificato."
+        "nota": "Aggiornate automaticamente 4 settimane AM (2026-12-28 .. 2027-01-24) da meteoam.it."
       },
       {
         "c": "Freschezza outlook stagionale (C3S/ECMWF)",
@@ -6355,7 +6355,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-30T09:15:16+01:00",
+  "aggiornato_completo": "2026-12-30T15:25:24+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
@@ -8412,7 +8412,7 @@
     "stazioni": {
       "piedmont": [
         [
-          -4,
+          -1,
           5
         ],
         [
@@ -8442,7 +8442,7 @@
       ],
       "liguria": [
         [
-          4,
+          6,
           14
         ],
         [
@@ -8472,7 +8472,7 @@
       ],
       "lombardy": [
         [
-          -1,
+          -2,
           9
         ],
         [
@@ -8502,7 +8502,7 @@
       ],
       "veneto": [
         [
-          -5,
+          -3,
           6
         ],
         [
@@ -8532,7 +8532,7 @@
       ],
       "friuli-venezia-giulia": [
         [
-          -2,
+          0,
           9
         ],
         [
@@ -8562,7 +8562,7 @@
       ],
       "emilia-romagna": [
         [
-          0,
+          -4,
           11
         ],
         [
@@ -8592,7 +8592,7 @@
       ],
       "tuscany": [
         [
-          -2,
+          0,
           9
         ],
         [
@@ -8652,7 +8652,7 @@
       ],
       "umbria": [
         [
-          -2,
+          -1,
           8
         ],
         [
@@ -8682,7 +8682,7 @@
       ],
       "lazio": [
         [
-          1,
+          2,
           11
         ],
         [
@@ -8712,7 +8712,7 @@
       ],
       "campania": [
         [
-          2,
+          0,
           12
         ],
         [
@@ -8742,7 +8742,7 @@
       ],
       "apulia": [
         [
-          6,
+          4,
           11
         ],
         [
@@ -8772,7 +8772,7 @@
       ],
       "calabria": [
         [
-          8,
+          1,
           12
         ],
         [
@@ -8802,7 +8802,7 @@
       ],
       "sicily": [
         [
-          12,
+          13,
           15
         ],
         [
@@ -8832,8 +8832,8 @@
       ],
       "sardinia": [
         [
-          12,
-          14
+          11,
+          15
         ],
         [
           12,
