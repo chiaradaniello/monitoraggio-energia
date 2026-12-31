@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-31T09:16:36+01:00",
+  "aggiornato": "2026-12-31T15:25:59+01:00",
   "oggi": "2026-12-31",
   "mensile": [
     {
@@ -443,10 +443,10 @@
     }
   ],
   "domani": {
-    "d": "2026-12-31",
-    "v": 168.21,
-    "peak": 174.09,
-    "offpeak": 162.32
+    "d": "2027-01-01",
+    "v": 148.03,
+    "peak": 148.03,
+    "offpeak": 148.03
   },
   "giornaliero_ly": [
     {
@@ -1013,28 +1013,28 @@
   "meteo_am": {
     "settimane": [
       {
-        "dal": "2026-12-28",
-        "al": "2027-01-03",
-        "temp": "sopra",
-        "testo": "Il quadro termico evidenzia una anomalia positiva con valori al di sopra della media, eccezion fatta per i rilievi nordorientali dove le temperature saranno quelle tipiche del periodo"
-      },
-      {
         "dal": "2027-01-04",
         "al": "2027-01-10",
-        "temp": "sopra",
-        "testo": "Su tutto il paese continua a persistere un segnale positivo per il campo termico con probabili temperature ancora al di sopra delle medie tipiche del periodo"
+        "temp": "sotto",
+        "testo": "Settimana che vede l’Italia interessata al centro-nord, sulla Sardegna e sulle regioni meridionali tirreniche peninsulari, da correnti settentrionali in prevalenza fredde e secche, con conseguenti regimi termici e precipitativi al di sotto della media del periodo."
       },
       {
         "dal": "2027-01-11",
         "al": "2027-01-17",
         "temp": "sopra",
-        "testo": "Il quadro termico continua a mostrare una anomalia positiva, ancora caratterizzata da elevata probabilità di temperature al di sopra delle medie tipiche"
+        "testo": "I regimi termici invece dovrebbero portarsi ovunque al di sopra della media"
       },
       {
         "dal": "2027-01-18",
         "al": "2027-01-24",
         "temp": "sopra",
-        "testo": "Nella quarta settimana aumenta l’incertezza a causa della distanza temporale. Sembra persistere un quadro termico caratterizzato da una possibile anomalia positiva con temperature al di sopra della media del periodo."
+        "testo": "Su tutto il Paese dovrebbe continuare a persistere un segnale positivo per il campo termico con temperature ancora al di sopra delle medie tipiche"
+      },
+      {
+        "dal": "2027-01-25",
+        "al": "2027-01-31",
+        "temp": "sopra",
+        "testo": "Nella quarta settimana aumenta l’incertezza a causa della distanza temporale. In questo scenario il modello sub-stagionale sembra confermare la presenza di un debole promontorio atlantico, seppur in graduale regressione, con i regimi precipitativi che in generale si porteranno in linea con la media del periodo, mentre le temperature permarranno al di sopra."
       }
     ]
   },
@@ -1042,30 +1042,30 @@
     {
       "data": "2026-12-31",
       "fonte": "ANSA",
+      "titolo": "Prosegue il balzo del greggio e del gas dopo gli incidenti di Hormuz",
+      "testo": "Il Brent sopra quota 89 dollari mentre il metano supera i 66,5 euro",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/31/prosegue-il-balzo-del-greggio-e-del-gas-dopo-gli-incidenti-di-hormuz_3e38defc-a071-4806-acc9-35bac0dfee46.html"
+    },
+    {
+      "data": "2026-12-31",
+      "fonte": "ANSA",
+      "titolo": "Il petrolio corre, +5% a 88 dollari al barile con le nuove tensioni sull'Iran",
+      "testo": "Il Wti supera quota 80 dollari",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/31/il-petrolio-corre-del-5-a-80-dollari-al-barile-con-le-nuove-tensioni-sulliran_f043c44a-cab3-4d80-bb46-93be91e4d47f.html"
+    },
+    {
+      "data": "2026-12-31",
+      "fonte": "ANSA",
+      "titolo": "Borsa: l'Europa debole in una seduta ridotta, Parigi -0,6%",
+      "testo": "In calo Kering (-1,5%). Corrono rame e petrolio, euro incerto anche sotto 1,06 sul dollaro",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/31/borsa-leuropa-debole-in-una-seduta-ridotta-parigi-06_89a0f7ef-9ee5-42e4-b2e3-1ab3b1c73d61.html"
+    },
+    {
+      "data": "2026-12-31",
+      "fonte": "ANSA",
       "titolo": "Il gas parte in rialzo (+2,7%) a 65,6 euro al Megawattora",
       "testo": "Sul mercato di Amsterdam di riferimento per l'Europa",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/31/il-gas-parte-in-rialzo-27-a-656-euro-al-megawattora_0468d750-d57b-4e74-b954-0d9ecdbc344d.html"
-    },
-    {
-      "data": "2026-12-31",
-      "fonte": "ANSA",
-      "titolo": "++ Petrolio in forte rialzo, +4% ++",
-      "testo": "Wti a 79,88 dollari al barile, Brent a 87,97",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/31/-petrolio-in-forte-rialzo-4-_6d8e6cbb-17ea-4499-a37a-2fb53ca677d8.html"
-    },
-    {
-      "data": "2026-12-31",
-      "fonte": "QualEnergia",
-      "titolo": "INFODATA ENERGIA",
-      "testo": "SOMMARIO Rinnovabili elettriche: dati giornalieri, settimanali, mensili Prezzo unico nazionale (PUN) ed esteri Prezzi petrolio e gas Prezzi CO2 e certificati bianchi Potenza rinnovabile elettrica Mercato fotovoltaico ed eolico globale Consumi gas naturale Italia Dati...",
-      "url": "https://www.qualenergia.it/pro/documenti/quota-rinnovabili-4-9-21-31-pun-5-9-21-e-mwh-11309-petrolio-wti-b-6929-co2-3-9-21-e-ton-6133/"
-    },
-    {
-      "data": "2026-12-30",
-      "fonte": "ANSA",
-      "titolo": "Il prezzo del gas è in calo a 63,91 euro al megawattora",
-      "testo": "Ad Amsterdam le quotazioni sono in flessione dello 0,2%",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/30/il-prezzo-del-gas-e-in-calo-a-6391-euro-al-megawattora_5576a834-f542-4788-8344-b9b2a1c6e9be.html"
     }
   ],
   "fonti": {
@@ -1126,7 +1126,7 @@
         "fc": [
           [
             2,
-            9
+            8
           ],
           [
             0,
@@ -1134,10 +1134,10 @@
           ],
           [
             0,
-            7
+            6
           ],
           [
-            -2,
+            -3,
             3
           ],
           [
@@ -1145,7 +1145,7 @@
             3
           ],
           [
-            -1,
+            -4,
             11
           ],
           [
@@ -1193,27 +1193,27 @@
         "fp": "Torino",
         "fc": [
           [
-            0,
-            7
-          ],
-          [
-            0,
-            7
-          ],
-          [
-            0,
+            1,
             7
           ],
           [
             -1,
+            7
+          ],
+          [
+            -1,
+            7
+          ],
+          [
+            -2,
             8
           ],
           [
             -2,
-            6
+            7
           ],
           [
-            -3,
+            -4,
             7
           ],
           [
@@ -1260,23 +1260,23 @@
         "fp": "Genova",
         "fc": [
           [
-            8,
+            6,
+            14
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            10,
             14
           ],
           [
             8,
-            14
-          ],
-          [
-            9,
-            13
+            11
           ],
           [
             8,
-            10
-          ],
-          [
-            7,
             10
           ],
           [
@@ -1327,24 +1327,24 @@
         "fp": "Milano",
         "fc": [
           [
-            3,
-            8
-          ],
-          [
-            1,
+            2,
             7
           ],
           [
-            1,
-            5
+            0,
+            7
+          ],
+          [
+            0,
+            4
           ],
           [
             1,
             10
           ],
           [
-            1,
-            9
+            3,
+            10
           ],
           [
             -2,
@@ -1394,12 +1394,12 @@
         "fp": "Bolzano",
         "fc": [
           [
-            2,
+            1,
             5
           ],
           [
             -1,
-            4
+            3
           ],
           [
             1,
@@ -1410,11 +1410,11 @@
             6
           ],
           [
-            0,
-            7
+            1,
+            6
           ],
           [
-            -2,
+            -1,
             6
           ],
           [
@@ -1470,12 +1470,12 @@
             8
           ],
           [
-            6,
-            8
+            4,
+            7
           ],
           [
             3,
-            7
+            6
           ],
           [
             2,
@@ -1529,7 +1529,7 @@
         "fp": "Trieste",
         "fc": [
           [
-            10,
+            9,
             13
           ],
           [
@@ -1537,19 +1537,19 @@
             11
           ],
           [
-            6,
+            5,
             13
           ],
           [
             5,
-            7
+            6
           ],
           [
-            3,
+            2,
             8
           ],
           [
-            0,
+            1,
             10
           ],
           [
@@ -1600,16 +1600,16 @@
             7
           ],
           [
-            -1,
+            0,
+            11
+          ],
+          [
+            5,
             10
           ],
           [
-            4,
-            12
-          ],
-          [
             2,
-            6
+            5
           ],
           [
             0,
@@ -1667,7 +1667,7 @@
             14
           ],
           [
-            7,
+            8,
             13
           ],
           [
@@ -1675,15 +1675,15 @@
             14
           ],
           [
-            5,
+            3,
             12
           ],
           [
             0,
-            10
+            9
           ],
           [
-            -2,
+            -1,
             8
           ],
           [
@@ -1734,24 +1734,24 @@
             17
           ],
           [
-            8,
+            7,
             14
           ],
           [
-            9,
+            11,
             16
           ],
           [
-            5,
-            12
+            3,
+            13
           ],
           [
-            5,
+            2,
+            7
+          ],
+          [
+            2,
             8
-          ],
-          [
-            4,
-            9
           ],
           [
             2,
@@ -1805,15 +1805,15 @@
             12
           ],
           [
-            8,
+            9,
             12
           ],
           [
-            4,
+            2,
             11
           ],
           [
-            0,
+            1,
             6
           ],
           [
@@ -1865,23 +1865,23 @@
         "fc": [
           [
             11,
-            16
+            15
           ],
           [
             7,
             14
           ],
           [
-            9,
-            14
-          ],
-          [
-            4,
+            10,
             13
           ],
           [
             2,
-            9
+            13
+          ],
+          [
+            2,
+            8
           ],
           [
             2,
@@ -1932,7 +1932,7 @@
         "fc": [
           [
             8,
-            13
+            12
           ],
           [
             3,
@@ -1943,15 +1943,15 @@
             10
           ],
           [
-            1,
+            0,
             9
           ],
           [
-            0,
-            2
+            -2,
+            0
           ],
           [
-            0,
+            -2,
             4
           ],
           [
@@ -2004,18 +2004,18 @@
           ],
           [
             5,
-            11
-          ],
-          [
-            5,
             10
           ],
           [
-            1,
+            6,
             10
           ],
           [
-            0,
+            2,
+            10
+          ],
+          [
+            -1,
             2
           ],
           [
@@ -2075,11 +2075,11 @@
             14
           ],
           [
-            10,
+            11,
             15
           ],
           [
-            7,
+            6,
             14
           ],
           [
@@ -2087,7 +2087,7 @@
             10
           ],
           [
-            0,
+            1,
             10
           ],
           [
@@ -2138,20 +2138,20 @@
             18
           ],
           [
-            8,
-            16
+            9,
+            17
           ],
           [
             6,
+            17
+          ],
+          [
+            5,
             16
           ],
           [
-            6,
-            15
-          ],
-          [
-            3,
-            10
+            2,
+            8
           ],
           [
             6,
@@ -2213,11 +2213,11 @@
             10
           ],
           [
-            2,
+            1,
             9
           ],
           [
-            0,
+            -1,
             2
           ],
           [
@@ -2269,27 +2269,27 @@
         "fp": "Lamezia Terme",
         "fc": [
           [
-            8,
+            7,
             17
           ],
           [
-            10,
+            11,
+            16
+          ],
+          [
+            11,
             15
           ],
           [
             9,
-            15
-          ],
-          [
-            11,
             14
           ],
           [
-            6,
-            11
+            5,
+            9
           ],
           [
-            3,
+            2,
             10
           ],
           [
@@ -2348,15 +2348,15 @@
             16
           ],
           [
-            9,
-            14
+            10,
+            15
           ],
           [
-            8,
-            11
+            7,
+            10
           ],
           [
-            8,
+            7,
             12
           ],
           [
@@ -2403,7 +2403,7 @@
         "fp": "Cagliari",
         "fc": [
           [
-            8,
+            7,
             18
           ],
           [
@@ -2412,18 +2412,18 @@
           ],
           [
             10,
-            17
+            16
           ],
           [
-            7,
-            14
+            8,
+            13
           ],
           [
-            6,
-            12
+            5,
+            11
           ],
           [
-            0,
+            1,
             13
           ],
           [
@@ -2464,11 +2464,11 @@
         "ok": true
       }
     },
-    "attuale_c": 5.4,
-    "max_oggi_c": 8,
-    "min_oggi_c": 3,
+    "attuale_c": 6.9,
+    "max_oggi_c": 7,
+    "min_oggi_c": 2,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-31T09:16:36+01:00"
+    "aggiornato_meteo": "2026-12-31T15:25:59+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -6376,12 +6376,12 @@
   },
   "avvisi": [],
   "controlli": {
-    "data": "2026-12-31T09:16:36+01:00",
+    "data": "2026-12-31T15:25:59+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
         "ok": true,
-        "nota": "Giorni aggiunti: 1 (2026-12-31=168.21) (report di domani 2027-01-01 non ancora pubblicato)."
+        "nota": "Giorni aggiunti: 0 (nessuno nuovo), domani 2027-01-01=148.03."
       },
       {
         "c": "Sintesi mensile e fasce GME",
@@ -6396,12 +6396,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 30); Milano attuale 5.4 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 30); Milano attuale 6.9 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 23 articoli recenti su energia/gas."
+        "nota": "Aggiornati 21 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -6411,7 +6411,7 @@
       {
         "c": "Tendenza 4 settimane (Aeronautica Militare)",
         "ok": true,
-        "nota": "Aggiornate automaticamente 4 settimane AM (2026-12-28 .. 2027-01-24) da meteoam.it."
+        "nota": "Aggiornate automaticamente 4 settimane AM (2027-01-04 .. 2027-01-31) da meteoam.it."
       },
       {
         "c": "Freschezza outlook stagionale (C3S/ECMWF)",
@@ -6420,7 +6420,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2026-12-31T09:16:36+01:00",
+  "aggiornato_completo": "2026-12-31T15:25:59+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
