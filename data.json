@@ -1,6 +1,6 @@
 {
-  "aggiornato": "2026-12-30T20:06:54+01:00",
-  "oggi": "2026-12-30",
+  "aggiornato": "2026-12-31T09:16:36+01:00",
+  "oggi": "2026-12-31",
   "mensile": [
     {
       "m": "2024-08",
@@ -116,11 +116,6 @@
     }
   ],
   "giornaliero": [
-    {
-      "d": "2026-10-27",
-      "v": 246.67,
-      "s": "gme"
-    },
     {
       "d": "2026-10-28",
       "v": 268.38,
@@ -439,6 +434,11 @@
     {
       "d": "2026-12-30",
       "v": 190.18,
+      "s": "gme"
+    },
+    {
+      "d": "2026-12-31",
+      "v": 168.21,
       "s": "gme"
     }
   ],
@@ -814,6 +814,11 @@
       "d": "2026-01-01",
       "v": 106.44,
       "s": "gme"
+    },
+    {
+      "d": "2026-01-02",
+      "v": 105.07,
+      "s": "gme"
     }
   ],
   "settimane_gme": [
@@ -1035,32 +1040,32 @@
   },
   "news": [
     {
+      "data": "2026-12-31",
+      "fonte": "ANSA",
+      "titolo": "Il gas parte in rialzo (+2,7%) a 65,6 euro al Megawattora",
+      "testo": "Sul mercato di Amsterdam di riferimento per l'Europa",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/31/il-gas-parte-in-rialzo-27-a-656-euro-al-megawattora_0468d750-d57b-4e74-b954-0d9ecdbc344d.html"
+    },
+    {
+      "data": "2026-12-31",
+      "fonte": "ANSA",
+      "titolo": "++ Petrolio in forte rialzo, +4% ++",
+      "testo": "Wti a 79,88 dollari al barile, Brent a 87,97",
+      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/31/-petrolio-in-forte-rialzo-4-_6d8e6cbb-17ea-4499-a37a-2fb53ca677d8.html"
+    },
+    {
+      "data": "2026-12-31",
+      "fonte": "QualEnergia",
+      "titolo": "INFODATA ENERGIA",
+      "testo": "SOMMARIO Rinnovabili elettriche: dati giornalieri, settimanali, mensili Prezzo unico nazionale (PUN) ed esteri Prezzi petrolio e gas Prezzi CO2 e certificati bianchi Potenza rinnovabile elettrica Mercato fotovoltaico ed eolico globale Consumi gas naturale Italia Dati...",
+      "url": "https://www.qualenergia.it/pro/documenti/quota-rinnovabili-4-9-21-31-pun-5-9-21-e-mwh-11309-petrolio-wti-b-6929-co2-3-9-21-e-ton-6133/"
+    },
+    {
       "data": "2026-12-30",
       "fonte": "ANSA",
       "titolo": "Il prezzo del gas è in calo a 63,91 euro al megawattora",
       "testo": "Ad Amsterdam le quotazioni sono in flessione dello 0,2%",
       "url": "https://www.ansa.it/sito/notizie/economia/2026/12/30/il-prezzo-del-gas-e-in-calo-a-6391-euro-al-megawattora_5576a834-f542-4788-8344-b9b2a1c6e9be.html"
-    },
-    {
-      "data": "2026-12-30",
-      "fonte": "ANSA",
-      "titolo": "Borsa: l'Europa in cauto rialzo con Wall Street, focus su verbali Fed",
-      "testo": "Giù petrolio e gas. Spread a quota 108 punti, in recupero l'euro",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/30/borsa-leuropa-in-cauto-rialzo-con-wall-street-focus-su-verbali-fed_63ea9794-043f-463d-822c-fadeccafd286.html"
-    },
-    {
-      "data": "2026-12-30",
-      "fonte": "ANSA",
-      "titolo": "Boccata d'ossigeno per le bollette, la luce cala del 7,6%",
-      "testo": "L'Arera aggiorna i costi per i clienti vulnerabili nel primo trimestre del 2027",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/30/cala-la-bolletta-della-luce-76-nel-primo-trimestre-2027-per-vulnerabili_9ffac15e-ea34-4ddd-832f-f0c16bee5e4c.html"
-    },
-    {
-      "data": "2026-12-30",
-      "fonte": "ANSA",
-      "titolo": "Borsa: l'Europa resta cauta in attesa di Wall Street, giù il petrolio",
-      "testo": "Focus sui verbali della Fed, in saliscendi il prezzo del gas",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/30/borsa-leuropa-resta-cauta-in-attesa-di-wall-street-giu-il-petrolio_f874b947-2970-404a-9946-2ef1c84b4184.html"
     }
   ],
   "fonti": {
@@ -1071,7 +1076,7 @@
     },
     "gme_giornaliero": {
       "nome": "GME · Report giornaliero MGP (uno per giorno)",
-      "url": "https://www.mercatoelettrico.org/Home/Esiti/Elettricita/MGP/Statistiche/Rapporti/moduleId/9436/controller/StatRapportiME/action/Download?report=20261230MgpReportGiornaliero.pdf",
+      "url": "https://www.mercatoelettrico.org/Home/Esiti/Elettricita/MGP/Statistiche/Rapporti/moduleId/9436/controller/StatRapportiME/action/Download?report=20261231MgpReportGiornaliero.pdf",
       "tipo": "ufficiale"
     },
     "gme_settimanale": {
@@ -1109,8 +1114,8 @@
     }
   },
   "temp": {
-    "dal": "2026-12-30",
-    "dal_ly": "2025-12-30",
+    "dal": "2026-12-31",
+    "dal_ly": "2025-12-31",
     "base_cdd": 22,
     "regioni": {
       "aosta-valley": {
@@ -1120,19 +1125,15 @@
         "fp": "Aosta",
         "fc": [
           [
-            -1,
-            6
-          ],
-          [
             2,
-            8
+            9
           ],
           [
             0,
             4
           ],
           [
-            -1,
+            0,
             7
           ],
           [
@@ -1140,12 +1141,16 @@
             3
           ],
           [
-            -5,
-            2
+            -3,
+            3
           ],
           [
-            0,
-            7
+            -1,
+            11
+          ],
+          [
+            6,
+            13
           ]
         ],
         "ly": [
@@ -1189,38 +1194,34 @@
         "fc": [
           [
             0,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            -1,
+            8
+          ],
+          [
+            -2,
             6
           ],
           [
-            0,
+            -3,
             7
           ],
           [
             0,
-            8
-          ],
-          [
-            -1,
-            8
-          ],
-          [
-            -1,
-            8
-          ],
-          [
-            -4,
-            7
-          ],
-          [
-            0,
-            7
+            10
           ]
         ],
         "ly": [
-          [
-            -4,
-            9
-          ],
           [
             -2,
             7
@@ -1244,6 +1245,10 @@
           [
             -5,
             4
+          ],
+          [
+            -7,
+            5
           ]
         ],
         "ok": true
@@ -1255,39 +1260,35 @@
         "fp": "Genova",
         "fc": [
           [
-            12,
+            8,
             14
           ],
           [
-            6,
-            14
-          ],
-          [
-            6,
-            13
-          ],
-          [
-            11,
+            8,
             14
           ],
           [
             9,
-            11
+            13
+          ],
+          [
+            8,
+            10
           ],
           [
             7,
-            11
+            10
           ],
           [
-            7,
-            11
+            8,
+            12
+          ],
+          [
+            5,
+            12
           ]
         ],
         "ly": [
-          [
-            4,
-            14
-          ],
           [
             3,
             7
@@ -1311,6 +1312,10 @@
           [
             0,
             5
+          ],
+          [
+            1,
+            6
           ]
         ],
         "ok": true
@@ -1322,39 +1327,35 @@
         "fp": "Milano",
         "fc": [
           [
-            4,
-            6
-          ],
-          [
-            2,
+            3,
             8
           ],
           [
-            0,
+            1,
             7
           ],
           [
-            2,
-            8
+            1,
+            5
           ],
           [
             1,
             10
           ],
           [
-            -1,
-            11
+            1,
+            9
           ],
           [
-            -1,
+            -2,
+            7
+          ],
+          [
+            -2,
             6
           ]
         ],
         "ly": [
-          [
-            0,
-            4
-          ],
           [
             0,
             7
@@ -1378,6 +1379,10 @@
           [
             -2,
             4
+          ],
+          [
+            -2,
+            5
           ]
         ],
         "ok": true
@@ -1389,32 +1394,32 @@
         "fp": "Bolzano",
         "fc": [
           [
-            -4,
-            3
-          ],
-          [
-            1,
+            2,
             5
           ],
           [
             -1,
-            5
+            4
           ],
           [
-            3,
+            1,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            0,
             7
           ],
           [
-            1,
+            -2,
             6
           ],
           [
             -1,
-            6
-          ],
-          [
-            -2,
-            4
+            11
           ]
         ],
         "ly": [
@@ -1457,10 +1462,6 @@
         "fp": "Venezia",
         "fc": [
           [
-            5,
-            7
-          ],
-          [
             6,
             8
           ],
@@ -1477,19 +1478,19 @@
             7
           ],
           [
-            0,
+            2,
             9
+          ],
+          [
+            -1,
+            7
           ],
           [
             -2,
-            4
+            6
           ]
         ],
         "ly": [
-          [
-            1,
-            9
-          ],
           [
             -2,
             6
@@ -1513,6 +1514,10 @@
           [
             0,
             4
+          ],
+          [
+            0,
+            2
           ]
         ],
         "ok": true
@@ -1524,39 +1529,35 @@
         "fp": "Trieste",
         "fc": [
           [
-            9,
-            10
+            10,
+            13
           ],
           [
-            9,
-            14
-          ],
-          [
-            6,
+            7,
             11
           ],
           [
-            5,
-            14
+            6,
+            13
           ],
           [
-            3,
+            5,
             7
           ],
           [
-            1,
-            9
+            3,
+            8
           ],
           [
             0,
-            8
+            10
+          ],
+          [
+            -2,
+            9
           ]
         ],
         "ly": [
-          [
-            1,
-            8
-          ],
           [
             -1,
             7
@@ -1579,6 +1580,10 @@
           ],
           [
             2,
+            2
+          ],
+          [
+            0,
             2
           ]
         ],
@@ -1591,39 +1596,35 @@
         "fp": "Bologna",
         "fc": [
           [
-            2,
-            5
-          ],
-          [
             3,
-            11
+            7
           ],
           [
-            0,
-            13
+            -1,
+            10
           ],
           [
-            3,
+            4,
             12
           ],
           [
             2,
-            7
+            6
+          ],
+          [
+            0,
+            8
           ],
           [
             -2,
-            9
+            8
           ],
           [
-            -3,
-            5
+            -4,
+            7
           ]
         ],
         "ly": [
-          [
-            -2,
-            3
-          ],
           [
             -1,
             6
@@ -1647,6 +1648,10 @@
           [
             0,
             3
+          ],
+          [
+            -2,
+            1
           ]
         ],
         "ok": true
@@ -1658,15 +1663,11 @@
         "fp": "Firenze",
         "fc": [
           [
-            5,
-            12
-          ],
-          [
             9,
-            15
+            14
           ],
           [
-            6,
+            7,
             13
           ],
           [
@@ -1674,23 +1675,23 @@
             14
           ],
           [
-            2,
+            5,
+            12
+          ],
+          [
+            0,
             10
           ],
           [
-            -1,
-            11
+            -2,
+            8
           ],
           [
             -1,
-            5
+            10
           ]
         ],
         "ly": [
-          [
-            2,
-            12
-          ],
           [
             -1,
             9
@@ -1714,6 +1715,10 @@
           [
             2,
             5
+          ],
+          [
+            2,
+            4
           ]
         ],
         "ok": true
@@ -1725,19 +1730,15 @@
         "fp": "Ancona",
         "fc": [
           [
-            -1,
-            15
-          ],
-          [
             9,
-            18
+            17
           ],
           [
             8,
             14
           ],
           [
-            11,
+            9,
             16
           ],
           [
@@ -1745,19 +1746,19 @@
             12
           ],
           [
-            4,
+            5,
             8
           ],
           [
+            4,
+            9
+          ],
+          [
             2,
-            10
+            9
           ]
         ],
         "ly": [
-          [
-            1,
-            10
-          ],
           [
             1,
             8
@@ -1781,6 +1782,10 @@
           [
             4,
             7
+          ],
+          [
+            3,
+            6
           ]
         ],
         "ok": true
@@ -1792,10 +1797,6 @@
         "fp": "Perugia",
         "fc": [
           [
-            3,
-            10
-          ],
-          [
             8,
             14
           ],
@@ -1804,27 +1805,27 @@
             12
           ],
           [
-            9,
-            13
+            8,
+            12
           ],
           [
-            2,
-            10
+            4,
+            11
+          ],
+          [
+            0,
+            6
           ],
           [
             -3,
-            8
+            9
           ],
           [
             -4,
-            4
+            8
           ]
         ],
         "ly": [
-          [
-            1,
-            11
-          ],
           [
             -4,
             8
@@ -1848,6 +1849,10 @@
           [
             4,
             5
+          ],
+          [
+            1,
+            4
           ]
         ],
         "ok": true
@@ -1859,39 +1864,35 @@
         "fp": "Roma",
         "fc": [
           [
-            4,
-            14
-          ],
-          [
             11,
             16
           ],
           [
             7,
-            13
+            14
           ],
           [
-            11,
-            13
+            9,
+            14
           ],
           [
-            3,
-            12
+            4,
+            13
           ],
           [
             2,
             9
           ],
           [
+            2,
+            10
+          ],
+          [
             1,
-            8
+            10
           ]
         ],
         "ly": [
-          [
-            3,
-            12
-          ],
           [
             1,
             10
@@ -1915,6 +1916,10 @@
           [
             9,
             14
+          ],
+          [
+            3,
+            13
           ]
         ],
         "ok": true
@@ -1926,32 +1931,32 @@
         "fp": "L'Aquila",
         "fc": [
           [
-            2,
-            12
-          ],
-          [
-            7,
+            8,
             13
           ],
           [
             3,
-            8
+            9
           ],
           [
             6,
             10
           ],
           [
-            0,
-            8
+            1,
+            9
           ],
           [
-            -1,
+            0,
             2
           ],
           [
-            -4,
-            3
+            0,
+            4
+          ],
+          [
+            -2,
+            6
           ]
         ],
         "ly": [
@@ -1994,32 +1999,32 @@
         "fp": "Campobasso",
         "fc": [
           [
-            2,
+            8,
             12
           ],
           [
-            8,
-            12
+            5,
+            11
           ],
           [
             5,
             10
           ],
           [
-            6,
+            1,
             10
           ],
           [
             0,
-            9
-          ],
-          [
-            0,
-            1
+            2
           ],
           [
             -1,
-            4
+            3
+          ],
+          [
+            -2,
+            7
           ]
         ],
         "ly": [
@@ -2062,39 +2067,35 @@
         "fp": "Napoli",
         "fc": [
           [
-            6,
-            14
-          ],
-          [
             12,
             16
           ],
           [
-            11,
+            10,
+            14
+          ],
+          [
+            10,
             15
           ],
           [
-            11,
-            15
-          ],
-          [
-            4,
-            13
+            7,
+            14
           ],
           [
             1,
-            9
+            10
           ],
           [
-            -1,
-            9
+            0,
+            10
+          ],
+          [
+            0,
+            12
           ]
         ],
         "ly": [
-          [
-            3,
-            13
-          ],
           [
             2,
             9
@@ -2118,6 +2119,10 @@
           [
             10,
             16
+          ],
+          [
+            10,
+            14
           ]
         ],
         "ok": true
@@ -2129,39 +2134,35 @@
         "fp": "Bari",
         "fc": [
           [
-            3,
-            17
-          ],
-          [
-            7,
+            8,
             18
           ],
           [
-            9,
-            17
+            8,
+            16
           ],
           [
-            7,
-            15
+            6,
+            16
           ],
           [
-            5,
+            6,
             15
           ],
           [
             3,
-            8
+            10
           ],
           [
-            4,
-            9
+            6,
+            10
+          ],
+          [
+            5,
+            12
           ]
         ],
         "ly": [
-          [
-            4,
-            12
-          ],
           [
             4,
             10
@@ -2185,6 +2186,10 @@
           [
             11,
             16
+          ],
+          [
+            8,
+            18
           ]
         ],
         "ok": true
@@ -2196,11 +2201,7 @@
         "fp": "Potenza",
         "fc": [
           [
-            3,
-            11
-          ],
-          [
-            4,
+            5,
             11
           ],
           [
@@ -2209,19 +2210,23 @@
           ],
           [
             5,
+            10
+          ],
+          [
+            2,
             9
           ],
           [
-            1,
-            8
+            0,
+            2
           ],
           [
             -1,
-            1
+            2
           ],
           [
-            -1,
-            3
+            0,
+            7
           ]
         ],
         "ly": [
@@ -2264,16 +2269,8 @@
         "fp": "Lamezia Terme",
         "fc": [
           [
-            7,
-            16
-          ],
-          [
-            7,
-            18
-          ],
-          [
-            12,
-            16
+            8,
+            17
           ],
           [
             10,
@@ -2281,22 +2278,26 @@
           ],
           [
             9,
+            15
+          ],
+          [
+            11,
             14
           ],
           [
-            7,
+            6,
             11
           ],
           [
-            4,
+            3,
             10
+          ],
+          [
+            2,
+            13
           ]
         ],
         "ly": [
-          [
-            7,
-            15
-          ],
           [
             1,
             13
@@ -2320,6 +2321,10 @@
           [
             12,
             18
+          ],
+          [
+            8,
+            21
           ]
         ],
         "ok": true
@@ -2331,23 +2336,19 @@
         "fp": "Palermo",
         "fc": [
           [
-            11,
-            16
-          ],
-          [
             14,
             18
           ],
           [
-            11,
+            10,
             15
           ],
           [
-            11,
-            15
+            10,
+            16
           ],
           [
-            8,
+            9,
             14
           ],
           [
@@ -2355,15 +2356,15 @@
             11
           ],
           [
-            11,
+            8,
+            12
+          ],
+          [
+            9,
             14
           ]
         ],
         "ly": [
-          [
-            10,
-            14
-          ],
           [
             9,
             14
@@ -2387,6 +2388,10 @@
           [
             14,
             19
+          ],
+          [
+            12,
+            18
           ]
         ],
         "ok": true
@@ -2399,15 +2404,11 @@
         "fc": [
           [
             8,
-            16
-          ],
-          [
-            8,
             18
           ],
           [
             8,
-            15
+            16
           ],
           [
             10,
@@ -2415,22 +2416,22 @@
           ],
           [
             7,
-            12
-          ],
-          [
-            6,
             14
           ],
           [
             6,
-            17
+            12
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            5,
+            16
           ]
         ],
         "ly": [
-          [
-            8,
-            16
-          ],
           [
             8,
             14
@@ -2454,16 +2455,20 @@
           [
             10,
             17
+          ],
+          [
+            8,
+            14
           ]
         ],
         "ok": true
       }
     },
     "attuale_c": 5.4,
-    "max_oggi_c": 6,
-    "min_oggi_c": 4,
+    "max_oggi_c": 8,
+    "min_oggi_c": 3,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2026-12-30T20:06:54+01:00"
+    "aggiornato_meteo": "2026-12-31T09:16:36+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -2473,7 +2478,7 @@
   "segnali": [],
   "temp_mese": {
     "mese": "2026-12",
-    "fino_al": "2026-12-29",
+    "fino_al": "2026-12-30",
     "fonte_note": "ilMeteo.it, archivio per stazione: dicembre 2026 appena iniziato, nessun giorno ancora trascorso nel mese al momento di questo giro (1 dicembre), quindi y26 riparte vuoto. y25 (dicembre 2025, giorno per giorno) ereditato da D0.temp_prox.y25, gia' raccolto e validato il mese scorso.",
     "regioni": {
       "piedmont": {
@@ -2593,6 +2598,10 @@
           [
             1,
             7
+          ],
+          [
+            0,
+            6
           ]
         ],
         "y25": [
@@ -2838,6 +2847,10 @@
           ],
           [
             8,
+            14
+          ],
+          [
+            12,
             14
           ]
         ],
@@ -3085,6 +3098,10 @@
           [
             0,
             9
+          ],
+          [
+            4,
+            6
           ]
         ],
         "y25": [
@@ -3331,6 +3348,10 @@
           [
             2,
             9
+          ],
+          [
+            5,
+            7
           ]
         ],
         "y25": [
@@ -3576,6 +3597,10 @@
           ],
           [
             5,
+            11
+          ],
+          [
+            9,
             11
           ]
         ],
@@ -3823,6 +3848,10 @@
           [
             0,
             6
+          ],
+          [
+            2,
+            5
           ]
         ],
         "y25": [
@@ -4069,6 +4098,10 @@
           [
             1,
             11
+          ],
+          [
+            5,
+            12
           ]
         ],
         "y25": [
@@ -4315,6 +4348,10 @@
           [
             0,
             10
+          ],
+          [
+            -1,
+            15
           ]
         ],
         "y25": [
@@ -4560,6 +4597,10 @@
           ],
           [
             0,
+            10
+          ],
+          [
+            3,
             10
           ]
         ],
@@ -4807,6 +4848,10 @@
           [
             2,
             13
+          ],
+          [
+            4,
+            14
           ]
         ],
         "y25": [
@@ -5052,6 +5097,10 @@
           ],
           [
             4,
+            14
+          ],
+          [
+            6,
             14
           ]
         ],
@@ -5299,6 +5348,10 @@
           [
             2,
             15
+          ],
+          [
+            3,
+            17
           ]
         ],
         "y25": [
@@ -5545,6 +5598,10 @@
           [
             6,
             15
+          ],
+          [
+            7,
+            16
           ]
         ],
         "y25": [
@@ -5791,6 +5848,10 @@
           [
             11,
             17
+          ],
+          [
+            11,
+            16
           ]
         ],
         "y25": [
@@ -6033,6 +6094,10 @@
           [
             9,
             17
+          ],
+          [
+            8,
+            16
           ],
           [
             8,
@@ -6311,12 +6376,12 @@
   },
   "avvisi": [],
   "controlli": {
-    "data": "2026-12-30T20:06:54+01:00",
+    "data": "2026-12-31T09:16:36+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
         "ok": true,
-        "nota": "Giorni aggiunti: 0 (nessuno nuovo), domani 2026-12-31=168.21."
+        "nota": "Giorni aggiunti: 1 (2026-12-31=168.21) (report di domani 2027-01-01 non ancora pubblicato)."
       },
       {
         "c": "Sintesi mensile e fasce GME",
@@ -6331,12 +6396,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 29); Milano attuale 5.4 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2026-12 fino al giorno 30); Milano attuale 5.4 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 24 articoli recenti su energia/gas."
+        "nota": "Aggiornati 23 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -6351,11 +6416,11 @@
       {
         "c": "Freschezza outlook stagionale (C3S/ECMWF)",
         "ok": true,
-        "nota": "ECMWF/ilMeteo stagionale aggiornato (dicembre 2026); Copernicus C3S valido (2026-12-10, 20 gg fa); trimestri ECMWF/ilMeteo validi fino a 2027-06 (agg. dicembre 2026)."
+        "nota": "ECMWF/ilMeteo stagionale aggiornato (dicembre 2026); Copernicus C3S valido (2026-12-10, 21 gg fa); trimestri ECMWF/ilMeteo validi fino a 2027-06 (agg. dicembre 2026)."
       }
     ]
   },
-  "aggiornato_completo": "2026-12-30T20:06:54+01:00",
+  "aggiornato_completo": "2026-12-31T09:16:36+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
@@ -8353,7 +8418,7 @@
     "ilmeteo": {
       "aggiornamento": "dicembre 2026",
       "mese_agg": "2026-12",
-      "letto": "2026-12-30",
+      "letto": "2026-12-31",
       "prossimo": "entro l'11 gennaio",
       "url": "https://www.ilmeteo.it/portale/meteo-stagionali",
       "modello": "ECMWF",
@@ -8406,458 +8471,458 @@
     }
   },
   "temp_prev": {
-    "letto": "2026-12-30",
-    "dal": "2027-01-06",
-    "fonte": "Open-Meteo, previsione 8-14 giorni sulle stazioni regionali, aggiornamento del 2026-12-30",
+    "letto": "2026-12-31",
+    "dal": "2027-01-07",
+    "fonte": "Open-Meteo, previsione 8-14 giorni sulle stazioni regionali, aggiornamento del 2026-12-31",
     "stazioni": {
       "piedmont": [
         [
-          -6,
-          7
-        ],
-        [
-          -3,
-          3
-        ],
-        [
           -5,
-          6
-        ],
-        [
-          -4,
-          6
-        ],
-        [
-          -4,
-          6
-        ],
-        [
-          -3,
-          7
+          5
         ],
         [
           -2,
+          5
+        ],
+        [
+          -2,
+          7
+        ],
+        [
+          0,
           6
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          -4,
+          8
+        ],
+        [
+          -5,
+          7
         ]
       ],
       "liguria": [
         [
-          4,
-          14
-        ],
-        [
-          4,
-          8
-        ],
-        [
-          3,
-          11
-        ],
-        [
-          2,
-          7
-        ],
-        [
           1,
-          11
+          10
         ],
         [
-          4,
-          11
+          7,
+          10
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          10,
+          12
         ],
         [
           6,
+          11
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          2,
           10
         ]
       ],
       "lombardy": [
         [
           -2,
-          6
-        ],
-        [
-          -2,
-          5
-        ],
-        [
-          -2,
           4
         ],
         [
-          -2,
-          5
+          -1,
+          6
         ],
         [
-          -2,
-          5
-        ],
-        [
-          -2,
+          0,
           7
         ],
         [
-          1,
-          8
+          4,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          -2,
+          6
         ]
       ],
       "veneto": [
         [
-          -4,
+          -5,
           4
         ],
         [
           -4,
-          7
-        ],
-        [
-          -2,
           6
-        ],
-        [
-          -2,
-          7
         ],
         [
           -3,
           6
         ],
         [
-          -3,
-          4
+          2,
+          6
         ],
         [
-          -3,
+          5,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          -2,
           8
         ]
       ],
       "friuli-venezia-giulia": [
         [
-          -3,
-          6
+          -4,
+          5
         ],
         [
-          -3,
-          7
+          0,
+          8
         ],
         [
-          -2,
+          1,
+          8
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          0,
           9
-        ],
-        [
-          -2,
-          7
-        ],
-        [
-          -2,
-          9
-        ],
-        [
-          -2,
-          9
-        ],
-        [
-          -1,
-          6
         ]
       ],
       "emilia-romagna": [
         [
-          -4,
-          5
+          -8,
+          2
         ],
         [
-          -2,
+          -3,
           4
         ],
         [
-          -4,
-          6
+          0,
+          4
         ],
         [
-          -3,
-          5
+          0,
+          3
         ],
         [
-          -3,
-          6
+          0,
+          4
+        ],
+        [
+          4,
+          7
         ],
         [
           -3,
           8
-        ],
-        [
-          0,
-          5
         ]
       ],
       "tuscany": [
         [
+          -4,
+          5
+        ],
+        [
           0,
           9
         ],
         [
-          0,
-          8
+          2,
+          10
         ],
         [
-          -1,
+          8,
           11
         ],
         [
-          -2,
-          10
+          7,
+          12
         ],
         [
-          -2,
-          10
+          7,
+          11
         ],
         [
           0,
-          7
-        ],
-        [
-          5,
-          9
+          10
         ]
       ],
       "marche": [
         [
-          0,
-          8
+          -2,
+          9
         ],
         [
-          -1,
+          0,
           10
         ],
         [
-          3,
-          9
+          0,
+          14
         ],
         [
-          2,
-          9
+          4,
+          14
         ],
         [
-          1,
-          8
+          5,
+          14
         ],
         [
-          -1,
-          9
+          8,
+          10
         ],
         [
-          2,
-          9
+          5,
+          10
         ]
       ],
       "umbria": [
         [
-          -1,
+          -6,
           6
         ],
         [
-          1,
-          8
-        ],
-        [
-          0,
-          11
-        ],
-        [
-          0,
-          8
-        ],
-        [
-          -2,
-          10
-        ],
-        [
           -1,
           8
         ],
         [
           1,
-          12
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          2,
+          8
         ]
       ],
       "lazio": [
         [
-          2,
-          9
-        ],
-        [
-          1,
-          12
-        ],
-        [
-          3,
-          13
+          -2,
+          7
         ],
         [
           1,
           11
         ],
         [
-          -1,
-          9
+          2,
+          13
         ],
         [
-          0,
-          10
+          8,
+          14
         ],
         [
-          3,
+          10,
+          14
+        ],
+        [
+          7,
           12
+        ],
+        [
+          2,
+          11
         ]
       ],
       "campania": [
         [
           0,
-          10
+          8
         ],
         [
           0,
-          12
-        ],
-        [
-          4,
-          13
+          11
         ],
         [
           3,
-          9
+          13
         ],
         [
-          0,
-          11
+          10,
+          14
         ],
         [
-          -1,
-          11
+          9,
+          15
         ],
         [
-          0,
-          12
-        ]
-      ],
-      "apulia": [
-        [
-          4,
-          10
-        ],
-        [
-          6,
-          11
-        ],
-        [
-          6,
-          12
+          7,
+          14
         ],
         [
           7,
           10
+        ]
+      ],
+      "apulia": [
+        [
+          5,
+          9
         ],
         [
           5,
-          11
-        ],
-        [
-          4,
           12
         ],
         [
           5,
-          13
+          14
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          8,
+          18
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          8,
+          12
         ]
       ],
       "calabria": [
         [
+          0,
+          10
+        ],
+        [
           1,
-          11
-        ],
-        [
-          4,
-          13
-        ],
-        [
-          2,
-          15
-        ],
-        [
-          2,
-          11
-        ],
-        [
-          2,
-          11
-        ],
-        [
-          3,
           12
         ],
         [
-          4,
+          5,
+          13
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          18
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          7,
           13
         ]
       ],
       "sicily": [
         [
-          10,
-          14
+          8,
+          12
         ],
         [
-          10,
+          8,
           15
         ],
         [
-          10,
+          9,
           16
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          13,
+          18
         ],
         [
           10,
           14
         ],
         [
-          6,
-          13
-        ],
-        [
-          5,
-          13
-        ],
-        [
-          7,
+          10,
           14
         ]
       ],
       "sardinia": [
         [
-          11,
+          4,
           14
         ],
         [
-          12,
+          9,
           16
         ],
         [
-          12,
-          16
+          9,
+          17
         ],
         [
-          7,
+          9,
           15
         ],
         [
-          6,
+          8,
+          16
+        ],
+        [
+          9,
           14
         ],
         [
-          5,
-          13
-        ],
-        [
-          5,
-          13
+          4,
+          14
         ]
       ]
     }
