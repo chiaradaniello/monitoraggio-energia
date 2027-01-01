@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2027-01-01T09:16:59+01:00",
+  "aggiornato": "2027-01-01T15:24:36+01:00",
   "oggi": "2027-01-01",
   "mensile": [
     {
@@ -443,10 +443,10 @@
     }
   ],
   "domani": {
-    "d": "2027-01-01",
-    "v": 148.03,
-    "peak": 148.03,
-    "offpeak": 148.03
+    "d": "2027-01-02",
+    "v": 145.58,
+    "peak": 145.58,
+    "offpeak": 145.58
   },
   "giornaliero_ly": [
     {
@@ -1045,32 +1045,32 @@
   },
   "news": [
     {
-      "data": "2026-12-31",
-      "fonte": "ANSA",
-      "titolo": "Prosegue il balzo del greggio e del gas dopo gli incidenti di Hormuz",
-      "testo": "Il Brent sopra quota 89 dollari mentre il metano supera i 66,5 euro",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/31/prosegue-il-balzo-del-greggio-e-del-gas-dopo-gli-incidenti-di-hormuz_3e38defc-a071-4806-acc9-35bac0dfee46.html"
+      "data": "2027-01-01",
+      "fonte": "QualEnergia",
+      "titolo": "INFODATA ENERGIA",
+      "testo": "SOMMARIO Rinnovabili elettriche: dati giornalieri, settimanali, mensili Prezzo unico nazionale (PUN) ed esteri Prezzi petrolio e gas Prezzi CO2 e certificati bianchi Potenza rinnovabile elettrica Mercato fotovoltaico ed eolico globale Consumi gas naturale Italia Dati...",
+      "url": "https://www.qualenergia.it/pro/documenti/quota-rinnovabili-4-9-21-31-pun-5-9-21-e-mwh-11309-petrolio-wti-b-6929-co2-3-9-21-e-ton-6133/"
     },
     {
       "data": "2026-12-31",
-      "fonte": "ANSA",
-      "titolo": "Il petrolio corre, +5% a 88 dollari al barile con le nuove tensioni sull'Iran",
-      "testo": "Il Wti supera quota 80 dollari",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/31/il-petrolio-corre-del-5-a-80-dollari-al-barile-con-le-nuove-tensioni-sulliran_f043c44a-cab3-4d80-bb46-93be91e4d47f.html"
+      "fonte": "QualEnergia",
+      "titolo": "Emissioni, il picco si avvicina ma il mondo continua a scaldarsi",
+      "testo": "Potremmo essere a pochi anni dal picco mondiale delle emissioni di CO2 da fonti fossili, sempre che si riesca ad accelerare ulteriormente la diffusione delle rinnovabili e dei veicoli elettrici. Quanto alla possibilità di contenere il riscaldamento globale entro 1,5 °C, si...",
+      "url": "https://www.qualenergia.it/articoli/emissioni-picco-avvcina-ma-mondo-continua-a-scaldarsi/"
     },
     {
       "data": "2026-12-31",
-      "fonte": "ANSA",
-      "titolo": "Borsa: l'Europa debole in una seduta ridotta, Parigi -0,6%",
-      "testo": "In calo Kering (-1,5%). Corrono rame e petrolio, euro incerto anche sotto 1,06 sul dollaro",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/31/borsa-leuropa-debole-in-una-seduta-ridotta-parigi-06_89a0f7ef-9ee5-42e4-b2e3-1ab3b1c73d61.html"
+      "fonte": "QualEnergia",
+      "titolo": "BANDI E APPALTI",
+      "testo": "Sommario BANDI E APPALTI DEL GIORNO I nuovi bandi e finanziamenti locali, regionali e nazionali e gare d’appalto per fornitura di beni e servizi su energia, edilizia, rinnovabili, efficienza energetica, mobilità sostenibile. Il giorno 30 dicembre pubblicati 4 bandi (Piemonte,...",
+      "url": "https://www.qualenergia.it/pro/documenti/archivio-bandi/"
     },
     {
-      "data": "2026-12-31",
-      "fonte": "ANSA",
-      "titolo": "Il gas parte in rialzo (+2,7%) a 65,6 euro al Megawattora",
-      "testo": "Sul mercato di Amsterdam di riferimento per l'Europa",
-      "url": "https://www.ansa.it/sito/notizie/economia/2026/12/31/il-gas-parte-in-rialzo-27-a-656-euro-al-megawattora_0468d750-d57b-4e74-b954-0d9ecdbc344d.html"
+      "data": "2026-12-30",
+      "fonte": "QualEnergia",
+      "titolo": "Se avanza l’elettrificazione, perché il gas non arretra?",
+      "testo": "Snam e Terna redigono insieme periodicamente scenari sulle prospettive energetiche italiane, che diventano poi la base per proporre i rispettivi piani di sviluppo delle reti. Credo che la ratio di questa collaborazione sia costringere i gestori delle reti del gas e...",
+      "url": "https://www.qualenergia.it/articoli/se-avanza-elettrificazione-perche-gas-non-arretra/"
     }
   ],
   "fonti": {
@@ -1131,11 +1131,11 @@
         "fc": [
           [
             0,
-            5
+            6
           ],
           [
-            -1,
-            7
+            1,
+            6
           ],
           [
             -4,
@@ -1143,10 +1143,10 @@
           ],
           [
             -7,
-            3
+            2
           ],
           [
-            -9,
+            -5,
             6
           ],
           [
@@ -1199,10 +1199,10 @@
         "fc": [
           [
             0,
-            8
+            7
           ],
           [
-            -1,
+            0,
             8
           ],
           [
@@ -1214,11 +1214,11 @@
             6
           ],
           [
-            -5,
+            -4,
             7
           ],
           [
-            -1,
+            -2,
             7
           ],
           [
@@ -1265,23 +1265,23 @@
         "fp": "Genova",
         "fc": [
           [
-            5,
-            14
+            6,
+            13
           ],
           [
             8,
             14
           ],
           [
-            8,
+            7,
             11
           ],
           [
             7,
-            10
+            9
           ],
           [
-            6,
+            7,
             12
           ],
           [
@@ -1336,7 +1336,7 @@
             6
           ],
           [
-            1,
+            2,
             7
           ],
           [
@@ -1345,7 +1345,7 @@
           ],
           [
             0,
-            9
+            8
           ],
           [
             0,
@@ -1400,26 +1400,26 @@
         "fc": [
           [
             -3,
-            3
-          ],
-          [
-            1,
             4
           ],
           [
             1,
-            7
+            5
+          ],
+          [
+            1,
+            6
           ],
           [
             0,
             6
           ],
           [
-            0,
-            7
+            -1,
+            6
           ],
           [
-            1,
+            0,
             6
           ],
           [
@@ -1468,7 +1468,7 @@
         "fc": [
           [
             3,
-            8
+            7
           ],
           [
             4,
@@ -1476,7 +1476,7 @@
           ],
           [
             4,
-            8
+            7
           ],
           [
             1,
@@ -1484,10 +1484,10 @@
           ],
           [
             1,
-            8
+            9
           ],
           [
-            0,
+            -1,
             5
           ],
           [
@@ -1546,12 +1546,12 @@
             6
           ],
           [
-            2,
-            9
+            3,
+            8
           ],
           [
-            2,
-            10
+            1,
+            9
           ],
           [
             1,
@@ -1609,11 +1609,11 @@
             12
           ],
           [
-            2,
-            7
+            3,
+            5
           ],
           [
-            0,
+            1,
             7
           ],
           [
@@ -1621,7 +1621,7 @@
             8
           ],
           [
-            -2,
+            -3,
             6
           ],
           [
@@ -1676,19 +1676,19 @@
             14
           ],
           [
-            3,
+            4,
             11
           ],
           [
             1,
-            10
+            9
           ],
           [
             -2,
             8
           ],
           [
-            -1,
+            -2,
             10
           ],
           [
@@ -1739,23 +1739,23 @@
             14
           ],
           [
-            12,
+            11,
             16
           ],
           [
+            2,
+            13
+          ],
+          [
+            4,
+            7
+          ],
+          [
             3,
-            12
-          ],
-          [
-            4,
-            8
-          ],
-          [
-            4,
             9
           ],
           [
-            6,
+            3,
             9
           ],
           [
@@ -1807,22 +1807,22 @@
           ],
           [
             10,
-            12
+            13
+          ],
+          [
+            3,
+            10
           ],
           [
             2,
-            11
-          ],
-          [
-            1,
             6
           ],
           [
-            0,
+            1,
             8
           ],
           [
-            0,
+            -1,
             9
           ],
           [
@@ -1877,19 +1877,19 @@
             14
           ],
           [
-            2,
+            3,
             13
           ],
           [
+            1,
+            8
+          ],
+          [
+            3,
+            9
+          ],
+          [
             2,
-            9
-          ],
-          [
-            3,
-            9
-          ],
-          [
-            3,
             10
           ],
           [
@@ -1936,7 +1936,7 @@
         "fp": "L'Aquila",
         "fc": [
           [
-            2,
+            3,
             9
           ],
           [
@@ -1949,14 +1949,14 @@
           ],
           [
             -1,
-            1
+            3
           ],
           [
             -2,
             0
           ],
           [
-            -6,
+            -4,
             5
           ],
           [
@@ -2004,16 +2004,16 @@
         "fp": "Campobasso",
         "fc": [
           [
-            4,
-            11
+            5,
+            10
           ],
           [
             6,
-            10
+            11
           ],
           [
             1,
-            10
+            9
           ],
           [
             -1,
@@ -2021,7 +2021,7 @@
           ],
           [
             -1,
-            1
+            0
           ],
           [
             -2,
@@ -2072,7 +2072,7 @@
         "fp": "Napoli",
         "fc": [
           [
-            12,
+            11,
             14
           ],
           [
@@ -2080,12 +2080,12 @@
             15
           ],
           [
-            6,
+            7,
             14
           ],
           [
-            2,
-            9
+            3,
+            10
           ],
           [
             0,
@@ -2139,8 +2139,8 @@
         "fp": "Bari",
         "fc": [
           [
-            7,
-            17
+            6,
+            16
           ],
           [
             6,
@@ -2148,14 +2148,14 @@
           ],
           [
             7,
-            17
+            16
           ],
           [
             2,
             10
           ],
           [
-            6,
+            4,
             9
           ],
           [
@@ -2210,7 +2210,7 @@
             10
           ],
           [
-            6,
+            5,
             10
           ],
           [
@@ -2223,10 +2223,10 @@
           ],
           [
             -1,
-            0
+            1
           ],
           [
-            0,
+            -1,
             3
           ],
           [
@@ -2275,6 +2275,10 @@
         "fc": [
           [
             12,
+            15
+          ],
+          [
+            11,
             16
           ],
           [
@@ -2282,19 +2286,15 @@
             15
           ],
           [
-            10,
-            14
-          ],
-          [
             7,
-            10
+            11
           ],
           [
-            5,
+            6,
             12
           ],
           [
-            3,
+            2,
             12
           ],
           [
@@ -2358,10 +2358,10 @@
           ],
           [
             7,
-            10
+            11
           ],
           [
-            10,
+            11,
             12
           ],
           [
@@ -2417,14 +2417,14 @@
           ],
           [
             8,
-            13
+            14
           ],
           [
             5,
-            12
+            11
           ],
           [
-            3,
+            4,
             13
           ],
           [
@@ -2469,11 +2469,11 @@
         "ok": true
       }
     },
-    "attuale_c": 0.0,
+    "attuale_c": 5.1,
     "max_oggi_c": 6,
     "min_oggi_c": -1,
     "fonte_meteo": "Open-Meteo",
-    "aggiornato_meteo": "2027-01-01T09:16:59+01:00"
+    "aggiornato_meteo": "2027-01-01T15:24:36+01:00"
   },
   "sensibilita": {
     "min": 1.5,
@@ -4568,12 +4568,12 @@
     "GME: la sintesi mensile di dicembre 2026 non risulta ancora pubblicata; il grafico mensile usa la media provvisoria dei report giornalieri."
   ],
   "controlli": {
-    "data": "2027-01-01T09:16:59+01:00",
+    "data": "2027-01-01T15:24:36+01:00",
     "esiti": [
       {
         "c": "PUN giornaliero e domani (GME)",
         "ok": true,
-        "nota": "Giorni aggiunti: 1 (2027-01-01=148.03) (report di domani 2027-01-02 non ancora pubblicato)."
+        "nota": "Giorni aggiunti: 0 (nessuno nuovo), domani 2027-01-02=145.58."
       },
       {
         "c": "Sintesi mensile e fasce GME",
@@ -4588,12 +4588,12 @@
       {
         "c": "Temperature regionali e Milano live (Open-Meteo)",
         "ok": true,
-        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2027-01 fino al giorno 1); Milano attuale 0.0 °C."
+        "nota": "Aggiornate 20 regioni (previsioni 1-14 gg e osservati 2027-01 fino al giorno 1); Milano attuale 5.1 °C."
       },
       {
         "c": "Notizie energia (RSS)",
         "ok": true,
-        "nota": "Aggiornati 20 articoli recenti su energia/gas."
+        "nota": "Aggiornati 13 articoli recenti su energia/gas."
       },
       {
         "c": "Struttura JSON",
@@ -4612,7 +4612,7 @@
       }
     ]
   },
-  "aggiornato_completo": "2027-01-01T09:16:59+01:00",
+  "aggiornato_completo": "2027-01-01T15:24:36+01:00",
   "temp_mesi": {
     "fonte": "ilMeteo, archivio mensile per stazione: riga \"Medie e totali mensili\" (T min, T max, T media); settembre 2025 calcolato dalla tabella giornaliera",
     "stazioni": {
